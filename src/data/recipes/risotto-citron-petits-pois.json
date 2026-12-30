@@ -1,0 +1,263 @@
+{
+  "id": "risotto-citron-petits-pois",
+  "name": "Risotto au citron et petits pois",
+  "cuisine": "italienne",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "totalTimeMinutes": 32,
+  "baseServings": 2,
+  "ingredients": [
+    {
+      "name": "Riz à risotto",
+      "quantity": 130,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 130,
+      "ciqualCode": "9100"
+    },
+    {
+      "name": "Petits pois surgelés",
+      "quantity": 200,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "surgeles",
+      "grams": 200,
+      "ciqualCode": "20084"
+    },
+    {
+      "name": "Échalotes",
+      "quantity": 2,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 40,
+      "ciqualCode": "20097"
+    },
+    {
+      "name": "Ail",
+      "quantity": 1,
+      "unit": "gousse",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 4,
+      "ciqualCode": "11000"
+    },
+    {
+      "name": "Huile d’olive",
+      "quantity": 1.5,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 20,
+      "ciqualCode": "17270",
+      "dairyVariant": {
+        "name": "Beurre",
+        "quantity": 20,
+        "unit": "g",
+        "shop": "Färm",
+        "zone": "frais"
+      }
+    },
+    {
+      "name": "Vin blanc sec",
+      "quantity": 50,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 50,
+      "ciqualCode": "5215"
+    },
+    {
+      "name": "Bouillon de légumes en cube",
+      "quantity": 0.5,
+      "unit": "cube",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 5,
+      "ciqualCode": "11041"
+    },
+    {
+      "name": "Eau",
+      "quantity": 380,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 380,
+      "ciqualCode": "18066"
+    },
+    {
+      "name": "Jus de citron (et le zeste d’un citron non traité)",
+      "quantity": 2,
+      "unit": "c. à soupe",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 30,
+      "ciqualCode": "2028"
+    },
+    {
+      "name": "Levure maltée",
+      "quantity": 2,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 8,
+      "ciqualCode": "11009",
+      "dairyVariant": {
+        "name": "Fromage à pâte dure à présure non animale, râpé",
+        "quantity": 30,
+        "unit": "g",
+        "shop": "Färm",
+        "zone": "frais"
+      }
+    },
+    {
+      "name": "Basilic frais",
+      "quantity": 5,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 5,
+      "ciqualCode": "11033"
+    },
+    {
+      "name": "Poivre",
+      "quantity": 1,
+      "unit": "pincée",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 1,
+      "ciqualCode": "11015"
+    }
+  ],
+  "macrosPerServing": {
+    "kcal": 451,
+    "protein": 13,
+    "carbs": 65,
+    "fat": 12
+  },
+  "sourceUrl": "https://www.bbcgoodfoodme.com/recipes/lemon-and-pea-risotto/",
+  "timeline": [
+    {
+      "description": "Pelez les échalotes et l’ail.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Hachez-les au Thermomix : 5 s / vitesse 5. Ajoutez l’huile.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 2,
+      "durationMinutes": 1,
+      "active": true,
+      "tm6VolumeLiters": 0.2
+    },
+    {
+      "description": "Faites rissoler : 3 min / 120 °C / vitesse 1.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 3,
+      "durationMinutes": 3,
+      "active": false,
+      "tm6VolumeLiters": 0.2
+    },
+    {
+      "description": "Ajoutez le riz.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 6,
+      "durationMinutes": 1,
+      "active": true,
+      "tm6VolumeLiters": 0.3
+    },
+    {
+      "description": "Nacrez le riz : 3 min / 100 °C / sens inverse / vitesse 1.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 7,
+      "durationMinutes": 3,
+      "active": false,
+      "tm6VolumeLiters": 0.3
+    },
+    {
+      "description": "Ajoutez le vin blanc.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 10,
+      "durationMinutes": 1,
+      "active": true,
+      "tm6VolumeLiters": 0.4
+    },
+    {
+      "description": "Faites évaporer : 1 min / 100 °C / sens inverse / vitesse 1, sans gobelet.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 11,
+      "durationMinutes": 1,
+      "active": false,
+      "tm6VolumeLiters": 0.4
+    },
+    {
+      "description": "Ajoutez l’eau et le bouillon. Posez le panier sur le couvercle.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 12,
+      "durationMinutes": 1,
+      "active": true,
+      "tm6VolumeLiters": 0.8
+    },
+    {
+      "description": "Cuisez : 13 min / 100 °C / sens inverse / vitesse 1.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 13,
+      "durationMinutes": 13,
+      "active": false,
+      "tm6VolumeLiters": 0.8
+    },
+    {
+      "description": "Prélevez le zeste, pressez le citron et ciselez le basilic.",
+      "equipment": [],
+      "startMinute": 13,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Ajoutez les petits pois.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 26,
+      "durationMinutes": 1,
+      "active": true,
+      "tm6VolumeLiters": 1.1
+    },
+    {
+      "description": "Terminez : 3 min / 100 °C / sens inverse / vitesse 1.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 27,
+      "durationMinutes": 3,
+      "active": false,
+      "tm6VolumeLiters": 1.1
+    },
+    {
+      "description": "Mélangez avec le jus et le zeste de citron, la levure maltée et le poivre. Servez avec le basilic.",
+      "equipment": [],
+      "startMinute": 30,
+      "durationMinutes": 2,
+      "active": true
+    }
+  ]
+}

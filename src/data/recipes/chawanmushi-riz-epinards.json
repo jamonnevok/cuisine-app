@@ -1,0 +1,269 @@
+{
+  "id": "chawanmushi-riz-epinards",
+  "name": "Chawanmushi, riz et épinards au sésame",
+  "cuisine": "japonaise",
+  "mealType": "diner-leger",
+  "complexity": 3,
+  "totalTimeMinutes": 42,
+  "baseServings": 2,
+  "ingredients": [
+    {
+      "name": "Œufs",
+      "quantity": 3,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 150,
+      "ciqualCode": "22000"
+    },
+    {
+      "name": "Algue kombu séchée",
+      "quantity": 5,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 0,
+      "ciqualCode": "20990"
+    },
+    {
+      "name": "Shiitakés séchés",
+      "quantity": 3,
+      "unit": "pièce",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 9,
+      "ciqualCode": "20211"
+    },
+    {
+      "name": "Sauce soja",
+      "quantity": 2,
+      "unit": "c. à café",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 10,
+      "ciqualCode": "11104"
+    },
+    {
+      "name": "Mirin",
+      "quantity": 2,
+      "unit": "c. à café",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 10,
+      "ciqualCode": "1026"
+    },
+    {
+      "name": "Sel",
+      "quantity": 1,
+      "unit": "pincée",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 1,
+      "ciqualCode": "11058"
+    },
+    {
+      "name": "Carotte",
+      "quantity": 0.5,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 40,
+      "ciqualCode": "20009"
+    },
+    {
+      "name": "Petits pois surgelés",
+      "quantity": 40,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "surgeles",
+      "grams": 40,
+      "ciqualCode": "20084"
+    },
+    {
+      "name": "Ciboule",
+      "quantity": 1,
+      "unit": "brin",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 10,
+      "ciqualCode": "11003"
+    },
+    {
+      "name": "Riz rond japonais",
+      "quantity": 100,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 100,
+      "ciqualCode": "9100"
+    },
+    {
+      "name": "Épinards",
+      "quantity": 250,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 250,
+      "ciqualCode": "20059"
+    },
+    {
+      "name": "Graines de sésame grillées",
+      "quantity": 1,
+      "unit": "c. à soupe",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 8,
+      "ciqualCode": "15038"
+    },
+    {
+      "name": "Huile de sésame",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 5,
+      "ciqualCode": "17400"
+    },
+    {
+      "name": "Eau pour le bouillon",
+      "quantity": 420,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 420,
+      "ciqualCode": "18066"
+    }
+  ],
+  "macrosPerServing": {
+    "kcal": 412,
+    "protein": 19,
+    "carbs": 49,
+    "fat": 13
+  },
+  "sourceUrl": "https://www.justonecookbook.com/chawanmushi-savory-steamed-egg-custard/",
+  "timeline": [
+    {
+      "description": "Mettez l’eau, le kombu et les shiitakés dans une casserole.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 0,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Chauffez doucement sans faire bouillir et laissez infuser.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 2,
+      "durationMinutes": 10,
+      "active": false
+    },
+    {
+      "description": "Coupez la carotte en très fines rondelles et ciselez la ciboule.",
+      "equipment": [],
+      "startMinute": 2,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Rincez le riz, puis mettez-le dans une petite casserole avec 130 ml d’eau.",
+      "equipment": [
+        "M2"
+      ],
+      "startMinute": 5,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Portez à ébullition, puis cuisez le riz à couvert à feu très doux.",
+      "equipment": [
+        "M2"
+      ],
+      "startMinute": 8,
+      "durationMinutes": 15,
+      "active": false
+    },
+    {
+      "description": "Battez les œufs sans les faire mousser.",
+      "equipment": [],
+      "startMinute": 8,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Versez 3 cm d’eau dans une grande casserole et mettez à chauffer.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 10,
+      "durationMinutes": 1,
+      "active": true
+    },
+    {
+      "description": "L’eau chauffe jusqu’au frémissement.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 11,
+      "durationMinutes": 9,
+      "active": false
+    },
+    {
+      "description": "Retirez le kombu, émincez les shiitakés et versez le bouillon dans un bol froid pour le tiédir.",
+      "equipment": [],
+      "startMinute": 12,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Mélangez les œufs avec le bouillon tiède, la sauce soja, le mirin et le sel, puis filtrez.",
+      "equipment": [],
+      "startMinute": 15,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Répartissez shiitakés, carotte et petits pois dans 2 à 4 tasses, versez la crème d’œuf et couvrez-les.",
+      "equipment": [],
+      "startMinute": 17,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Posez les tasses dans l’eau frémissante et couvrez en laissant le couvercle entrouvert.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 20,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Cuisez à feu très doux jusqu’à ce que la crème soit juste prise.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 22,
+      "durationMinutes": 18,
+      "active": false
+    },
+    {
+      "description": "Faites tomber les épinards, pressez-les puis assaisonnez avec le sésame et l’huile de sésame.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 23,
+      "durationMinutes": 6,
+      "active": true
+    },
+    {
+      "description": "Parsemez de ciboule et servez avec le riz et les épinards.",
+      "equipment": [],
+      "startMinute": 40,
+      "durationMinutes": 2,
+      "active": true
+    }
+  ]
+}

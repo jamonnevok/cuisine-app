@@ -1,0 +1,261 @@
+{
+  "id": "moong-dal-epinards",
+  "name": "Dal de haricots mungo aux épinards",
+  "cuisine": "indienne",
+  "mealType": "diner-leger",
+  "complexity": 1,
+  "totalTimeMinutes": 44,
+  "baseServings": 2,
+  "ingredients": [
+    {
+      "name": "Haricots mungo décortiqués (moong dal)",
+      "quantity": 100,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 100,
+      "ciqualCode": "20530"
+    },
+    {
+      "name": "Riz basmati",
+      "quantity": 80,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 80,
+      "ciqualCode": "9119"
+    },
+    {
+      "name": "Oignon",
+      "quantity": 1,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 100,
+      "ciqualCode": "20034"
+    },
+    {
+      "name": "Ail",
+      "quantity": 2,
+      "unit": "gousse",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 8,
+      "ciqualCode": "11000"
+    },
+    {
+      "name": "Gingembre frais",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 10,
+      "ciqualCode": "11074"
+    },
+    {
+      "name": "Tomate",
+      "quantity": 1,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 150,
+      "ciqualCode": "20276"
+    },
+    {
+      "name": "Jeunes pousses d’épinards",
+      "quantity": 100,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 100,
+      "ciqualCode": "20270"
+    },
+    {
+      "name": "Huile de colza",
+      "quantity": 1,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 14,
+      "ciqualCode": "17130",
+      "dairyVariant": {
+        "name": "Ghee (beurre clarifié)",
+        "quantity": 1,
+        "unit": "c. à soupe",
+        "shop": "Épicerie asiatique",
+        "zone": "asiatique"
+      }
+    },
+    {
+      "name": "Graines de cumin",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 3,
+      "ciqualCode": "11042"
+    },
+    {
+      "name": "Curcuma",
+      "quantity": 0.5,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 2,
+      "ciqualCode": "11089"
+    },
+    {
+      "name": "Piment de Cayenne",
+      "quantity": 1,
+      "unit": "pincée",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 0.5,
+      "ciqualCode": "11088"
+    },
+    {
+      "name": "Jus de citron",
+      "quantity": 1,
+      "unit": "c. à soupe",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 15,
+      "ciqualCode": "2028"
+    },
+    {
+      "name": "Coriandre fraîche",
+      "quantity": 8,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 8,
+      "ciqualCode": "11094"
+    },
+    {
+      "name": "Sel",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 4,
+      "ciqualCode": "11058"
+    },
+    {
+      "name": "Eau pour le dal",
+      "quantity": 600,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 600,
+      "ciqualCode": "18066"
+    }
+  ],
+  "macrosPerServing": {
+    "kcal": 435,
+    "protein": 18,
+    "carbs": 63,
+    "fat": 9
+  },
+  "sourceUrl": "https://www.vegrecipesofindia.com/moong-dal-tadka/",
+  "timeline": [
+    {
+      "description": "Rincez les haricots mungo jusqu’à ce que l’eau soit claire. Pelez l’oignon, l’ail et le gingembre.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Hachez-les au Thermomix : 5 s / vitesse 5. Ajoutez l’huile et le cumin.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 4,
+      "durationMinutes": 2,
+      "active": true,
+      "tm6VolumeLiters": 0.3
+    },
+    {
+      "description": "Faites rissoler : 4 min / 120 °C / vitesse 1.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 6,
+      "durationMinutes": 4,
+      "active": false,
+      "tm6VolumeLiters": 0.3
+    },
+    {
+      "description": "Ajoutez les haricots, la tomate en quartiers, le curcuma, le piment, le sel et l’eau.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 10,
+      "durationMinutes": 3,
+      "active": true,
+      "tm6VolumeLiters": 1.1
+    },
+    {
+      "description": "Cuisez : 25 min / 100 °C / sens inverse / vitesse 1.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 13,
+      "durationMinutes": 25,
+      "active": false,
+      "tm6VolumeLiters": 1.1
+    },
+    {
+      "description": "Rincez le riz, puis mettez-le dans une casserole avec 160 ml d’eau.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 13,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Portez à ébullition, puis cuisez le riz à couvert à feu très doux.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 16,
+      "durationMinutes": 14,
+      "active": false
+    },
+    {
+      "description": "Ciselez la coriandre et pressez le citron.",
+      "equipment": [],
+      "startMinute": 16,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Ajoutez les épinards dans le bol.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 38,
+      "durationMinutes": 1,
+      "active": true,
+      "tm6VolumeLiters": 1.6
+    },
+    {
+      "description": "Faites tomber les épinards : 3 min / 100 °C / sens inverse / vitesse 1.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 39,
+      "durationMinutes": 3,
+      "active": false,
+      "tm6VolumeLiters": 1.4
+    },
+    {
+      "description": "Ajoutez le jus de citron, goûtez et servez avec le riz et la coriandre.",
+      "equipment": [],
+      "startMinute": 42,
+      "durationMinutes": 2,
+      "active": true
+    }
+  ]
+}

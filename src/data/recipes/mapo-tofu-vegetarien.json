@@ -1,0 +1,223 @@
+{
+  "id": "mapo-tofu-vegetarien",
+  "name": "Mapo tofu aux shiitakés et riz",
+  "cuisine": "chinoise",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "totalTimeMinutes": 28,
+  "baseServings": 2,
+  "ingredients": [
+    {
+      "name": "Riz blanc",
+      "quantity": 160,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 160,
+      "ciqualCode": "9100"
+    },
+    {
+      "name": "Tofu soyeux",
+      "quantity": 300,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 300,
+      "ciqualCode": "20906"
+    },
+    {
+      "name": "Tofu ferme",
+      "quantity": 200,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 200,
+      "ciqualCode": "20904"
+    },
+    {
+      "name": "Shiitakés frais",
+      "quantity": 120,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 120,
+      "ciqualCode": "20212"
+    },
+    {
+      "name": "Ail",
+      "quantity": 3,
+      "unit": "gousse",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 12,
+      "ciqualCode": "11000"
+    },
+    {
+      "name": "Gingembre frais",
+      "quantity": 15,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 15,
+      "ciqualCode": "11074"
+    },
+    {
+      "name": "Ciboule",
+      "quantity": 3,
+      "unit": "brin",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 30,
+      "ciqualCode": "11003"
+    },
+    {
+      "name": "Pâte de fèves pimentée (doubanjiang)",
+      "quantity": 2,
+      "unit": "c. à soupe",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 35,
+      "ciqualCode": "20916"
+    },
+    {
+      "name": "Sauce soja",
+      "quantity": 1,
+      "unit": "c. à soupe",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 15,
+      "ciqualCode": "11104"
+    },
+    {
+      "name": "Poivre du Sichuan moulu",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 2,
+      "ciqualCode": "11015"
+    },
+    {
+      "name": "Sucre",
+      "quantity": 0.5,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 3,
+      "ciqualCode": "31016"
+    },
+    {
+      "name": "Fécule de maïs",
+      "quantity": 1,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 9,
+      "ciqualCode": "9510"
+    },
+    {
+      "name": "Huile d’arachide",
+      "quantity": 1.5,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 20,
+      "ciqualCode": "17040"
+    },
+    {
+      "name": "Huile de sésame",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 5,
+      "ciqualCode": "17400"
+    },
+    {
+      "name": "Eau pour la sauce",
+      "quantity": 200,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 200,
+      "ciqualCode": "18066"
+    }
+  ],
+  "macrosPerServing": {
+    "kcal": 733,
+    "protein": 30,
+    "carbs": 86,
+    "fat": 27
+  },
+  "sourceUrl": "https://thewoksoflife.com/vegan-mapo-tofu/",
+  "timeline": [
+    {
+      "description": "Rincez le riz, puis mettez-le dans une casserole avec 320 ml d’eau.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 0,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Portez à ébullition, puis cuisez le riz à couvert à feu très doux.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 3,
+      "durationMinutes": 15,
+      "active": false
+    },
+    {
+      "description": "Hachez l’ail, le gingembre et les shiitakés. Ciselez la ciboule.",
+      "equipment": [],
+      "startMinute": 3,
+      "durationMinutes": 6,
+      "active": true
+    },
+    {
+      "description": "Coupez les deux tofus en cubes et délayez la fécule dans 2 c. à soupe d’eau froide.",
+      "equipment": [],
+      "startMinute": 9,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Dans une sauteuse, chauffez l’huile avec le poivre du Sichuan, faites dorer le tofu ferme et les shiitakés, puis ajoutez l’ail, le gingembre et la pâte de fèves.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 12,
+      "durationMinutes": 6,
+      "active": true
+    },
+    {
+      "description": "Versez l’eau, la sauce soja et le sucre, puis déposez délicatement le tofu soyeux.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 18,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Laissez frémir sans remuer.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 20,
+      "durationMinutes": 5,
+      "active": false
+    },
+    {
+      "description": "Épaississez avec la fécule, ajoutez l’huile de sésame et la ciboule, puis servez sur le riz.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 25,
+      "durationMinutes": 3,
+      "active": true
+    }
+  ]
+}

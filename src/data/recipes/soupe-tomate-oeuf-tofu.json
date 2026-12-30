@@ -1,0 +1,199 @@
+{
+  "id": "soupe-tomate-oeuf-tofu",
+  "name": "Soupe chinoise à la tomate, œuf filé et tofu",
+  "cuisine": "chinoise",
+  "mealType": "diner-leger",
+  "complexity": 1,
+  "totalTimeMinutes": 23,
+  "baseServings": 2,
+  "ingredients": [
+    {
+      "name": "Tomates",
+      "quantity": 2,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 300,
+      "ciqualCode": "20276"
+    },
+    {
+      "name": "Œufs",
+      "quantity": 2,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 100,
+      "ciqualCode": "22000"
+    },
+    {
+      "name": "Tofu soyeux",
+      "quantity": 150,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 150,
+      "ciqualCode": "20906"
+    },
+    {
+      "name": "Vermicelles de riz",
+      "quantity": 80,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 80,
+      "ciqualCode": "9900"
+    },
+    {
+      "name": "Ciboule",
+      "quantity": 2,
+      "unit": "brin",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 20,
+      "ciqualCode": "11003"
+    },
+    {
+      "name": "Huile de colza",
+      "quantity": 2,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 10,
+      "ciqualCode": "17130"
+    },
+    {
+      "name": "Bouillon de légumes en cube",
+      "quantity": 0.5,
+      "unit": "cube",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 5,
+      "ciqualCode": "11041"
+    },
+    {
+      "name": "Sauce soja",
+      "quantity": 2,
+      "unit": "c. à café",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 10,
+      "ciqualCode": "11104"
+    },
+    {
+      "name": "Huile de sésame",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 5,
+      "ciqualCode": "17400"
+    },
+    {
+      "name": "Poivre",
+      "quantity": 1,
+      "unit": "pincée",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 1,
+      "ciqualCode": "11015"
+    },
+    {
+      "name": "Fécule de maïs",
+      "quantity": 1,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 9,
+      "ciqualCode": "9510"
+    },
+    {
+      "name": "Eau pour la soupe",
+      "quantity": 700,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 700,
+      "ciqualCode": "18066"
+    }
+  ],
+  "macrosPerServing": {
+    "kcal": 381,
+    "protein": 14,
+    "carbs": 44,
+    "fat": 15
+  },
+  "sourceUrl": "https://thewoksoflife.com/tomato-egg-drop-soup/",
+  "timeline": [
+    {
+      "description": "Coupez les tomates en petits quartiers et ciselez la ciboule.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Dans une casserole, faites fondre les tomates dans l’huile de colza.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 4,
+      "durationMinutes": 5,
+      "active": true
+    },
+    {
+      "description": "Ajoutez l’eau, le bouillon et la sauce soja.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 9,
+      "durationMinutes": 1,
+      "active": true
+    },
+    {
+      "description": "Portez à ébullition, puis laissez frémir à couvert.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 10,
+      "durationMinutes": 8,
+      "active": false
+    },
+    {
+      "description": "Battez les œufs, délayez la fécule dans 2 c. à soupe d’eau froide et coupez le tofu.",
+      "equipment": [],
+      "startMinute": 10,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Couvrez les vermicelles d’eau bouillante (bouilloire).",
+      "equipment": [],
+      "startMinute": 13,
+      "durationMinutes": 1,
+      "active": true
+    },
+    {
+      "description": "Laissez tremper les vermicelles.",
+      "equipment": [],
+      "startMinute": 14,
+      "durationMinutes": 5,
+      "active": false
+    },
+    {
+      "description": "Ajoutez le tofu et la fécule, puis versez les œufs en mince filet en remuant doucement.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 18,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Égouttez les vermicelles dans les bols, versez la soupe et ajoutez l’huile de sésame, le poivre et la ciboule.",
+      "equipment": [],
+      "startMinute": 21,
+      "durationMinutes": 2,
+      "active": true
+    }
+  ]
+}

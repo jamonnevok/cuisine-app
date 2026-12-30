@@ -1,0 +1,248 @@
+{
+  "id": "rajma-riz-basmati",
+  "name": "Rajma : haricots rouges en sauce et riz basmati",
+  "cuisine": "indienne",
+  "mealType": "dejeuner-recup",
+  "complexity": 1,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    {
+      "name": "Riz basmati",
+      "quantity": 160,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 160,
+      "ciqualCode": "9119"
+    },
+    {
+      "name": "Haricots rouges en conserve, égouttés",
+      "quantity": 400,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 400,
+      "ciqualCode": "20524"
+    },
+    {
+      "name": "Oignon",
+      "quantity": 1,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 150,
+      "ciqualCode": "20034"
+    },
+    {
+      "name": "Ail",
+      "quantity": 3,
+      "unit": "gousse",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 12,
+      "ciqualCode": "11000"
+    },
+    {
+      "name": "Gingembre frais",
+      "quantity": 15,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 15,
+      "ciqualCode": "11074"
+    },
+    {
+      "name": "Tomates concassées",
+      "quantity": 300,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 300,
+      "ciqualCode": "20169"
+    },
+    {
+      "name": "Concentré de tomates",
+      "quantity": 1,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 16,
+      "ciqualCode": "20068"
+    },
+    {
+      "name": "Huile de colza",
+      "quantity": 1.5,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 20,
+      "ciqualCode": "17130"
+    },
+    {
+      "name": "Graines de cumin",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 3,
+      "ciqualCode": "11042"
+    },
+    {
+      "name": "Coriandre moulue",
+      "quantity": 2,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 4,
+      "ciqualCode": "11026"
+    },
+    {
+      "name": "Curcuma",
+      "quantity": 0.5,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 2,
+      "ciqualCode": "11089"
+    },
+    {
+      "name": "Garam masala",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 3,
+      "ciqualCode": "11005"
+    },
+    {
+      "name": "Sel",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 5,
+      "ciqualCode": "11058"
+    },
+    {
+      "name": "Crème de soja",
+      "quantity": 3,
+      "unit": "c. à soupe",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 45,
+      "ciqualCode": "11214",
+      "dairyVariant": {
+        "name": "Crème fraîche",
+        "quantity": 3,
+        "unit": "c. à soupe",
+        "shop": "Färm",
+        "zone": "frais"
+      }
+    },
+    {
+      "name": "Coriandre fraîche",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 10,
+      "ciqualCode": "11094"
+    },
+    {
+      "name": "Eau",
+      "quantity": 150,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 150,
+      "ciqualCode": "18066"
+    }
+  ],
+  "macrosPerServing": {
+    "kcal": 723,
+    "protein": 27,
+    "carbs": 103,
+    "fat": 17
+  },
+  "sourceUrl": "https://www.vegrecipesofindia.com/rajma-masala-recipe-restaurant-style/",
+  "timeline": [
+    {
+      "description": "Hachez finement l’oignon, l’ail et le gingembre.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 6,
+      "active": true
+    },
+    {
+      "description": "Dans une grande casserole, chauffez l’huile, faites crépiter le cumin, puis faites dorer l’oignon, l’ail et le gingembre.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 6,
+      "durationMinutes": 8,
+      "active": true
+    },
+    {
+      "description": "Ajoutez la coriandre moulue, le curcuma, le garam masala, les tomates et le concentré.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 14,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Versez les haricots rincés, l’eau et le sel, mélangez puis couvrez.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 16,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Laissez mijoter à feu doux et à couvert.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 18,
+      "durationMinutes": 18,
+      "active": false
+    },
+    {
+      "description": "Rincez le riz, puis mettez-le dans une casserole avec 320 ml d’eau.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 18,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Portez à ébullition, puis cuisez le riz à couvert à feu très doux.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 21,
+      "durationMinutes": 14,
+      "active": false
+    },
+    {
+      "description": "Ciselez la coriandre fraîche.",
+      "equipment": [],
+      "startMinute": 21,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Écrasez quelques haricots pour épaissir la sauce, ajoutez la crème et servez avec le riz et la coriandre.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 36,
+      "durationMinutes": 4,
+      "active": true
+    }
+  ]
+}

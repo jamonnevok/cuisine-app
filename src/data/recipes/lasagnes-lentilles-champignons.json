@@ -1,0 +1,340 @@
+{
+  "id": "lasagnes-lentilles-champignons",
+  "name": "Lasagnes aux lentilles et champignons",
+  "cuisine": "italienne",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "totalTimeMinutes": 69,
+  "baseServings": 2,
+  "ingredients": [
+    {
+      "name": "Feuilles de lasagne sans œufs",
+      "quantity": 150,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 150,
+      "ciqualCode": "9810"
+    },
+    {
+      "name": "Lentilles vertes cuites, égouttées",
+      "quantity": 250,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 250,
+      "ciqualCode": "20587"
+    },
+    {
+      "name": "Champignons de Paris",
+      "quantity": 250,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 250,
+      "ciqualCode": "20056"
+    },
+    {
+      "name": "Carotte",
+      "quantity": 1,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 100,
+      "ciqualCode": "20009"
+    },
+    {
+      "name": "Céleri branche",
+      "quantity": 1,
+      "unit": "brin",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 60,
+      "ciqualCode": "20023"
+    },
+    {
+      "name": "Oignon",
+      "quantity": 1,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 100,
+      "ciqualCode": "20034"
+    },
+    {
+      "name": "Ail",
+      "quantity": 2,
+      "unit": "gousse",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 8,
+      "ciqualCode": "11000"
+    },
+    {
+      "name": "Tomates concassées",
+      "quantity": 400,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 400,
+      "ciqualCode": "20169"
+    },
+    {
+      "name": "Concentré de tomates",
+      "quantity": 1,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 20,
+      "ciqualCode": "20068"
+    },
+    {
+      "name": "Vin rouge",
+      "quantity": 60,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 60,
+      "ciqualCode": "5214"
+    },
+    {
+      "name": "Thym séché",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 1,
+      "ciqualCode": "11038"
+    },
+    {
+      "name": "Huile d’olive pour la sauce",
+      "quantity": 1.5,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 20,
+      "ciqualCode": "17270"
+    },
+    {
+      "name": "Boisson au soja nature",
+      "quantity": 500,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 500,
+      "ciqualCode": "18900",
+      "dairyVariant": {
+        "name": "Lait",
+        "quantity": 500,
+        "unit": "ml",
+        "shop": "Färm",
+        "zone": "frais"
+      }
+    },
+    {
+      "name": "Farine de blé",
+      "quantity": 40,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 40,
+      "ciqualCode": "9435"
+    },
+    {
+      "name": "Huile d’olive pour la béchamel",
+      "quantity": 2,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 25,
+      "ciqualCode": "17270",
+      "dairyVariant": {
+        "name": "Beurre",
+        "quantity": 30,
+        "unit": "g",
+        "shop": "Färm",
+        "zone": "frais"
+      }
+    },
+    {
+      "name": "Noix de muscade",
+      "quantity": 1,
+      "unit": "pincée",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 0.5,
+      "ciqualCode": "11048"
+    },
+    {
+      "name": "Levure maltée",
+      "quantity": 2,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 8,
+      "ciqualCode": "11009",
+      "dairyVariant": {
+        "name": "Fromage à pâte dure à présure non animale, râpé",
+        "quantity": 40,
+        "unit": "g",
+        "shop": "Färm",
+        "zone": "frais"
+      }
+    },
+    {
+      "name": "Salade verte",
+      "quantity": 60,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 60,
+      "ciqualCode": "20031"
+    },
+    {
+      "name": "Sel",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 6,
+      "ciqualCode": "11058"
+    },
+    {
+      "name": "Poivre",
+      "quantity": 1,
+      "unit": "pincée",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 1,
+      "ciqualCode": "11015"
+    }
+  ],
+  "macrosPerServing": {
+    "kcal": 976,
+    "protein": 41,
+    "carbs": 114,
+    "fat": 31
+  },
+  "sourceUrl": "https://www.bbcgoodfood.com/recipes/vegan-lasagne",
+  "timeline": [
+    {
+      "description": "Coupez l’oignon, la carotte et le céleri en morceaux, pelez l’ail et émincez les champignons.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Hachez oignon, carotte, céleri et ail au Thermomix : 5 s / vitesse 5. Videz le bol dans une sauteuse.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 4,
+      "durationMinutes": 2,
+      "active": true,
+      "tm6VolumeLiters": 0.5
+    },
+    {
+      "description": "Faites revenir ce hachis et les champignons dans l’huile.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 6,
+      "durationMinutes": 7,
+      "active": true
+    },
+    {
+      "description": "Ajoutez le vin, les tomates, le concentré, les lentilles, le thym, le sel et le poivre.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 13,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Laissez mijoter la sauce.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 15,
+      "durationMinutes": 10,
+      "active": false
+    },
+    {
+      "description": "Sans laver le bol, pesez la boisson au soja, la farine, l’huile, la muscade et une pincée de sel.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 15,
+      "durationMinutes": 2,
+      "active": true,
+      "tm6VolumeLiters": 0.6
+    },
+    {
+      "description": "Cuisez la béchamel : 9 min / 100 °C / vitesse 4.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 17,
+      "durationMinutes": 9,
+      "active": false,
+      "tm6VolumeLiters": 0.6
+    },
+    {
+      "description": "Lavez et essorez la salade.",
+      "equipment": [],
+      "startMinute": 17,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Préchauffez le four à 180 °C.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 20,
+      "durationMinutes": 1,
+      "active": true
+    },
+    {
+      "description": "Le four chauffe.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 21,
+      "durationMinutes": 11,
+      "active": false
+    },
+    {
+      "description": "Dans un plat, alternez sauce, lasagnes et béchamel. Finissez par la béchamel et la levure maltée.",
+      "equipment": [],
+      "startMinute": 26,
+      "durationMinutes": 6,
+      "active": true
+    },
+    {
+      "description": "Faites cuire les lasagnes jusqu’à ce que les pâtes soient tendres.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 32,
+      "durationMinutes": 30,
+      "active": false
+    },
+    {
+      "description": "Laissez reposer les lasagnes hors du four.",
+      "equipment": [],
+      "startMinute": 62,
+      "durationMinutes": 5,
+      "active": false
+    },
+    {
+      "description": "Découpez et servez avec la salade.",
+      "equipment": [],
+      "startMinute": 67,
+      "durationMinutes": 2,
+      "active": true
+    }
+  ]
+}

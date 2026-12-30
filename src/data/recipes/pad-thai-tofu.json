@@ -1,0 +1,240 @@
+{
+  "id": "pad-thai-tofu",
+  "name": "Pad thaï au tofu, shiitakés et cacahuètes",
+  "cuisine": "thaïlandaise",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "totalTimeMinutes": 34,
+  "baseServings": 2,
+  "ingredients": [
+    {
+      "name": "Nouilles de riz plates",
+      "quantity": 160,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 160,
+      "ciqualCode": "9900"
+    },
+    {
+      "name": "Tofu ferme",
+      "quantity": 200,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 200,
+      "ciqualCode": "20904"
+    },
+    {
+      "name": "Œufs",
+      "quantity": 2,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 100,
+      "ciqualCode": "22000"
+    },
+    {
+      "name": "Shiitakés frais",
+      "quantity": 80,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 80,
+      "ciqualCode": "20212"
+    },
+    {
+      "name": "Échalotes",
+      "quantity": 2,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 40,
+      "ciqualCode": "20097"
+    },
+    {
+      "name": "Ail",
+      "quantity": 3,
+      "unit": "gousse",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 12,
+      "ciqualCode": "11000"
+    },
+    {
+      "name": "Pâte de tamarin",
+      "quantity": 2,
+      "unit": "c. à soupe",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 30,
+      "ciqualCode": "13080"
+    },
+    {
+      "name": "Sucre roux",
+      "quantity": 2,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 25,
+      "ciqualCode": "31017"
+    },
+    {
+      "name": "Sauce soja",
+      "quantity": 3,
+      "unit": "c. à soupe",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 40,
+      "ciqualCode": "11104"
+    },
+    {
+      "name": "Pousses de soja",
+      "quantity": 100,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 100,
+      "ciqualCode": "20183"
+    },
+    {
+      "name": "Ciboulette chinoise",
+      "quantity": 30,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 30,
+      "ciqualCode": "11003"
+    },
+    {
+      "name": "Cacahuètes grillées",
+      "quantity": 30,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 30,
+      "ciqualCode": "15053"
+    },
+    {
+      "name": "Citron vert (jus)",
+      "quantity": 1,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 30,
+      "ciqualCode": "2031"
+    },
+    {
+      "name": "Huile d’arachide",
+      "quantity": 2,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 28,
+      "ciqualCode": "17040"
+    },
+    {
+      "name": "Piment de Cayenne",
+      "quantity": 1,
+      "unit": "pincée",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 0.5,
+      "ciqualCode": "11088"
+    }
+  ],
+  "macrosPerServing": {
+    "kcal": 892,
+    "protein": 34,
+    "carbs": 102,
+    "fat": 36
+  },
+  "sourceUrl": "https://hot-thai-kitchen.com/vegan-pad-thai/",
+  "timeline": [
+    {
+      "description": "Couvrez les nouilles d’eau tiède.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Laissez tremper les nouilles jusqu’à ce qu’elles soient souples.",
+      "equipment": [],
+      "startMinute": 2,
+      "durationMinutes": 20,
+      "active": false
+    },
+    {
+      "description": "Épongez le tofu et coupez-le en petits bâtonnets.",
+      "equipment": [],
+      "startMinute": 2,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Émincez les shiitakés et les échalotes, hachez l’ail.",
+      "equipment": [],
+      "startMinute": 6,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Mélangez le tamarin, la sauce soja, le piment et 2 c. à soupe d’eau.",
+      "equipment": [],
+      "startMinute": 10,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Coupez la ciboulette, concassez les cacahuètes, coupez le citron vert et rincez les pousses de soja.",
+      "equipment": [],
+      "startMinute": 13,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Dans un wok très chaud, faites dorer le tofu et les shiitakés, puis réservez.",
+      "equipment": [
+        "XL"
+      ],
+      "startMinute": 17,
+      "durationMinutes": 5,
+      "active": true
+    },
+    {
+      "description": "Faites caraméliser l’ail, les échalotes et le sucre, puis ajoutez la sauce.",
+      "equipment": [
+        "XL"
+      ],
+      "startMinute": 22,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Ajoutez les nouilles égouttées et remuez jusqu’à ce qu’elles absorbent la sauce.",
+      "equipment": [
+        "XL"
+      ],
+      "startMinute": 25,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Poussez les nouilles, brouillez les œufs, puis ajoutez le tofu, les shiitakés, les pousses et la ciboulette.",
+      "equipment": [
+        "XL"
+      ],
+      "startMinute": 29,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Servez avec les cacahuètes et le citron vert.",
+      "equipment": [],
+      "startMinute": 32,
+      "durationMinutes": 2,
+      "active": true
+    }
+  ]
+}

@@ -27,6 +27,8 @@ jobs:
           cache: npm
       - name: Installer les dépendances
         run: npm ci
+      - name: Vérifier les recettes
+        run: npm run validate
       - name: Construire le site
         run: npm run build
       - name: Préparer GitHub Pages
