@@ -140,7 +140,7 @@ for (const { file, recipe } of recipes) {
   const report = (message) => errors.push(`${file} : ${message}`);
 
   if (file !== `${recipe.id}.json`) report(`le fichier doit s’appeler ${recipe.id}.json`);
-  if (!recipe.name.trim() || !recipe.cuisine.trim()) report('nom ou cuisine vide');
+  if (!recipe.name.trim() || !recipe.description.trim() || !recipe.cuisine.trim()) report('nom, description ou cuisine vide');
   if (!Number.isInteger(recipe.baseServings) || recipe.baseServings < 1) report('baseServings invalide');
   if (!URL.canParse(recipe.sourceUrl) || !recipe.sourceUrl.startsWith('https://')) {
     report('sourceUrl doit être une adresse https://');

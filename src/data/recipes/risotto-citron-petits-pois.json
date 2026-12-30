@@ -1,6 +1,7 @@
 {
   "id": "risotto-citron-petits-pois",
   "name": "Risotto au citron et petits pois",
+  "description": "Un risotto crémeux au Thermomix, frais et parfumé au citron et au basilic.",
   "cuisine": "italienne",
   "mealType": "diner-leger",
   "complexity": 2,

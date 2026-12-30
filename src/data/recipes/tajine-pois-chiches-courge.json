@@ -1,6 +1,7 @@
 {
   "id": "tajine-pois-chiches-courge",
   "name": "Tajine de pois chiches, courge et kale",
+  "description": "Un tajine parfumé de pois chiches, courge et kale, avec semoule et tomates rôties.",
   "cuisine": "marocaine",
   "mealType": "dejeuner-recup",
   "complexity": 2,

@@ -1,6 +1,7 @@
 {
   "id": "moong-dal-epinards",
   "name": "Dal de haricots mungo aux épinards",
+  "description": "Un dal réconfortant de haricots mungo aux épices, avec des épinards et du riz basmati.",
   "cuisine": "indienne",
   "mealType": "diner-leger",
   "complexity": 1,

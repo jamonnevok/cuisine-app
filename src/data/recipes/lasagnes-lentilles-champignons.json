@@ -1,6 +1,7 @@
 {
   "id": "lasagnes-lentilles-champignons",
   "name": "Lasagnes aux lentilles et champignons",
+  "description": "Des lasagnes généreuses avec une sauce aux lentilles et champignons et une béchamel au lait de soja.",
   "cuisine": "italienne",
   "mealType": "dejeuner-recup",
   "complexity": 3,
