@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import RecipeDetail from './components/RecipeDetail';
+import RecipeLibrary from './components/RecipeLibrary';
+import { getRecipes } from './data/store';
 
 const tabs = [
   { id: 'recettes', label: 'Recettes', icon: 'book' },
@@ -55,9 +58,75 @@ function TabIcon({ icon }: { icon: (typeof tabs)[number]['icon'] }) {
   );
 }
 
+const RECIPE_HASH = '#/recette/';
+
+function recipeIdFromUrl() {
+  return location.hash.startsWith(RECIPE_HASH) ? location.hash.slice(RECIPE_HASH.length) : null;
+}
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('recettes');
+  const [recipes] = useState(getRecipes);
+  const [recipeId, setRecipeId] = useState(recipeIdFromUrl);
   const content = tabContent[activeTab];
+  const recipe = activeTab === 'recettes' ? recipes.find((item) => item.id === recipeId) : undefined;
+  const showLibrary = activeTab === 'recettes' && !recipe;
+
+  // La liste reste montée (filtres et recherche conservés) ; on mémorise les défilements avant de la masquer.
+  const libraryRef = useRef<HTMLDivElement>(null);
+  const scroll = useRef({ page: 0, rows: [] as number[] });
+
+  function saveScroll() {
+    const library = libraryRef.current;
+    if (!library || library.hidden) return;
+    const rows = [...library.querySelectorAll('.recipe-row')].map((row) => row.scrollLeft);
+    scroll.current = { page: window.scrollY, rows };
+  }
+
+  useLayoutEffect(() => {
+    if (!showLibrary) {
+      window.scrollTo(0, 0);
+      return;
+    }
+    libraryRef.current?.querySelectorAll('.recipe-row').forEach((row, index) => {
+      row.scrollLeft = scroll.current.rows[index] ?? 0;
+    });
+    window.scrollTo(0, scroll.current.page);
+  }, [showLibrary, recipeId]);
+
+  // Le bouton retour du téléphone fonctionne aussi.
+  useEffect(() => {
+    history.scrollRestoration = 'manual';
+    function onPopState() {
+      saveScroll();
+      setActiveTab('recettes');
+      setRecipeId(recipeIdFromUrl());
+    }
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  function openRecipe(id: string) {
+    saveScroll();
+    history.pushState({ fromList: true }, '', RECIPE_HASH + id);
+    setRecipeId(id);
+  }
+
+  function closeRecipe() {
+    history.replaceState(null, '', location.pathname + location.search);
+    setRecipeId(null);
+  }
+
+  function goBack() {
+    if (history.state?.fromList) history.back();
+    else closeRecipe();
+  }
+
+  function selectTab(tab: TabId) {
+    saveScroll();
+    if (recipeId) closeRecipe();
+    setActiveTab(tab);
+  }
 
   return (
     <div className="app-shell">
@@ -67,16 +136,27 @@ export default function App() {
       </header>
 
       <main className="main-content">
-        <p className="eyebrow">À table ensemble</p>
-        <h1>{content.title}</h1>
-        <p className="intro">{content.description}</p>
-        <section className="welcome-card" aria-live="polite">
-          <span className="welcome-icon" aria-hidden="true">🌿</span>
-          <div>
-            <h2>Bienvenue dans votre cuisine</h2>
-            <p>Votre espace famille est prêt. Les recettes arrivent bientôt !</p>
-          </div>
-        </section>
+        {recipe ? (
+          <RecipeDetail recipe={recipe} onBack={goBack} />
+        ) : (
+          <>
+            <p className="eyebrow">À table ensemble</p>
+            <h1>{content.title}</h1>
+            <p className="intro">{content.description}</p>
+          </>
+        )}
+        <div ref={libraryRef} hidden={!showLibrary}>
+          <RecipeLibrary recipes={recipes} onOpen={openRecipe} />
+        </div>
+        {activeTab !== 'recettes' && (
+          <section className="welcome-card" aria-live="polite">
+            <span className="welcome-icon" aria-hidden="true">🌿</span>
+            <div>
+              <h2>Bienvenue dans votre cuisine</h2>
+              <p>Votre espace famille est prêt. Cette page arrive bientôt !</p>
+            </div>
+          </section>
+        )}
       </main>
 
       <nav className="bottom-nav" aria-label="Navigation principale">
@@ -86,7 +166,7 @@ export default function App() {
             className={`nav-item${activeTab === tab.id ? ' active' : ''}`}
             type="button"
             aria-current={activeTab === tab.id ? 'page' : undefined}
-            onClick={() => setActiveTab(tab.id)}
+            onClick={() => selectTab(tab.id)}
           >
             <TabIcon icon={tab.icon} />
             <span>{tab.label}</span>

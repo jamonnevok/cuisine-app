@@ -59,6 +59,7 @@ export interface Macros {
 export interface Recipe {
   id: string;
   name: string;
+  description: string;
   cuisine: string;
   mealType: MealType;
   complexity: 1 | 2 | 3;

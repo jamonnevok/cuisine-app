@@ -1,6 +1,7 @@
 {
   "id": "rajma-riz-basmati",
   "name": "Rajma : haricots rouges en sauce et riz basmati",
+  "description": "Des haricots rouges mijotés dans une sauce tomate épicée, comme dans le nord de l’Inde.",
   "cuisine": "indienne",
   "mealType": "dejeuner-recup",
   "complexity": 1,

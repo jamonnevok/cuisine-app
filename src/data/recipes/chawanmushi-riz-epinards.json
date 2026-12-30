@@ -1,6 +1,7 @@
 {
   "id": "chawanmushi-riz-epinards",
   "name": "Chawanmushi, riz et épinards au sésame",
+  "description": "Un flan d’œufs salé japonais, tout doux, cuit à la vapeur dans des tasses et servi avec du riz et des épinards au sésame.",
   "cuisine": "japonaise",
   "mealType": "diner-leger",
   "complexity": 3,

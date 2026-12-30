@@ -1,6 +1,7 @@
 {
   "id": "mapo-tofu-vegetarien",
   "name": "Mapo tofu aux shiitakés et riz",
+  "description": "Du tofu fondant dans une sauce pimentée du Sichuan, avec des shiitakés et du riz.",
   "cuisine": "chinoise",
   "mealType": "dejeuner-recup",
   "complexity": 2,

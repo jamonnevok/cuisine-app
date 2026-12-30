@@ -1,6 +1,7 @@
 {
   "id": "pad-thai-tofu",
   "name": "Pad thaï au tofu, shiitakés et cacahuètes",
+  "description": "Des nouilles de riz sautées à la sauce tamarin, avec du tofu doré, des œufs et des cacahuètes.",
   "cuisine": "thaïlandaise",
   "mealType": "dejeuner-recup",
   "complexity": 3,
