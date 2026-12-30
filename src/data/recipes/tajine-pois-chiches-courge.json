@@ -1,0 +1,337 @@
+{
+  "id": "tajine-pois-chiches-courge",
+  "name": "Tajine de pois chiches, courge et kale",
+  "cuisine": "marocaine",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "totalTimeMinutes": 48,
+  "baseServings": 2,
+  "ingredients": [
+    {
+      "name": "Pois chiches en conserve, égouttés",
+      "quantity": 400,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 400,
+      "ciqualCode": "20532"
+    },
+    {
+      "name": "Semoule de blé",
+      "quantity": 150,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 150,
+      "ciqualCode": "9610"
+    },
+    {
+      "name": "Courge butternut épluchée",
+      "quantity": 300,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 300,
+      "ciqualCode": "20128"
+    },
+    {
+      "name": "Chou kale",
+      "quantity": 100,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 100,
+      "ciqualCode": "20346"
+    },
+    {
+      "name": "Tomates",
+      "quantity": 2,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 250,
+      "ciqualCode": "20276"
+    },
+    {
+      "name": "Oignon",
+      "quantity": 1,
+      "unit": "pièce",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 150,
+      "ciqualCode": "20034"
+    },
+    {
+      "name": "Ail",
+      "quantity": 2,
+      "unit": "gousse",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 8,
+      "ciqualCode": "11000"
+    },
+    {
+      "name": "Abricots secs",
+      "quantity": 40,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 40,
+      "ciqualCode": "13001"
+    },
+    {
+      "name": "Huile d’olive",
+      "quantity": 2,
+      "unit": "c. à soupe",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 28,
+      "ciqualCode": "17270"
+    },
+    {
+      "name": "Harissa",
+      "quantity": 2,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 10,
+      "ciqualCode": "11112"
+    },
+    {
+      "name": "Cumin moulu",
+      "quantity": 2,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 4,
+      "ciqualCode": "11042"
+    },
+    {
+      "name": "Cannelle",
+      "quantity": 1,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 2,
+      "ciqualCode": "11025"
+    },
+    {
+      "name": "Curcuma",
+      "quantity": 0.5,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 2,
+      "ciqualCode": "11089"
+    },
+    {
+      "name": "Bouillon de légumes en cube",
+      "quantity": 0.5,
+      "unit": "cube",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 5,
+      "ciqualCode": "11041"
+    },
+    {
+      "name": "Tofu ferme",
+      "quantity": 120,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 120,
+      "ciqualCode": "20904",
+      "dairyVariant": {
+        "name": "Fromage type feta à présure non animale",
+        "quantity": 60,
+        "unit": "g",
+        "shop": "Färm",
+        "zone": "frais"
+      }
+    },
+    {
+      "name": "Jus de citron",
+      "quantity": 2,
+      "unit": "c. à soupe",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 30,
+      "ciqualCode": "2028"
+    },
+    {
+      "name": "Coriandre fraîche",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 10,
+      "ciqualCode": "11094"
+    },
+    {
+      "name": "Sel",
+      "quantity": 0.5,
+      "unit": "c. à café",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 3,
+      "ciqualCode": "11058"
+    },
+    {
+      "name": "Eau pour la sauce et la semoule",
+      "quantity": 500,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 500,
+      "ciqualCode": "18066"
+    }
+  ],
+  "macrosPerServing": {
+    "kcal": 907,
+    "protein": 36,
+    "carbs": 116,
+    "fat": 28
+  },
+  "sourceUrl": "https://www.bbcgoodfood.com/recipes/moroccan-chickpea-squash-kale-stew",
+  "timeline": [
+    {
+      "description": "Préchauffez le four à 200 °C.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 0,
+      "durationMinutes": 1,
+      "active": true
+    },
+    {
+      "description": "Le four chauffe.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 1,
+      "durationMinutes": 11,
+      "active": false
+    },
+    {
+      "description": "Coupez la courge en dés, émincez l’oignon et hachez l’ail.",
+      "equipment": [],
+      "startMinute": 1,
+      "durationMinutes": 8,
+      "active": true
+    },
+    {
+      "description": "Posez les tomates coupées en deux sur une plaque avec un filet d’huile et du sel.",
+      "equipment": [],
+      "startMinute": 9,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Faites rôtir les tomates.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 12,
+      "durationMinutes": 25,
+      "active": false
+    },
+    {
+      "description": "Dans une grande casserole, faites revenir l’oignon, la courge et l’ail dans le reste d’huile avec les épices.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 12,
+      "durationMinutes": 10,
+      "active": true
+    },
+    {
+      "description": "Ajoutez les pois chiches, les abricots coupés, la harissa, le bouillon et 300 ml d’eau.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 22,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Laissez mijoter à couvert.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 24,
+      "durationMinutes": 14,
+      "active": false
+    },
+    {
+      "description": "Retirez les côtes du kale et émincez les feuilles.",
+      "equipment": [],
+      "startMinute": 24,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Émiettez le tofu avec la moitié du citron et une pincée de sel.",
+      "equipment": [],
+      "startMinute": 28,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Ciselez la coriandre et mettez la semoule dans un saladier.",
+      "equipment": [],
+      "startMinute": 31,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Portez 200 ml d’eau à ébullition, versez sur la semoule et couvrez.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 34,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "La semoule gonfle à couvert.",
+      "equipment": [],
+      "startMinute": 36,
+      "durationMinutes": 6,
+      "active": false
+    },
+    {
+      "description": "Sortez les tomates du four.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 37,
+      "durationMinutes": 1,
+      "active": true
+    },
+    {
+      "description": "Ajoutez le kale et le reste du citron au tajine.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 38,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Laissez le kale s’attendrir.",
+      "equipment": [
+        "L"
+      ],
+      "startMinute": 40,
+      "durationMinutes": 5,
+      "active": false
+    },
+    {
+      "description": "Égrenez la semoule et servez avec le tajine, les tomates, le tofu et la coriandre.",
+      "equipment": [],
+      "startMinute": 45,
+      "durationMinutes": 3,
+      "active": true
+    }
+  ]
+}

@@ -18,20 +18,42 @@ export type KitchenEquipment =
   | 'L'
   | 'XL';
 
-export interface RecipeIngredient {
+export type Shop = 'Barn' | 'Färm' | 'Épicerie asiatique';
+
+export interface IngredientProduct {
   name: string;
   quantity: number;
   unit: string;
-  shop: 'Barn' | 'Färm' | 'Épicerie asiatique';
+  shop: Shop;
   zone: ShopZone;
 }
 
-export interface RecipeTimelineStep {
+export interface Ingredient extends IngredientProduct {
+  /** Poids comestible en grammes, utilisé pour calculer les macros. */
+  grams: number;
+  /** Code de l’aliment dans src/data/ciqual.json. */
+  ciqualCode: string;
+  /** Version laitière facultative, non comptée dans les macros. */
+  dairyVariant?: IngredientProduct;
+}
+
+export interface TimelineStep {
   description: string;
   equipment: KitchenEquipment[];
   startMinute: number;
   durationMinutes: number;
   active: boolean;
+  /** Obligatoire avec le Thermomix : volume dans le bol (2,2 L maximum). */
+  tm6VolumeLiters?: number;
+  /** Nombre de niveaux du four occupés (1 par défaut). */
+  ovenLevels?: 1 | 2 | 3;
+}
+
+export interface Macros {
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
 }
 
 export interface Recipe {
@@ -42,13 +64,24 @@ export interface Recipe {
   complexity: 1 | 2 | 3;
   totalTimeMinutes: number;
   baseServings: number;
-  ingredients: RecipeIngredient[];
-  macrosPerServing: {
-    kcal: number;
-    protein: number;
-    carbs: number;
-    fat: number;
-  };
+  ingredients: Ingredient[];
+  macrosPerServing: Macros;
   sourceUrl: string;
-  timeline: RecipeTimelineStep[];
+  timeline: TimelineStep[];
+}
+
+export interface Review {
+  id: string;
+  recipeId: string;
+  author: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  comment?: string;
+  /** Date au format ISO 8601. */
+  createdAt: string;
+}
+
+export interface GroceryItem extends IngredientProduct {
+  id: string;
+  recipeIds: string[];
+  checked: boolean;
 }

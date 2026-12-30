@@ -28,6 +28,18 @@ Le site doit d’abord être publié et ouvert avec son adresse `https://`.
 3. Choisissez **Installer l’application** ou **Ajouter à l’écran d’accueil**.
 4. Confirmez avec **Installer** ou **Ajouter**.
 
+## Ajouter ou modifier une recette
+
+Chaque recette est un fichier dans `src/data/recipes/`, qui suit le type `Recipe` de `src/types.ts`. Les macros sont calculées à partir de `src/data/ciqual.json` (extrait de la [table Ciqual 2025 de l’Anses](https://ciqual.anses.fr), Licence Ouverte) : poids de chaque ingrédient en grammes, divisé par le nombre de portions.
+
+Avant d’envoyer vos changements, vérifiez les recettes :
+
+```sh
+npm run validate
+```
+
+Le site n’est pas publié si une recette est invalide.
+
 ## Lancer le projet sur votre ordinateur
 
 Installez Node.js, puis ouvrez un terminal dans le dossier du projet et lancez :
