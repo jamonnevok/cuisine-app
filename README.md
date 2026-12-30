@@ -1,1 +1,45 @@
-# cuisine-app
+# Cuisine
+
+Cuisine est l’espace de cuisine partagé de la famille. L’application est conçue pour les téléphones et peut être installée sur l’écran d’accueil.
+
+## Activer le site sur GitHub Pages
+
+1. Ouvrez le dépôt GitHub **cuisine-app**, puis **Settings**.
+2. Dans le menu de gauche, ouvrez **Pages**.
+3. Sous **Build and deployment**, choisissez **GitHub Actions** comme source.
+4. Envoyez vos changements sur la branche `main`. L’action **Déployer sur GitHub Pages** publiera ensuite le site.
+5. Quand l’action a terminé, ouvrez l’adresse indiquée dans **Settings > Pages**. Elle ressemble à `https://jamonnevok.github.io/cuisine-app/`.
+
+## Installer sur un téléphone
+
+Le site doit d’abord être publié et ouvert avec son adresse `https://`.
+
+### iPhone ou iPad
+
+1. Ouvrez le site dans **Safari**.
+2. Touchez le bouton **Partager** (le carré avec une flèche vers le haut).
+3. Faites défiler puis choisissez **Sur l’écran d’accueil**.
+4. Touchez **Ajouter**.
+
+### Android
+
+1. Ouvrez le site dans **Chrome**.
+2. Touchez le menu **⋮** en haut à droite.
+3. Choisissez **Installer l’application** ou **Ajouter à l’écran d’accueil**.
+4. Confirmez avec **Installer** ou **Ajouter**.
+
+## Lancer le projet sur votre ordinateur
+
+Installez Node.js, puis ouvrez un terminal dans le dossier du projet et lancez :
+
+```sh
+npm install
+npm run dev
+```
+
+Le terminal affiche l’adresse locale à ouvrir dans votre navigateur. Pour vérifier la version publiée :
+
+```sh
+npm run build
+npm run preview
+```
