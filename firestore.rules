@@ -1,6 +1,16 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /joinCodes/{code} {
+      allow get: if request.auth != null;
+      allow list, update, delete: if false;
+      allow create: if request.auth != null
+        && code.matches('^[2-9A-HJ-NP-Z]{6}$')
+        && request.resource.data.keys().hasOnly(['householdId'])
+        && request.resource.data.householdId is string
+        && request.resource.data.householdId.matches('^[a-f0-9]{48}$');
+    }
+
     match /households/{householdId} {
       allow get, create, update, delete: if request.auth != null
         && householdId.matches('^[a-f0-9]{48}$');

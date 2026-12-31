@@ -1,7 +1,7 @@
 import type { CookingHistoryEntry, GroceryItem, IngredientSubstitutions, InspirationFilters, PlannedMeal, Recipe, Review, Shop, ShopZone } from '../types';
 import { scaleProduct } from './portions';
 import { signInAnonymously } from 'firebase/auth';
-import { collection, doc, onSnapshot, writeBatch } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocsFromServer, onSnapshot, runTransaction, writeBatch } from 'firebase/firestore';
 import { auth, db } from '../firebase';
 
 const RECIPES_KEY = 'cuisine-recipes';
@@ -9,6 +9,7 @@ const FILTERS_KEY = 'cuisine-inspiration-filters';
 const PLANNING_KEY = 'cuisine-planning';
 const ZONE_ORDER_KEY = 'cuisine-zone-order';
 const HOUSEHOLD_KEY = 'cuisine-household';
+const HOUSEHOLD_CODE_KEY = 'cuisine-household-code-';
 const MIGRATED_KEY = 'cuisine-migrated';
 const MIGRATION_ID_KEY = 'cuisine-migration-id';
 
@@ -24,8 +25,14 @@ type SharedData = {
 const shared: SharedData = { meals: [], groceries: [], history: [], reviews: [], recipes: [], zones: [] };
 const listeners = new Set<() => void>();
 let householdId = '';
-let startPromise: Promise<void> | undefined;
+let householdCode = '';
+let startPromise: Promise<boolean> | undefined;
 let syncError = '';
+let unsubscribeCollections: (() => void)[] = [];
+
+const householdPattern = /^[a-f0-9]{48}$/;
+const codePattern = /^[2-9A-HJ-NP-Z]{6}$/;
+const codeAlphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
 
 function notify() {
   listeners.forEach((listener) => listener());
@@ -57,7 +64,7 @@ function randomCode(): string {
   return Array.from(crypto.getRandomValues(new Uint8Array(24)), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
-function migrateLocalData() {
+async function migrateLocalData(id: string) {
   if (localStorage.getItem(MIGRATED_KEY)) return;
   const planning = readStored<Planning>(PLANNING_KEY, { meals: [], groceries: [] });
   const history = readStored<CookingHistoryEntry[]>('cuisine-cooking-history', []);
@@ -81,57 +88,198 @@ function migrateLocalData() {
   const commits: Promise<void>[] = [];
   for (let i = 0; i < writes.length; i += 400) {
     const batch = writeBatch(db);
-    for (const { name, id, value } of writes.slice(i, i + 400)) batch.set(itemRef(name, id), value);
+    for (const entry of writes.slice(i, i + 400)) {
+      batch.set(doc(db, 'households', id, entry.name, entry.id), entry.value);
+    }
     commits.push(batch.commit());
   }
-  void Promise.all(commits).then(() => {
-    localStorage.setItem(MIGRATED_KEY, '1');
-    [PLANNING_KEY, 'cuisine-cooking-history', 'cuisine-reviews', RECIPES_KEY, ZONE_ORDER_KEY]
-      .forEach((key) => localStorage.removeItem(key));
-  }).catch(failSync);
+  await Promise.all(commits);
+  localStorage.setItem(MIGRATED_KEY, '1');
+  [PLANNING_KEY, 'cuisine-cooking-history', 'cuisine-reviews', RECIPES_KEY, ZONE_ORDER_KEY]
+    .forEach((key) => localStorage.removeItem(key));
 }
 
-export function startStore(): Promise<void> {
-  if (startPromise) return startPromise;
-  startPromise = (async () => {
-    const url = new URL(window.location.href);
-    const invitation = url.searchParams.get('foyer');
-    if (invitation !== null) {
-      if (!/^[a-f0-9]{48}$/.test(invitation)) throw new Error('Lien de foyer invalide.');
-      localStorage.setItem(HOUSEHOLD_KEY, invitation);
-      url.searchParams.delete('foyer');
-      history.replaceState(history.state, '', url);
-    }
-    const saved = localStorage.getItem(HOUSEHOLD_KEY);
-    householdId = saved && /^[a-f0-9]{48}$/.test(saved)
-      ? saved : randomCode();
-    localStorage.setItem(HOUSEHOLD_KEY, householdId);
+async function ensureAuth() {
     await auth.authStateReady();
     if (!auth.currentUser) await signInAnonymously(auth);
-    migrateLocalData();
+}
+
+function generateJoinCode(): string {
+  return Array.from(crypto.getRandomValues(new Uint8Array(6)), (byte) => codeAlphabet[byte % codeAlphabet.length]).join('');
+}
+
+async function ensureJoinCode(id: string): Promise<string> {
+  const household = doc(db, 'households', id);
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const candidate = generateJoinCode();
+    const code = await runTransaction(db, async (transaction) => {
+      const current = await transaction.get(household);
+      const existing = current.data()?.joinCode;
+      if (typeof existing === 'string' && codePattern.test(existing)) return existing;
+      const mapping = doc(db, 'joinCodes', candidate);
+      if ((await transaction.get(mapping)).exists()) return '';
+      transaction.set(mapping, { householdId: id });
+      transaction.set(household, { joinCode: candidate }, { merge: true });
+      return candidate;
+    });
+    if (code) return code;
+  }
+  throw new Error('Impossible de créer un code de foyer. Réessayez.');
+}
+
+function updateInvitation(code: string) {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has('foyer')) return;
+  if (window.matchMedia('(display-mode: standalone)').matches || ('standalone' in navigator && navigator.standalone === true)) {
+    url.searchParams.delete('foyer');
+  } else {
+    url.searchParams.set('foyer', formatHouseholdCode(code));
+  }
+  history.replaceState(history.state, '', url);
+}
+
+async function connectHousehold(id: string, migrate = true, allowOffline = false) {
+    let code: string;
+    try {
+      code = await ensureJoinCode(id);
+      localStorage.setItem(HOUSEHOLD_CODE_KEY + id, code);
+    } catch (error) {
+      if (!allowOffline || navigator.onLine) throw error;
+      const cached = localStorage.getItem(HOUSEHOLD_CODE_KEY + id) ?? '';
+      code = codePattern.test(cached) ? cached : '';
+    }
+    if (migrate) await migrateLocalData(id);
     const names: SharedCollection[] = ['meals', 'groceries', 'history', 'reviews', 'recipes', 'zones'];
-    await Promise.all(names.map((name) => new Promise<void>((resolve, reject) => {
+    const nextUnsubscribes: (() => void)[] = [];
+    const nextData = {} as SharedData;
+    try {
+      await Promise.all(names.map((name) => new Promise<void>((resolve, reject) => {
       let first = true;
-      onSnapshot(householdCollection(name), (snapshot) => {
+      const unsubscribe = onSnapshot(collection(db, 'households', id, name), (snapshot) => {
         // Chaque collection est associée à son type dans SharedData.
-        (shared[name] as object[]) = snapshot.docs.map((item) => item.data());
-        notify();
+        (nextData[name] as object[]) = snapshot.docs.map((item) => item.data());
+        if (householdId === id) {
+          (shared[name] as object[]) = nextData[name];
+          notify();
+        }
         if (first) { first = false; resolve(); }
       }, (error) => {
         failSync();
         if (first) reject(error);
       });
+      nextUnsubscribes.push(unsubscribe);
     })));
+    } catch (error) {
+      nextUnsubscribes.forEach((unsubscribe) => unsubscribe());
+      throw error;
+    }
+    unsubscribeCollections.forEach((unsubscribe) => unsubscribe());
+    unsubscribeCollections = nextUnsubscribes;
+    householdId = id;
+    householdCode = code;
+    Object.assign(shared, nextData);
+    localStorage.setItem(HOUSEHOLD_KEY, id);
+    if (!migrate) localStorage.setItem(MIGRATED_KEY, '1');
+    syncError = '';
+    notify();
+}
+
+export function startStore(): Promise<boolean> {
+  if (startPromise) return startPromise;
+  startPromise = (async () => {
+    const saved = localStorage.getItem(HOUSEHOLD_KEY);
+    if (!saved || !householdPattern.test(saved)) return false;
+    await ensureAuth();
+    await connectHousehold(saved, true, true);
+    const invitation = getInvitation();
+    if (invitation === saved || invitation.replace(/[\s-]/g, '').toUpperCase() === householdCode) {
+      updateInvitation(householdCode);
+    }
+    return true;
   })().catch((error: unknown) => {
+    startPromise = undefined;
     failSync();
     throw error;
   });
   return startPromise;
 }
 
+export function getInvitation(): string {
+  return new URL(window.location.href).searchParams.get('foyer') ?? '';
+}
+
+export function formatHouseholdCode(code: string): string {
+  return `${code.slice(0, 3)}-${code.slice(3)}`;
+}
+
+export function getHouseholdCode(): string {
+  return householdCode ? formatHouseholdCode(householdCode) : '';
+}
+
+export function hasLocalPlanning(): boolean {
+  if (localStorage.getItem(MIGRATED_KEY)) return false;
+  const planning = readStored<Planning>(PLANNING_KEY, { meals: [], groceries: [] });
+  return Boolean(planning.meals?.length || planning.groceries?.length);
+}
+
+export function hasDifferentInvitation(): boolean {
+  const invitation = getInvitation();
+  return Boolean(invitation && invitation !== householdId &&
+    invitation.replace(/[\s-]/g, '').toUpperCase() !== householdCode);
+}
+
+export async function createHousehold(): Promise<void> {
+  await ensureAuth();
+  await connectHousehold(randomCode());
+  updateInvitation(householdCode);
+}
+
+export async function joinHousehold(input: string, merge: boolean): Promise<void> {
+  let value = input.trim();
+  try {
+    const url = new URL(value);
+    value = url.searchParams.get('foyer') ?? '';
+  } catch {
+    // Une saisie qui n'est pas une URL est interprétée comme un code.
+  }
+  const compact = value.replace(/[\s-]/g, '').toUpperCase();
+  if (!householdPattern.test(value) && !codePattern.test(compact)) throw new Error('Code ou lien de foyer invalide.');
+  await ensureAuth();
+  let target: string;
+  if (householdPattern.test(value)) {
+    target = value;
+  } else {
+    const mapping = await getDoc(doc(db, 'joinCodes', compact));
+    const id = mapping.data()?.householdId;
+    if (typeof id !== 'string' || !householdPattern.test(id)) throw new Error('Ce code de foyer est introuvable.');
+    target = id;
+  }
+  if (target === householdId) {
+    updateInvitation(householdCode);
+    return;
+  }
+  if (merge && householdId) {
+    const names = ['meals', 'groceries'];
+    const collections = await Promise.all(names.map((name) =>
+      getDocsFromServer(collection(db, 'households', householdId, name))));
+    const entries = collections.flatMap((snapshot, index) => snapshot.docs.map((item) => ({
+      name: names[index], id: item.id, value: item.data()
+    })));
+    for (let i = 0; i < entries.length; i += 400) {
+      const batch = writeBatch(db);
+      for (const entry of entries.slice(i, i + 400)) {
+        batch.set(doc(db, 'households', target, entry.name, entry.id), entry.value);
+      }
+      await batch.commit();
+    }
+  }
+  await connectHousehold(target, Boolean(householdId) || merge || !hasLocalPlanning());
+  updateInvitation(householdCode);
+}
+
 export function getHouseholdLink(): string {
   const url = new URL(import.meta.env.BASE_URL, window.location.origin);
-  url.searchParams.set('foyer', householdId);
+  url.searchParams.set('foyer', getHouseholdCode());
   return url.toString();
 }
 
@@ -213,6 +361,13 @@ export function removePlannedMeal(id: string): void {
   for (const item of planning.groceries) {
     if (item.plannedMealId === id) batch.delete(itemRef('groceries', item.id));
   }
+  commit(batch);
+}
+
+export function markMealCooked(meal: PlannedMeal): void {
+  const batch = writeBatch(db);
+  batch.set(itemRef('history', meal.id), { recipeId: meal.recipeId, cookedAt: new Date().toISOString() });
+  batch.delete(itemRef('meals', meal.id));
   commit(batch);
 }
 

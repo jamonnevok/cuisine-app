@@ -40,11 +40,15 @@ npm run validate
 
 Le site n’est pas publié si une recette est invalide.
 
+## Cuisiner un repas prévu
+
+Validez une recette pour l’ajouter aux repas prévus, puis ouvrez **Cuisiner**. Les ingrédients sont adaptés aux portions choisies et les minuteurs des étapes peuvent fonctionner en parallèle. Ils restent visibles en changeant d’onglet, mais une alerte en arrière-plan n’est pas garantie ; quitter ou recharger l’application les efface. L’écran reste allumé pendant la cuisson lorsque le navigateur le permet. Marquer un repas comme cuisiné l’ajoute à l’historique et le retire des repas prévus, sans supprimer les courses.
+
 ## Activer le partage du foyer
 
 Dans la console Firebase du projet, créez une base **Cloud Firestore** et activez le fournisseur **Anonyme** dans **Authentication > Sign-in method**. Ensuite, dans **Firestore Database > Règles**, remplacez les règles affichées par le contenu du fichier `firestore.rules` à la racine du dépôt, puis cliquez sur **Publier**.
 
-Dans l’application, ouvrez les paramètres (⚙), puis « Partager avec ma femme » pour envoyer le lien à l’autre téléphone. Toute personne possédant ce lien peut accéder au foyer : ne le partagez qu’avec une personne de confiance. Lors de la première connexion, les anciennes données locales sont envoyées vers le foyer ; ensuite, les modifications sont synchronisées, y compris après un passage hors connexion. Une connexion est nécessaire pour la première authentification sur un appareil.
+Dans l’application, créez un foyer ou rejoignez-en un avec son code ou son lien. Dans les paramètres (⚙), « Partager » permet d’envoyer le code à un autre téléphone. Toute personne possédant ce code peut accéder au foyer : ne le partagez qu’avec une personne de confiance. Sur iPhone, ouvrez le lien dans Safari avant de choisir « Sur l’écran d’accueil », puis rejoignez le foyer dans l’application installée. Les anciens foyers sont conservés ; lors d’un changement, vous pouvez copier vos repas prévus et vos courses vers le nouveau foyer. Une connexion est nécessaire pour créer ou rejoindre un foyer.
 
 ## Lancer le projet sur votre ordinateur
 

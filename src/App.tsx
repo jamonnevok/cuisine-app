@@ -3,7 +3,9 @@ import RecipeDetail from './components/RecipeDetail';
 import RecipeLibrary from './components/RecipeLibrary';
 import Inspiration from './components/Inspiration';
 import Courses from './components/Courses';
-import { getHouseholdLink, getRecipes, getSyncError, startStore, subscribeStore } from './data/store';
+import Household from './components/Household';
+import Cooking from './components/Cooking';
+import { getRecipes, getSyncError, hasDifferentInvitation, startStore, subscribeStore } from './data/store';
 
 const tabs = [
   { id: 'recettes', label: 'Recettes', icon: 'book' },
@@ -69,9 +71,10 @@ function recipeIdFromUrl() {
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('recettes');
   const [ready, setReady] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
   const [, setVersion] = useState(0);
   const [settings, setSettings] = useState(false);
-  const [shareMessage, setShareMessage] = useState('');
   const recipes = getRecipes();
   const [recipeId, setRecipeId] = useState(recipeIdFromUrl);
   const content = tabContent[activeTab];
@@ -80,7 +83,11 @@ export default function App() {
 
   useEffect(() => {
     const unsubscribe = subscribeStore(() => setVersion((version) => version + 1));
-    void startStore().then(() => setReady(true)).catch(() => setReady(false));
+    void startStore().then((connected) => {
+      setReady(connected);
+      if (connected && hasDifferentInvitation()) setSettings(true);
+      setLoading(false);
+    }).catch(() => { setFailed(true); setLoading(false); });
     return unsubscribe;
   }, []);
 
@@ -143,44 +150,25 @@ export default function App() {
     setActiveTab(tab);
   }
 
-  async function shareHousehold() {
-    const url = getHouseholdLink();
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: 'Notre foyer Cuisine', url });
-        setShareMessage('');
-      } else {
-        await navigator.clipboard.writeText(url);
-        setShareMessage('Lien copié !');
-      }
-    } catch (error) {
-      if (error instanceof DOMException && error.name === 'AbortError') return;
-      setShareMessage(`Impossible de partager automatiquement. Copiez ce lien : ${url}`);
-    }
-  }
-
   return (
     <div className="app-shell">
       <header className="topbar">
         <span className="brand-mark" aria-hidden="true">C</span>
         <span>Cuisine</span>
-        <button className="settings-button" type="button" aria-label="Paramètres"
+        <button className="settings-button" type="button" aria-label="Paramètres" disabled={!ready}
           onClick={() => { saveScroll(); setSettings(true); }}>⚙</button>
       </header>
 
       <main className="main-content">
         {getSyncError() && <p role="alert">{getSyncError()}</p>}
-        {!ready ? (
+        {loading ? (
           <p>Connexion à votre foyer…</p>
+        ) : failed ? (
+          <button type="button" className="secondary-button" onClick={() => window.location.reload()}>Réessayer</button>
+        ) : !ready ? (
+          <Household existing={false} onReady={() => setReady(true)} />
         ) : settings ? (
-          <section>
-            <h1>Paramètres</h1>
-            <p className="intro">Partagez votre foyer pour retrouver vos repas et vos courses sur un autre téléphone.</p>
-            <button type="button" className="primary-button" onClick={() => void shareHousehold()}>Partager avec ma femme</button>
-            <p className="note" role="status">{shareMessage}</p>
-            <p className="note">Toute personne possédant ce lien peut accéder aux données de votre foyer. Partagez-le uniquement avec une personne de confiance.</p>
-            <button type="button" className="secondary-button" onClick={() => setSettings(false)}>Retour</button>
-          </section>
+          <Household existing onReady={() => { setSettings(false); setActiveTab('recettes'); }} onBack={() => setSettings(false)} />
         ) : <>
         {recipe ? (
           <RecipeDetail key={recipe.id} recipe={recipe} onBack={goBack} onCourses={() => selectTab('courses')} />
@@ -198,19 +186,14 @@ export default function App() {
           <Inspiration recipes={recipes} onOpen={openRecipe} />
         </div>
         {activeTab === 'courses' && !recipe && <Courses recipes={recipes} />}
-        {activeTab === 'cuisiner' && !recipe && (
-          <section className="welcome-card" aria-live="polite">
-            <span className="welcome-icon" aria-hidden="true">🌿</span>
-            <div>
-              <h2>Bienvenue dans votre cuisine</h2>
-              <p>Votre espace famille est prêt. Cette page arrive bientôt !</p>
-            </div>
-          </section>
-        )}
+        <div hidden={activeTab !== 'cuisiner' || Boolean(recipe)}>
+          <Cooking recipes={recipes} active={activeTab === 'cuisiner' && !recipe}
+            onRecipes={() => selectTab('recettes')} onInspiration={() => selectTab('inspiration')} />
+        </div>
         </>}
       </main>
 
-      <nav className="bottom-nav" aria-label="Navigation principale">
+      {ready && <nav className="bottom-nav" aria-label="Navigation principale">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -223,7 +206,7 @@ export default function App() {
             <span>{tab.label}</span>
           </button>
         ))}
-      </nav>
+      </nav>}
     </div>
   );
 }
