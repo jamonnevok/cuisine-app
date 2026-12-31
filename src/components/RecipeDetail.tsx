@@ -1,27 +1,13 @@
-import type { IngredientProduct, Recipe, ShopZone } from '../types';
-import { Complexity, CuisineImage, capitalize, formatTime } from './shared';
+import { useState } from 'react';
+import type { Recipe, ShopZone } from '../types';
+import { formatQuantity, scaleProduct, scaleTimeline } from '../data/portions';
+import { getPlanning, planRecipe } from '../data/store';
+import { Complexity, CuisineImage, capitalize, formatTime, zoneLabels } from './shared';
 
-const SERVINGS = 2;
-
-const zoneLabels: Record<ShopZone, string> = {
-  'fruits-legumes': 'Fruits et légumes',
-  frais: 'Frais',
-  boulangerie: 'Boulangerie',
-  'epicerie-seche': 'Épicerie sèche',
-  epices: 'Épices',
-  asiatique: 'Épicerie asiatique',
-  surgeles: 'Surgelés'
-};
-
-const countableUnits = ['pièce', 'gousse', 'brin', 'cube', 'pincée'];
-
-function formatQuantity({ quantity, unit }: IngredientProduct, baseServings: number) {
-  const amount = (quantity * SERVINGS) / baseServings;
-  const plural = amount >= 2 && countableUnits.includes(unit) ? 's' : '';
-  return `${amount.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} ${unit}${plural}`;
-}
-
-export default function RecipeDetail({ recipe, onBack }: { recipe: Recipe; onBack: () => void }) {
+export default function RecipeDetail({ recipe, onBack, onCourses }: { recipe: Recipe; onBack: () => void; onCourses: () => void }) {
+  const [servings, setServings] = useState(recipe.baseServings);
+  const [confirmDuplicate, setConfirmDuplicate] = useState(false);
+  const [added, setAdded] = useState(false);
   const { kcal, protein, carbs, fat } = recipe.macrosPerServing;
   // Part de chaque macro dans l’énergie (4 kcal/g, 9 kcal/g pour les lipides).
   const energy = protein * 4 + carbs * 4 + fat * 9;
@@ -30,10 +16,17 @@ export default function RecipeDetail({ recipe, onBack }: { recipe: Recipe; onBac
     { id: 'carbs', label: 'Glucides', grams: carbs, share: (carbs * 4) / energy },
     { id: 'fat', label: 'Lipides', grams: fat, share: (fat * 9) / energy }
   ];
-  const steps = [...recipe.timeline].sort((a, b) => a.startMinute - b.startMinute);
+  const { steps, batches, totalTime } = scaleTimeline(recipe, servings);
+  const ratio = servings / recipe.baseServings;
   const dairy = recipe.ingredients.flatMap((ingredient) =>
     ingredient.dairyVariant ? [{ original: ingredient.name, variant: ingredient.dairyVariant }] : []
   );
+
+  function addRecipe(replace: boolean) {
+    planRecipe(recipe, servings, replace);
+    setConfirmDuplicate(false);
+    setAdded(true);
+  }
 
   return (
     <article className="recipe-detail">
@@ -45,7 +38,7 @@ export default function RecipeDetail({ recipe, onBack }: { recipe: Recipe; onBac
       <h1>{recipe.name}</h1>
       <p className="intro">{recipe.description}</p>
       <p className="detail-meta">
-        <span>⏱ {formatTime(recipe.totalTimeMinutes)}</span>
+        <span>⏱ {formatTime(totalTime)}</span>
         <Complexity level={recipe.complexity} />
       </p>
 
@@ -54,6 +47,7 @@ export default function RecipeDetail({ recipe, onBack }: { recipe: Recipe; onBac
         <p className="kcal">
           <strong>{kcal}</strong> kcal
         </p>
+        <p>Total pour {servings} portions : {kcal * servings} kcal</p>
         {macros.map((macro) => (
           <div key={macro.id} className="macro">
             <span>{macro.label}</span>
@@ -67,7 +61,14 @@ export default function RecipeDetail({ recipe, onBack }: { recipe: Recipe; onBac
       </section>
 
       <section className="detail-card">
-        <h2>Ingrédients pour {SERVINGS} portions</h2>
+        <h2>Ingrédients</h2>
+        <div className="portion-selector" aria-label="Nombre de portions">
+          <button type="button" className="secondary-button" aria-label="Moins de portions" disabled={servings <= 1}
+            onClick={() => setServings((value) => value - 1)}>−</button>
+          <strong aria-live="polite">{servings} portion{servings > 1 ? 's' : ''}</strong>
+          <button type="button" className="secondary-button" aria-label="Plus de portions" disabled={servings >= 12}
+            onClick={() => setServings((value) => value + 1)}>+</button>
+        </div>
         {(Object.keys(zoneLabels) as ShopZone[]).map((zone) => {
           const ingredients = recipe.ingredients.filter((ingredient) => ingredient.zone === zone);
           return (
@@ -78,7 +79,7 @@ export default function RecipeDetail({ recipe, onBack }: { recipe: Recipe; onBac
                   {ingredients.map((ingredient) => (
                     <li key={ingredient.name}>
                       <span>{ingredient.name}</span>
-                      <span>{formatQuantity(ingredient, recipe.baseServings)}</span>
+                      <span>{formatQuantity(scaleProduct(ingredient, ratio))}</span>
                     </li>
                   ))}
                 </ul>
@@ -90,10 +91,16 @@ export default function RecipeDetail({ recipe, onBack }: { recipe: Recipe; onBac
 
       <section className="detail-card">
         <h2>Préparation</h2>
+        {batches > 1 && <p className="tm6-warning" role="status">
+          Le bol du TM6 est limité à 2,2 L : cette étape sera faite en {batches} fois.
+          Préparez toute la recette en {batches} fournées successives, avec une part égale des ingrédients à chaque fois.
+        </p>}
         <ol className="steps">
           {steps.map((step, index) => (
             <li key={index}>
-              {step.description} <small>({formatTime(step.durationMinutes)})</small>
+              {batches > 1 && <strong>Fournée {step.batch}/{batches} : </strong>}
+              {step.description} <small>(à {formatTime(step.startMinute)} · {formatTime(step.durationMinutes)} · {step.active ? 'actif' : 'passif'}
+                {step.equipment.length > 0 ? ` · ${step.equipment.map((item) => item === 'thermomix' ? 'TM6' : item === 'four' ? 'four' : `feu ${item}`).join(', ')}` : ''})</small>
             </li>
           ))}
         </ol>
@@ -108,7 +115,7 @@ export default function RecipeDetail({ recipe, onBack }: { recipe: Recipe; onBac
                 <span>
                   {variant.name} <small>à la place de : {original}</small>
                 </span>
-                <span>{formatQuantity(variant, recipe.baseServings)}</span>
+                <span>{formatQuantity(scaleProduct(variant, ratio))}</span>
               </li>
             ))}
           </ul>
@@ -116,6 +123,22 @@ export default function RecipeDetail({ recipe, onBack }: { recipe: Recipe; onBac
         </section>
       )}
 
+      <button type="button" className="primary-button validate-recipe" onClick={() => {
+        setAdded(false);
+        if (getPlanning().meals.some((meal) => meal.recipeId === recipe.id)) setConfirmDuplicate(true);
+        else addRecipe(false);
+      }}>Valider</button>
+      {confirmDuplicate && <div className="detail-card" role="group" aria-label="Recette déjà prévue">
+        <p>Cette recette est déjà prévue. Que souhaitez-vous faire ?</p>
+        <div className="duplicate-actions">
+          <button type="button" className="secondary-button" onClick={() => addRecipe(true)}>Remplacer les portions</button>
+          <button type="button" className="secondary-button" onClick={() => addRecipe(false)}>Ajouter une fournée</button>
+          <button type="button" className="secondary-button" onClick={() => setConfirmDuplicate(false)}>Annuler</button>
+        </div>
+      </div>}
+      {added && <p className="confirmation-toast" role="status">Ajouté à la liste de courses.{' '}
+        <button type="button" onClick={onCourses}>Voir les courses</button>
+      </p>}
       <a className="source-link" href={recipe.sourceUrl} target="_blank" rel="noreferrer">
         Source d’inspiration
       </a>

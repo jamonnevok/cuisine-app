@@ -1,4 +1,14 @@
-import type { Recipe } from '../types';
+import type { Recipe, ShopZone } from '../types';
+
+export const zoneLabels: Record<ShopZone, string> = {
+  'fruits-legumes': 'Fruits et légumes',
+  frais: 'Frais',
+  boulangerie: 'Boulangerie',
+  'epicerie-seche': 'Épicerie sèche',
+  epices: 'Épices',
+  asiatique: 'Épicerie asiatique',
+  surgeles: 'Surgelés'
+};
 
 const cuisineEmojis: Record<string, string> = {
   chinoise: '🥢',

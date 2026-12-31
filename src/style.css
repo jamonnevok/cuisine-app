@@ -389,6 +389,72 @@ h1 {
   margin-bottom: 12px;
 }
 
+.portion-selector {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.portion-selector button {
+  min-width: 48px;
+  font-size: 20px;
+}
+
+.tm6-warning {
+  padding: 12px;
+  border: 1px solid #d99025;
+  border-radius: 12px;
+  background: #fff1d6;
+  color: #794400;
+}
+
+.validate-recipe {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 20px;
+}
+
+.duplicate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.confirmation-toast {
+  padding: 14px;
+  border-radius: 12px;
+  background: #e6f4e9;
+  color: var(--green);
+}
+
+.confirmation-toast button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.grocery-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.grocery-list label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.grocery-list input {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
 .source-link {
   display: flex;
   min-height: 48px;
