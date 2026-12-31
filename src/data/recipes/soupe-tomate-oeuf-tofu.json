@@ -3,6 +3,7 @@
   "name": "Soupe chinoise à la tomate, œuf filé et tofu",
   "description": "Une soupe chinoise légère et rapide à la tomate, avec de l’œuf filé, du tofu et des vermicelles.",
   "cuisine": "chinoise",
+  "tags": ["soupe"],
   "mealType": "diner-leger",
   "complexity": 1,
   "totalTimeMinutes": 23,

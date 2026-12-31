@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import RecipeDetail from './components/RecipeDetail';
 import RecipeLibrary from './components/RecipeLibrary';
+import Inspiration from './components/Inspiration';
 import { getRecipes } from './data/store';
 
 const tabs = [
@@ -69,12 +70,13 @@ export default function App() {
   const [recipes] = useState(getRecipes);
   const [recipeId, setRecipeId] = useState(recipeIdFromUrl);
   const content = tabContent[activeTab];
-  const recipe = activeTab === 'recettes' ? recipes.find((item) => item.id === recipeId) : undefined;
+  const recipe = recipes.find((item) => item.id === recipeId);
   const showLibrary = activeTab === 'recettes' && !recipe;
 
   // La liste reste montée (filtres et recherche conservés) ; on mémorise les défilements avant de la masquer.
   const libraryRef = useRef<HTMLDivElement>(null);
   const scroll = useRef({ page: 0, rows: [] as number[] });
+  const recipeOrigin = useRef<TabId>('recettes');
 
   function saveScroll() {
     const library = libraryRef.current;
@@ -99,7 +101,7 @@ export default function App() {
     history.scrollRestoration = 'manual';
     function onPopState() {
       saveScroll();
-      setActiveTab('recettes');
+      setActiveTab(recipeOrigin.current);
       setRecipeId(recipeIdFromUrl());
     }
     window.addEventListener('popstate', onPopState);
@@ -108,6 +110,7 @@ export default function App() {
 
   function openRecipe(id: string) {
     saveScroll();
+    recipeOrigin.current = activeTab;
     history.pushState({ fromList: true }, '', RECIPE_HASH + id);
     setRecipeId(id);
   }
@@ -148,7 +151,10 @@ export default function App() {
         <div ref={libraryRef} hidden={!showLibrary}>
           <RecipeLibrary recipes={recipes} onOpen={openRecipe} />
         </div>
-        {activeTab !== 'recettes' && (
+        <div hidden={activeTab !== 'inspiration' || Boolean(recipe)}>
+          <Inspiration recipes={recipes} onOpen={openRecipe} />
+        </div>
+        {activeTab !== 'recettes' && activeTab !== 'inspiration' && (
           <section className="welcome-card" aria-live="polite">
             <span className="welcome-icon" aria-hidden="true">🌿</span>
             <div>
