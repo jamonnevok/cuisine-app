@@ -1,0 +1,195 @@
+{
+  "id": "2c-bol-falafels-four",
+  "name": "Bol de falafels au four et salade croquante",
+  "description": "Falafels express aux pois chiches déjà cuits et tofu, servis avec crudités, pita et sauce citronnée.",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "ingredients": [
+    {
+      "name": "Pois chiches en conserve, égouttés",
+      "quantity": 350,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 350,
+      "ciqualCode": "20532"
+    },
+    {
+      "name": "Tofu ferme",
+      "quantity": 240,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 240,
+      "ciqualCode": "20904"
+    },
+    {
+      "name": "Farine de blé",
+      "quantity": 25,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 25,
+      "ciqualCode": "9435"
+    },
+    {
+      "name": "Oignon",
+      "quantity": 70,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 70,
+      "ciqualCode": "20034"
+    },
+    {
+      "name": "Ail",
+      "quantity": 5,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 5,
+      "ciqualCode": "11000"
+    },
+    {
+      "name": "Coriandre fraîche",
+      "quantity": 15,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 15,
+      "ciqualCode": "11094"
+    },
+    {
+      "name": "Cumin moulu",
+      "quantity": 3,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 3,
+      "ciqualCode": "11042"
+    },
+    {
+      "name": "Huile d’olive",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 10,
+      "ciqualCode": "17270"
+    },
+    {
+      "name": "Salade verte",
+      "quantity": 100,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 100,
+      "ciqualCode": "20031"
+    },
+    {
+      "name": "Tomates",
+      "quantity": 200,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 200,
+      "ciqualCode": "20276"
+    },
+    {
+      "name": "Pain pita",
+      "quantity": 60,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "boulangerie",
+      "grams": 60,
+      "ciqualCode": "7180"
+    },
+    {
+      "name": "Jus de citron",
+      "quantity": 25,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 25,
+      "ciqualCode": "2028"
+    }
+  ],
+  "timeline": [
+    {
+      "description": "Préchauffez le four à 200 °C. Égouttez bien les pois chiches et pressez le tofu.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 5,
+      "active": true
+    },
+    {
+      "description": "Hachez par impulsions pois chiches, tofu, oignon, ail, coriandre et cumin ; incorporez la farine.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 5,
+      "durationMinutes": 5,
+      "active": true,
+      "tm6VolumeLiters": 1.2
+    },
+    {
+      "description": "Façonnez de petites galettes, badigeonnez-les d’huile et posez-les sur une plaque.",
+      "equipment": [],
+      "startMinute": 10,
+      "durationMinutes": 7,
+      "active": true
+    },
+    {
+      "description": "Enfournez les galettes jusqu’à coloration, en les retournant à mi-cuisson.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 17,
+      "durationMinutes": 12,
+      "active": false
+    },
+    {
+      "description": "Retournez les galettes.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 29,
+      "durationMinutes": 2,
+      "active": true
+    },
+    {
+      "description": "Poursuivez la cuisson jusqu’à ce que les galettes soient bien chaudes.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 31,
+      "durationMinutes": 10,
+      "active": false
+    },
+    {
+      "description": "Coupez tomates et salade, mélangez avec le citron et préparez la pita.",
+      "equipment": [],
+      "startMinute": 31,
+      "durationMinutes": 7,
+      "active": true
+    },
+    {
+      "description": "Servez les falafels avec la salade et la pita.",
+      "equipment": [],
+      "startMinute": 41,
+      "durationMinutes": 3,
+      "active": true
+    }
+  ],
+  "cuisine": "Libanaise",
+  "inspiration": "Cuisine libanaise",
+  "baseServings": 2,
+  "sourceUrl": "https://feelgoodfoodie.net/lebanese-recipes/",
+  "totalTimeMinutes": 44,
+  "macrosPerServing": {
+    "kcal": 606,
+    "protein": 34,
+    "carbs": 61,
+    "fat": 21
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "id": "2c-manakish-pita-epinards",
+  "name": "Manakish express aux épinards et tofu",
+  "description": "Sur une base de pita prête à cuire, une garniture citronnée d’épinards et de tofu, inspirée des manakish.",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "ingredients": [
+    {
+      "name": "Pain pita",
+      "quantity": 140,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "boulangerie",
+      "grams": 140,
+      "ciqualCode": "7180"
+    },
+    {
+      "name": "Épinards",
+      "quantity": 250,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 250,
+      "ciqualCode": "20059"
+    },
+    {
+      "name": "Tofu ferme",
+      "quantity": 300,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 300,
+      "ciqualCode": "20904"
+    },
+    {
+      "name": "Oignon",
+      "quantity": 80,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 80,
+      "ciqualCode": "20034"
+    },
+    {
+      "name": "Graines de sésame grillées",
+      "quantity": 15,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 15,
+      "ciqualCode": "15038"
+    },
+    {
+      "name": "Thym séché",
+      "quantity": 3,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 3,
+      "ciqualCode": "11038"
+    },
+    {
+      "name": "Jus de citron",
+      "quantity": 20,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 20,
+      "ciqualCode": "2028"
+    },
+    {
+      "name": "Huile d’olive",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 10,
+      "ciqualCode": "17270"
+    },
+    {
+      "name": "Tomates",
+      "quantity": 200,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 200,
+      "ciqualCode": "20276"
+    }
+  ],
+  "timeline": [
+    {
+      "description": "Préchauffez le four à 200 °C. Émincez l’oignon et lavez les épinards.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 5,
+      "active": true
+    },
+    {
+      "description": "Faites revenir l’oignon dans l’huile puis ajoutez les épinards jusqu’à évaporation.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 5,
+      "durationMinutes": 9,
+      "active": true
+    },
+    {
+      "description": "Émiettez le tofu avec thym, sésame et citron ; mélangez aux épinards bien égouttés.",
+      "equipment": [],
+      "startMinute": 14,
+      "durationMinutes": 5,
+      "active": true
+    },
+    {
+      "description": "Garnissez les pitas et disposez-les sur une plaque.",
+      "equipment": [],
+      "startMinute": 19,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Enfournez jusqu’à ce que les bords soient croustillants.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 23,
+      "durationMinutes": 12,
+      "active": false
+    },
+    {
+      "description": "Coupez les tomates pour accompagner les manakish.",
+      "equipment": [],
+      "startMinute": 23,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Servez les pitas chaudes avec les tomates.",
+      "equipment": [],
+      "startMinute": 35,
+      "durationMinutes": 2,
+      "active": true
+    }
+  ],
+  "cuisine": "Libanaise",
+  "inspiration": "Cuisine libanaise",
+  "baseServings": 2,
+  "sourceUrl": "https://feelgoodfoodie.net/lebanese-recipes/",
+  "totalTimeMinutes": 37,
+  "macrosPerServing": {
+    "kcal": 565,
+    "protein": 31,
+    "carbs": 50,
+    "fat": 23
+  }
+}

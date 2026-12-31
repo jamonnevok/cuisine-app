@@ -1,0 +1,32 @@
+{
+  "id": "2c-dosa-lentilles-tofu",
+  "name": "Dosa rapide aux lentilles, pommes de terre et tofu",
+  "description": "Des crêpes fines de riz et de lentilles, garnies de pommes de terre épicées et de tofu pour un repas complet du sud de l’Inde.",
+  "cuisine": "Indienne",
+  "inspiration": "Karnataka",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "totalTimeMinutes": 42,
+  "baseServings": 2,
+  "ingredients": [
+    { "name": "Riz blanc", "quantity": 150, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 150, "ciqualCode": "9100" },
+    { "name": "Lentilles vertes cuites, égouttées", "quantity": 250, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 250, "ciqualCode": "20587" },
+    { "name": "Tofu ferme", "quantity": 300, "unit": "g", "shop": "Färm", "zone": "frais", "grams": 300, "ciqualCode": "20904" },
+    { "name": "Pomme de terre", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 150, "ciqualCode": "4008" },
+    { "name": "Oignon", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 80, "ciqualCode": "20034" },
+    { "name": "Curcuma", "quantity": 0.5, "unit": "c. à café", "shop": "Barn", "zone": "epices", "grams": 2, "ciqualCode": "11089" },
+    { "name": "Graines de cumin", "quantity": 1, "unit": "c. à café", "shop": "Barn", "zone": "epices", "grams": 2, "ciqualCode": "11042" },
+    { "name": "Huile de colza", "quantity": 1, "unit": "c. à soupe", "shop": "Barn", "zone": "epicerie-seche", "grams": 10, "ciqualCode": "17130" },
+    { "name": "Eau", "quantity": 180, "unit": "ml", "shop": "Barn", "zone": "epicerie-seche", "grams": 180, "ciqualCode": "18066" }
+  ],
+  "macrosPerServing": { "kcal": 767, "protein": 40, "carbs": 98, "fat": 20 },
+  "sourceUrl": "https://www.vegrecipesofindia.com/masala-dosa-recipe/",
+  "timeline": [
+    { "description": "Faites tremper le riz dans l’eau pendant 10 minutes. Coupez la pomme de terre, l’oignon et le tofu en petits dés.", "equipment": [], "startMinute": 0, "durationMinutes": 10, "active": true },
+    { "description": "Égouttez le riz et mixez-le avec les lentilles cuites et un peu d’eau pour obtenir une pâte à crêpes épaisse.", "equipment": [], "startMinute": 10, "durationMinutes": 4, "active": true },
+    { "description": "Faites cuire la pomme de terre dans une casserole d’eau frémissante jusqu’à ce qu’elle soit tendre.", "equipment": ["M1"], "startMinute": 14, "durationMinutes": 12, "active": false },
+    { "description": "Faites revenir l’oignon et le cumin dans une sauteuse, ajoutez le tofu, la pomme de terre égouttée et le curcuma.", "equipment": ["M2"], "startMinute": 14, "durationMinutes": 8, "active": true },
+    { "description": "Étalez une louche de pâte en disque fin dans une poêle chaude légèrement huilée, puis faites dorer chaque dosa des deux côtés.", "equipment": ["L"], "startMinute": 22, "durationMinutes": 16, "active": true },
+    { "description": "Garnissez les dosas de la préparation au tofu et servez aussitôt.", "equipment": [], "startMinute": 38, "durationMinutes": 4, "active": true }
+  ]
+}

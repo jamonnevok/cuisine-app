@@ -1,0 +1,32 @@
+{
+  "id": "2c-palak-tofu-leger",
+  "name": "Palak tofu aux épinards et riz",
+  "description": "Un curry vert du nord de l’Inde, où le tofu remplace le paneer dans une sauce d’épinards légère.",
+  "cuisine": "Indienne",
+  "inspiration": "Pendjab",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "totalTimeMinutes": 34,
+  "baseServings": 2,
+  "ingredients": [
+    { "name": "Tofu ferme", "quantity": 200, "unit": "g", "shop": "Färm", "zone": "frais", "grams": 200, "ciqualCode": "20904" },
+    { "name": "Épinards", "quantity": 300, "unit": "g", "shop": "Färm", "zone": "fruits-legumes", "grams": 300, "ciqualCode": "20059" },
+    { "name": "Riz basmati", "quantity": 80, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 80, "ciqualCode": "9119" },
+    { "name": "Oignon", "quantity": 0.5, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 50, "ciqualCode": "20034" },
+    { "name": "Tomate", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 100, "ciqualCode": "20276" },
+    { "name": "Ail", "quantity": 1, "unit": "gousse", "shop": "Färm", "zone": "fruits-legumes", "grams": 4, "ciqualCode": "11000" },
+    { "name": "Crème de soja", "quantity": 1, "unit": "c. à soupe", "shop": "Färm", "zone": "frais", "grams": 15, "ciqualCode": "11214", "dairyVariant": { "name": "Crème fraîche", "quantity": 1, "unit": "c. à soupe", "shop": "Färm", "zone": "frais" } },
+    { "name": "Curcuma", "quantity": 0.5, "unit": "c. à café", "shop": "Barn", "zone": "epices", "grams": 1, "ciqualCode": "11089" },
+    { "name": "Huile de colza", "quantity": 1, "unit": "c. à café", "shop": "Barn", "zone": "epicerie-seche", "grams": 5, "ciqualCode": "17130" }
+  ],
+  "macrosPerServing": { "kcal": 393, "protein": 21, "carbs": 43, "fat": 13 },
+  "sourceUrl": "https://www.vegrecipesofindia.com/palak-paneer/",
+  "timeline": [
+    { "description": "Rincez le riz et coupez le tofu en cubes. Émincez l’oignon et l’ail, puis coupez la tomate.", "equipment": [], "startMinute": 0, "durationMinutes": 5, "active": true },
+    { "description": "Faites cuire le riz à couvert dans une casserole avec 160 ml d’eau.", "equipment": ["M1"], "startMinute": 5, "durationMinutes": 14, "active": false },
+    { "description": "Faites revenir l’oignon et l’ail dans l’huile, ajoutez la tomate et le curcuma, puis incorporez les épinards.", "equipment": ["M2"], "startMinute": 5, "durationMinutes": 8, "active": true },
+    { "description": "Couvrez et laissez fondre les épinards à feu doux.", "equipment": ["M2"], "startMinute": 13, "durationMinutes": 7, "active": false },
+    { "description": "Mixez la sauce, ajoutez le tofu et la crème de soja, puis réchauffez doucement.", "equipment": ["M2"], "startMinute": 20, "durationMinutes": 8, "active": true },
+    { "description": "Servez le palak tofu avec le riz.", "equipment": [], "startMinute": 28, "durationMinutes": 6, "active": true }
+  ]
+}

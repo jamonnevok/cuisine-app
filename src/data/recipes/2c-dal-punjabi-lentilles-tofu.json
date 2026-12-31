@@ -1,0 +1,32 @@
+{
+  "id": "2c-dal-punjabi-lentilles-tofu",
+  "name": "Dal punjabi de lentilles vertes et tofu",
+  "description": "Un dal épais et épicé, préparé avec des lentilles vertes, du tofu et du riz, différent du dal de haricots mungo aux épinards.",
+  "cuisine": "Indienne",
+  "inspiration": "Pendjab",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    { "name": "Lentilles vertes cuites, égouttées", "quantity": 400, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 400, "ciqualCode": "20587" },
+    { "name": "Tofu ferme", "quantity": 200, "unit": "g", "shop": "Färm", "zone": "frais", "grams": 200, "ciqualCode": "20904" },
+    { "name": "Riz basmati", "quantity": 100, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 100, "ciqualCode": "9119" },
+    { "name": "Tomates concassées", "quantity": 150, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 150, "ciqualCode": "20169" },
+    { "name": "Oignon", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 80, "ciqualCode": "20034" },
+    { "name": "Ail", "quantity": 2, "unit": "gousse", "shop": "Färm", "zone": "fruits-legumes", "grams": 8, "ciqualCode": "11000" },
+    { "name": "Graines de cumin", "quantity": 1, "unit": "c. à café", "shop": "Barn", "zone": "epices", "grams": 3, "ciqualCode": "11042" },
+    { "name": "Curcuma", "quantity": 0.5, "unit": "c. à café", "shop": "Barn", "zone": "epices", "grams": 2, "ciqualCode": "11089" },
+    { "name": "Huile de colza", "quantity": 1, "unit": "c. à café", "shop": "Barn", "zone": "epicerie-seche", "grams": 5, "ciqualCode": "17130" },
+    { "name": "Eau", "quantity": 200, "unit": "ml", "shop": "Barn", "zone": "epicerie-seche", "grams": 200, "ciqualCode": "18066" }
+  ],
+  "macrosPerServing": { "kcal": 641, "protein": 39, "carbs": 81, "fat": 13 },
+  "sourceUrl": "https://www.vegrecipesofindia.com/dal-fry-dal-tadka/",
+  "timeline": [
+    { "description": "Rincez le riz, émincez l’oignon et l’ail, puis coupez le tofu en dés.", "equipment": [], "startMinute": 0, "durationMinutes": 6, "active": true },
+    { "description": "Faites cuire le riz à couvert dans une casserole avec 200 ml d’eau.", "equipment": ["M1"], "startMinute": 6, "durationMinutes": 15, "active": false },
+    { "description": "Faites revenir l’oignon, l’ail et le cumin dans l’huile, puis ajoutez les tomates et le curcuma.", "equipment": ["L"], "startMinute": 6, "durationMinutes": 7, "active": true },
+    { "description": "Incorporez les lentilles, le tofu et l’eau, puis laissez mijoter jusqu’à ce que le dal épaississe.", "equipment": ["L"], "startMinute": 13, "durationMinutes": 22, "active": false },
+    { "description": "Mélangez, rectifiez l’assaisonnement et servez avec le riz.", "equipment": [], "startMinute": 35, "durationMinutes": 5, "active": true }
+  ]
+}

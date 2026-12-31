@@ -1,0 +1,31 @@
+{
+  "id": "2c-uttapam-legumes",
+  "name": "Uttapam aux légumes et petits pois",
+  "description": "Une grande galette moelleuse du sud de l’Inde, garnie de tomate, d’oignon et de petits pois.",
+  "cuisine": "Indienne",
+  "inspiration": "Tamil Nadu",
+  "mealType": "diner-leger",
+  "complexity": 1,
+  "totalTimeMinutes": 29,
+  "baseServings": 2,
+  "ingredients": [
+    { "name": "Farine de blé", "quantity": 100, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 100, "ciqualCode": "9435" },
+    { "name": "Riz blanc", "quantity": 60, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 60, "ciqualCode": "9100" },
+    { "name": "Petits pois surgelés", "quantity": 100, "unit": "g", "shop": "Barn", "zone": "surgeles", "grams": 100, "ciqualCode": "20084" },
+    { "name": "Tomates", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 100, "ciqualCode": "20276" },
+    { "name": "Oignon", "quantity": 0.5, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 60, "ciqualCode": "20034" },
+    { "name": "Coriandre fraîche", "quantity": 5, "unit": "g", "shop": "Färm", "zone": "fruits-legumes", "grams": 5, "ciqualCode": "11094" },
+    { "name": "Graines de cumin", "quantity": 0.5, "unit": "c. à café", "shop": "Barn", "zone": "epices", "grams": 1, "ciqualCode": "11042" },
+    { "name": "Huile de colza", "quantity": 1, "unit": "c. à café", "shop": "Barn", "zone": "epicerie-seche", "grams": 5, "ciqualCode": "17130" },
+    { "name": "Eau", "quantity": 180, "unit": "ml", "shop": "Barn", "zone": "epicerie-seche", "grams": 180, "ciqualCode": "18066" }
+  ],
+  "macrosPerServing": { "kcal": 363, "protein": 11, "carbs": 68, "fat": 4 },
+  "sourceUrl": "https://www.vegrecipesofindia.com/uttapam-recipe/",
+  "timeline": [
+    { "description": "Faites tremper le riz 10 minutes, puis égouttez-le et mixez-le avec la farine et l’eau pour former une pâte épaisse.", "equipment": [], "startMinute": 0, "durationMinutes": 12, "active": true },
+    { "description": "Coupez la tomate et l’oignon en petits dés, puis décongelez rapidement les petits pois.", "equipment": [], "startMinute": 12, "durationMinutes": 4, "active": true },
+    { "description": "Mélangez les légumes, le cumin et la coriandre à la pâte.", "equipment": [], "startMinute": 16, "durationMinutes": 2, "active": true },
+    { "description": "Versez la pâte en deux galettes épaisses dans une poêle légèrement huilée. Cuisez à feu doux, retournez et dorez l’autre face.", "equipment": ["M1"], "startMinute": 18, "durationMinutes": 10, "active": true },
+    { "description": "Servez les uttapams bien chauds.", "equipment": [], "startMinute": 28, "durationMinutes": 1, "active": true }
+  ]
+}

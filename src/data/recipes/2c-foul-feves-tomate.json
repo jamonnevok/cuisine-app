@@ -1,0 +1,133 @@
+{
+  "id": "2c-foul-feves-tomate",
+  "name": "Foul aux fèves, tomate et citron",
+  "description": "Fèves chaudes écrasées au citron et à l’ail, servies avec tomate et pita, inspirées du foul moudammas.",
+  "mealType": "diner-leger",
+  "complexity": 1,
+  "ingredients": [
+    {
+      "name": "Fèves pelées surgelées",
+      "quantity": 350,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "surgeles",
+      "grams": 350,
+      "ciqualCode": "20541"
+    },
+    {
+      "name": "Tomates",
+      "quantity": 250,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 250,
+      "ciqualCode": "20276"
+    },
+    {
+      "name": "Ail",
+      "quantity": 5,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 5,
+      "ciqualCode": "11000"
+    },
+    {
+      "name": "Jus de citron",
+      "quantity": 30,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 30,
+      "ciqualCode": "2028"
+    },
+    {
+      "name": "Cumin moulu",
+      "quantity": 2,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 2,
+      "ciqualCode": "11042"
+    },
+    {
+      "name": "Huile d’olive",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 10,
+      "ciqualCode": "17270"
+    },
+    {
+      "name": "Coriandre fraîche",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 10,
+      "ciqualCode": "11094"
+    },
+    {
+      "name": "Pain pita",
+      "quantity": 80,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "boulangerie",
+      "grams": 80,
+      "ciqualCode": "7180"
+    },
+    {
+      "name": "Eau",
+      "quantity": 400,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 400,
+      "ciqualCode": "18066"
+    }
+  ],
+  "timeline": [
+    {
+      "description": "Portez l’eau à ébullition et faites cuire les fèves selon les indications du paquet.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 0,
+      "durationMinutes": 12,
+      "active": false
+    },
+    {
+      "description": "Coupez les tomates, hachez l’ail et la coriandre, préparez le jus de citron.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 7,
+      "active": true
+    },
+    {
+      "description": "Égouttez les fèves et écrasez-les grossièrement avec ail, cumin, citron et huile.",
+      "equipment": [],
+      "startMinute": 12,
+      "durationMinutes": 5,
+      "active": true
+    },
+    {
+      "description": "Ajoutez tomates et coriandre ; servez avec la pita.",
+      "equipment": [],
+      "startMinute": 17,
+      "durationMinutes": 3,
+      "active": true
+    }
+  ],
+  "cuisine": "Libanaise",
+  "inspiration": "Cuisine libanaise",
+  "baseServings": 2,
+  "sourceUrl": "https://feelgoodfoodie.net/lebanese-recipes/",
+  "totalTimeMinutes": 20,
+  "macrosPerServing": {
+    "kcal": 353,
+    "protein": 21,
+    "carbs": 47,
+    "fat": 6
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "2c-aloo-gobi-petits-pois",
+  "name": "Aloo gobi aux petits pois",
+  "description": "Un curry sec du nord de l’Inde associant chou-fleur, pommes de terre et petits pois aux épices douces.",
+  "cuisine": "Indienne",
+  "inspiration": "Pendjab",
+  "mealType": "diner-leger",
+  "complexity": 1,
+  "totalTimeMinutes": 33,
+  "baseServings": 2,
+  "ingredients": [
+    { "name": "Chou-fleur", "quantity": 250, "unit": "g", "shop": "Färm", "zone": "fruits-legumes", "grams": 250, "ciqualCode": "20038" },
+    { "name": "Pomme de terre", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 150, "ciqualCode": "4008" },
+    { "name": "Petits pois surgelés", "quantity": 100, "unit": "g", "shop": "Barn", "zone": "surgeles", "grams": 100, "ciqualCode": "20084" },
+    { "name": "Tomate", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 100, "ciqualCode": "20276" },
+    { "name": "Oignon", "quantity": 0.5, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 50, "ciqualCode": "20034" },
+    { "name": "Ail", "quantity": 1, "unit": "gousse", "shop": "Färm", "zone": "fruits-legumes", "grams": 4, "ciqualCode": "11000" },
+    { "name": "Curcuma", "quantity": 0.5, "unit": "c. à café", "shop": "Barn", "zone": "epices", "grams": 1, "ciqualCode": "11089" },
+    { "name": "Graines de cumin", "quantity": 1, "unit": "c. à café", "shop": "Barn", "zone": "epices", "grams": 2, "ciqualCode": "11042" },
+    { "name": "Huile de colza", "quantity": 1, "unit": "c. à café", "shop": "Barn", "zone": "epicerie-seche", "grams": 5, "ciqualCode": "17130" }
+  ],
+  "macrosPerServing": { "kcal": 179, "protein": 8, "carbs": 24, "fat": 4 },
+  "sourceUrl": "https://www.vegrecipesofindia.com/aloo-gobi-recipe/",
+  "timeline": [
+    { "description": "Détaillez le chou-fleur en fleurettes, coupez la pomme de terre en dés et émincez l’oignon et l’ail.", "equipment": [], "startMinute": 0, "durationMinutes": 7, "active": true },
+    { "description": "Faites revenir l’oignon, l’ail et le cumin dans une sauteuse.", "equipment": ["M1"], "startMinute": 7, "durationMinutes": 4, "active": true },
+    { "description": "Ajoutez le chou-fleur, les pommes de terre, la tomate et le curcuma. Couvrez et cuisez à feu doux.", "equipment": ["M1"], "startMinute": 11, "durationMinutes": 15, "active": false },
+    { "description": "Ajoutez les petits pois et poursuivez la cuisson jusqu’à ce que les légumes soient tendres.", "equipment": ["M1"], "startMinute": 26, "durationMinutes": 5, "active": false },
+    { "description": "Mélangez délicatement et servez sans attendre.", "equipment": [], "startMinute": 31, "durationMinutes": 2, "active": true }
+  ]
+}

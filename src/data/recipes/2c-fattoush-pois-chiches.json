@@ -1,0 +1,124 @@
+{
+  "id": "2c-fattoush-pois-chiches",
+  "name": "Fattoush aux pois chiches et pita grillée",
+  "description": "Salade de pita croustillante, tomate et pois chiches, assaisonnée au citron plutôt qu’au sumac.",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "ingredients": [
+    {
+      "name": "Pain pita",
+      "quantity": 70,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "boulangerie",
+      "grams": 70,
+      "ciqualCode": "7180"
+    },
+    {
+      "name": "Pois chiches en conserve, égouttés",
+      "quantity": 240,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 240,
+      "ciqualCode": "20532"
+    },
+    {
+      "name": "Salade verte",
+      "quantity": 120,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 120,
+      "ciqualCode": "20031"
+    },
+    {
+      "name": "Tomates",
+      "quantity": 250,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 250,
+      "ciqualCode": "20276"
+    },
+    {
+      "name": "Oignon",
+      "quantity": 50,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 50,
+      "ciqualCode": "20034"
+    },
+    {
+      "name": "Coriandre fraîche",
+      "quantity": 12,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 12,
+      "ciqualCode": "11094"
+    },
+    {
+      "name": "Jus de citron",
+      "quantity": 30,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 30,
+      "ciqualCode": "2028"
+    },
+    {
+      "name": "Huile d’olive",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 10,
+      "ciqualCode": "17270"
+    }
+  ],
+  "timeline": [
+    {
+      "description": "Préchauffez le four à 200 °C et découpez la pita en petits morceaux.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 4,
+      "active": true
+    },
+    {
+      "description": "Faites dorer la pita sur une plaque.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 4,
+      "durationMinutes": 8,
+      "active": false
+    },
+    {
+      "description": "Rincez les pois chiches ; coupez tomates, salade et oignon, puis ciselez la coriandre.",
+      "equipment": [],
+      "startMinute": 4,
+      "durationMinutes": 8,
+      "active": true
+    },
+    {
+      "description": "Mélangez citron et huile ; assaisonnez la salade et ajoutez la pita au dernier moment.",
+      "equipment": [],
+      "startMinute": 12,
+      "durationMinutes": 4,
+      "active": true
+    }
+  ],
+  "cuisine": "Libanaise",
+  "inspiration": "Cuisine libanaise",
+  "baseServings": 2,
+  "sourceUrl": "https://feelgoodfoodie.net/lebanese-recipes/",
+  "totalTimeMinutes": 16,
+  "macrosPerServing": {
+    "kcal": 325,
+    "protein": 13,
+    "carbs": 43,
+    "fat": 9
+  }
+}
