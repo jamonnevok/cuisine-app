@@ -17,7 +17,7 @@ export default defineConfig({
         theme_color: '#f5f2e9',
         background_color: '#f5f2e9',
         display: 'standalone',
-        start_url: '/cuisine-app/',
+        start_url: undefined,
         scope: '/cuisine-app/',
         icons: [
           {
