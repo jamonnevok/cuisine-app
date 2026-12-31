@@ -1,6 +1,45 @@
-import type { Recipe } from '../types';
+import type { CookingHistoryEntry, InspirationFilters, Recipe, Review } from '../types';
 
 const RECIPES_KEY = 'cuisine-recipes';
+const FILTERS_KEY = 'cuisine-inspiration-filters';
+
+export const defaultInspirationFilters: InspirationFilters = {
+  mealType: 'tous',
+  cuisines: [],
+  maxTime: 120,
+  maxComplexity: 3,
+  includeIngredients: [],
+  excludeIngredients: [],
+  noSoup: false,
+  cooked: 'tous',
+  minRating: 0
+};
+
+function readStored<T>(key: string, fallback: T): T {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? (JSON.parse(value) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function getInspirationFilters(): InspirationFilters {
+  const saved = readStored<Partial<InspirationFilters>>(FILTERS_KEY, {});
+  return { ...defaultInspirationFilters, ...saved };
+}
+
+export function saveInspirationFilters(filters: InspirationFilters): void {
+  localStorage.setItem(FILTERS_KEY, JSON.stringify(filters));
+}
+
+export function getCookingHistory(): CookingHistoryEntry[] {
+  return readStored<CookingHistoryEntry[]>('cuisine-cooking-history', []);
+}
+
+export function getReviews(): Review[] {
+  return readStored<Review[]>('cuisine-reviews', []);
+}
 
 const bundledRecipes = Object.values(
   import.meta.glob<Recipe>('./recipes/*.json', { eager: true, import: 'default' })

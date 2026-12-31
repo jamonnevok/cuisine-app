@@ -61,6 +61,7 @@ export interface Recipe {
   name: string;
   description: string;
   cuisine: string;
+  tags?: string[];
   mealType: MealType;
   complexity: 1 | 2 | 3;
   totalTimeMinutes: number;
@@ -69,6 +70,23 @@ export interface Recipe {
   macrosPerServing: Macros;
   sourceUrl: string;
   timeline: TimelineStep[];
+}
+
+export interface InspirationFilters {
+  mealType: MealType | 'tous';
+  cuisines: string[];
+  maxTime: number;
+  maxComplexity: 1 | 2 | 3;
+  includeIngredients: string[];
+  excludeIngredients: string[];
+  noSoup: boolean;
+  cooked: 'tous' | 'oui' | 'non';
+  minRating: number;
+}
+
+export interface CookingHistoryEntry {
+  recipeId: string;
+  cookedAt: string;
 }
 
 export interface Review {

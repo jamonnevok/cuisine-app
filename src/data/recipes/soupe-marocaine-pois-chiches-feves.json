@@ -3,6 +3,7 @@
   "name": "Soupe marocaine aux pois chiches et fèves",
   "description": "Une soupe complète aux pois chiches et fèves, parfumée au cumin et servie avec du pain pita.",
   "cuisine": "marocaine",
+  "tags": ["soupe"],
   "mealType": "diner-leger",
   "complexity": 1,
   "totalTimeMinutes": 34,
