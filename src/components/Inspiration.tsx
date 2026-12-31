@@ -109,7 +109,14 @@ export default function Inspiration({ recipes, onOpen }: { recipes: Recipe[]; on
     count: recipes.filter((recipe) => matches(recipe, { ...filters, [key]: defaultInspirationFilters[key] })).length
   })).sort((a, b) => b.count - a.count)[0];
 
+  function cancelRoll() {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    setRolling(false);
+  }
+
   function update<K extends FilterKey>(key: K, value: InspirationFilters[K]) {
+    cancelRoll();
     setFilters((current) => ({ ...current, [key]: value }));
   }
 
@@ -117,13 +124,14 @@ export default function Inspiration({ recipes, onOpen }: { recipes: Recipe[]; on
     const choices = matching.length > 1 ? matching.filter((recipe) => recipe.id !== previousId.current) : matching;
     if (!choices.length || rolling) return;
     const next = choices[Math.floor(Math.random() * choices.length)];
-    previousId.current = next.id;
     setRolling(true);
     setSelectedId(null);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     timer.current = setTimeout(() => {
+      previousId.current = next.id;
       setSelectedId(next.id);
       setRolling(false);
+      timer.current = null;
     }, reducedMotion ? 0 : 800);
   }
 
@@ -225,7 +233,10 @@ export default function Inspiration({ recipes, onOpen }: { recipes: Recipe[]; on
                 onClick={() => update('minRating', rating)}>{rating === 0 ? 'Toutes' : `${rating} ★`}</button>
             ))}</div>
           </fieldset>
-          <button type="button" className="secondary-button reset-filters" onClick={() => setFilters(defaultInspirationFilters)}>Réinitialiser</button>
+          <button type="button" className="secondary-button reset-filters" onClick={() => {
+            cancelRoll();
+            setFilters(defaultInspirationFilters);
+          }}>Réinitialiser</button>
         </div>
       </dialog>
     </section>
