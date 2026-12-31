@@ -37,7 +37,7 @@ function scaleDescription(description: string, ratio: number): string {
         name: '', quantity: Number(number.replace(',', '.')), unit: rawUnit.replace(/s$/, ''),
         shop: 'Barn', zone: 'epicerie-seche'
       }, ratio)))
-    .replace(/\bune pincée\b/gi, () => formatQuantity(scaleProduct({
+    .replace(/\bune pincée(?![\p{L}])/giu, () => formatQuantity(scaleProduct({
       name: '', quantity: 1, unit: 'pincée', shop: 'Barn', zone: 'epicerie-seche'
     }, ratio)));
 }
@@ -58,7 +58,7 @@ export interface ScaledStep extends TimelineStep {
 export function scaleTimeline(recipe: Recipe, servings: number): { steps: ScaledStep[]; batches: number; totalTime: number } {
   const ratio = servings / recipe.baseServings;
   const batches = Math.max(1, ...recipe.timeline.map((step) =>
-    step.equipment.includes('thermomix') ? Math.ceil(((step.tm6VolumeLiters ?? 0) * ratio) / 2.2) : 1
+    step.equipment.includes('thermomix') ? Math.ceil(((step.tm6VolumeLiters ?? 0) * ratio - 1e-9) / 2.2) : 1
   ));
   const batchRatio = ratio / batches;
   const original = [...recipe.timeline].sort((a, b) => a.startMinute - b.startMinute);
@@ -67,11 +67,19 @@ export function scaleTimeline(recipe: Recipe, servings: number): { steps: Scaled
   for (let batch = 1; batch <= batches; batch++) {
     const scheduled: ScaledStep[] = [];
     original.forEach((step, index) => {
-      let start = 0;
+      const completed = original.slice(0, index).filter((previous) =>
+        previous.startMinute + previous.durationMinutes <= step.startMinute
+      );
+      const latestEnd = Math.max(0, ...completed.map((previous) => previous.startMinute + previous.durationMinutes));
+      const idleGap = step.startMinute - latestEnd;
+      let start = completed.length === 0 && !original.slice(0, index).some((previous) =>
+        previous.startMinute + previous.durationMinutes > step.startMinute
+      ) ? step.startMinute : 0;
       for (let i = 0; i < index; i++) {
         const previous = original[i];
         if (previous.startMinute + previous.durationMinutes <= step.startMinute || conflicts(previous, step)) {
-          start = Math.max(start, scheduled[i].startMinute + scheduled[i].durationMinutes);
+          const gap = previous.startMinute + previous.durationMinutes === latestEnd ? idleGap : 0;
+          start = Math.max(start, scheduled[i].startMinute + scheduled[i].durationMinutes + gap);
         }
       }
       scheduled.push({
