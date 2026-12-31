@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const recipesDir = `${root}src/data/recipes`;
+const substitutionsDir = `${root}src/data/substitutions`;
 const checkDir = `${root}node_modules/.tmp/validate`;
 
 const BURNERS = ['XS', 'M1', 'M2', 'L', 'XL'];
@@ -153,6 +154,94 @@ for (const { file, recipe } of recipes) {
   }
   checkMacros(recipe, report);
   checkTimeline(recipe, report);
+}
+
+// 3. Lot 2A : inspirations, cuisine, contraintes nutritionnelles et substitutions.
+const lot2a = recipes.filter(({ recipe }) => recipe.id.startsWith('2a-'));
+const lot2aReport = (message) => errors.push(`Lot 2A : ${message}`);
+if (lot2a.length !== 25) lot2aReport(`25 recettes attendues, ${lot2a.length} trouvées`);
+const ottolenghi = lot2a.filter(({ recipe }) => recipe.inspiration === 'Ottolenghi');
+if (ottolenghi.length !== 15) lot2aReport(`15 recettes Ottolenghi attendues, ${ottolenghi.length} trouvées`);
+const frenchBelgian = lot2a.filter(({ recipe }) => ['Française', 'Belge'].includes(recipe.cuisine));
+if (frenchBelgian.length !== 10) lot2aReport(`10 recettes françaises ou belges attendues, ${frenchBelgian.length} trouvées`);
+
+for (const { file, recipe } of ottolenghi) {
+  const report = (message) => errors.push(`${file} : ${message}`);
+  if (!URL.canParse(recipe.sourceUrl) || !new URL(recipe.sourceUrl).hostname.endsWith('ottolenghi.co.uk')) {
+    report('sourceUrl doit pointer vers le site officiel Ottolenghi');
+  }
+}
+
+for (const { file, recipe } of lot2a) {
+  const report = (message) => errors.push(`${file} : ${message}`);
+  if (recipe.mealType === 'dejeuner-recup' && recipe.macrosPerServing.protein < 25) {
+    report('un déjeuner récup doit apporter au moins 25 g de protéines par portion');
+  }
+  if (recipe.mealType === 'diner-leger' && recipe.macrosPerServing.kcal > 550) {
+    report('un dîner léger ne doit pas dépasser 550 kcal par portion');
+  }
+}
+
+const duplicateNames = new Set();
+for (const { recipe } of recipes) {
+  const name = recipe.name.toLocaleLowerCase('fr').normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  if (duplicateNames.has(name)) lot2aReport(`nom de recette en double : « ${recipe.name} »`);
+  duplicateNames.add(name);
+}
+
+const lot2aOvenRecipes = lot2a.filter(({ recipe }) => recipe.timeline.some(
+  (step) => step.equipment.includes('four') && step.ovenLevels === OVEN_LEVELS
+));
+if (lot2aOvenRecipes.length < 5) lot2aReport('au moins 5 recettes doivent occuper les 3 niveaux du four');
+const lot2aTm6Recipes = lot2a.filter(({ recipe }) => recipe.timeline.some((step) => step.equipment.includes('thermomix')));
+if (lot2aTm6Recipes.length < 6 || lot2aTm6Recipes.length > 10) {
+  lot2aReport(`6 à 10 recettes TM6 attendues pour environ un tiers, ${lot2aTm6Recipes.length} trouvées`);
+}
+const lot2aFancyRecipes = lot2a.filter(({ recipe }) => recipe.complexity === 3);
+if (lot2aFancyRecipes.length < 6 || lot2aFancyRecipes.length > 10) {
+  lot2aReport(`6 à 10 recettes un peu élaborées attendues, ${lot2aFancyRecipes.length} trouvées`);
+}
+const lot2aSoups = lot2a.filter(({ recipe }) => recipe.tags?.includes('soupe'));
+if (lot2aSoups.length > Math.floor(lot2a.length * 0.1)) lot2aReport('les soupes ne doivent pas dépasser 10 % du lot');
+for (const cuisine of ['Française', 'Belge', 'Libanaise', 'Turque']) {
+  if (!lot2a.some(({ recipe }) => recipe.cuisine === cuisine)) {
+    lot2aReport(`la cuisine « ${cuisine} » doit être représentée`);
+  }
+}
+
+const substitutionFiles = readdirSync(substitutionsDir).filter((file) => file.endsWith('.json'));
+const substitutions = new Map();
+for (const file of substitutionFiles) {
+  try {
+    const substitution = JSON.parse(readFileSync(`${substitutionsDir}/${file}`, 'utf8'));
+    if (file !== `${substitution.id}.json`) errors.push(`${file} : le fichier doit s’appeler ${substitution.id}.json`);
+    if (!substitution.ingredientName?.trim() || !Array.isArray(substitution.alternatives)
+      || substitution.alternatives.length === 0 || substitution.alternatives.some((item) => !item.trim())) {
+      errors.push(`${file} : fournir un ingrédient et au moins un remplacement`);
+    }
+    if (substitutions.has(substitution.id)) errors.push(`${file} : identifiant de substitution en double`);
+    substitutions.set(substitution.id, substitution);
+  } catch (error) {
+    errors.push(`${file} : JSON de substitution invalide (${error.message})`);
+  }
+}
+
+const existingIngredientNames = new Set(recipes
+  .filter(({ recipe }) => !recipe.id.startsWith('2a-'))
+  .flatMap(({ recipe }) => recipe.ingredients.map((ingredient) => ingredient.name)));
+for (const { file, recipe } of lot2a) {
+  for (const ingredient of recipe.ingredients) {
+    if (existingIngredientNames.has(ingredient.name)) continue;
+    if (!ingredient.substitutionId) {
+      errors.push(`${file} : ajouter un fichier de substitution pour « ${ingredient.name} »`);
+      continue;
+    }
+    const substitution = substitutions.get(ingredient.substitutionId);
+    if (!substitution) errors.push(`${file} : substitution « ${ingredient.substitutionId} » absente`);
+    else if (substitution.ingredientName !== ingredient.name) {
+      errors.push(`${file} : la substitution « ${ingredient.substitutionId} » ne correspond pas à « ${ingredient.name} »`);
+    }
+  }
 }
 
 if (errors.length) fail(errors);

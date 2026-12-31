@@ -1,0 +1,26 @@
+{
+  "id": "2a-stoemp-lentilles-tofu",
+  "name": "Stoemp aux lentilles et tofu",
+  "description": "Une purée rustique de pommes de terre et poireaux servie avec des lentilles et du tofu doré.",
+  "cuisine": "Belge",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "totalTimeMinutes": 35,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Pomme de terre","quantity":200,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":200,"ciqualCode":"4008","substitutionId":"pomme-de-terre"},
+    {"name":"Lentilles vertes cuites, égouttées","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20587"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Poireau","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20039","substitutionId":"poireau"},
+    {"name":"Crème de soja","quantity":30,"unit":"g","shop":"Färm","zone":"frais","grams":30,"ciqualCode":"11214"},
+    {"name":"Huile de colza","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17130"}
+  ],
+  "macrosPerServing": {"kcal":475,"protein":32,"carbs":46,"fat":14},
+  "sourceUrl": "https://fr.wikipedia.org/wiki/Stoemp",
+  "timeline": [
+    {"description":"Épluchez les pommes de terre et coupez le poireau.","equipment":[],"startMinute":0,"durationMinutes":8,"active":true},
+    {"description":"Faites cuire les pommes de terre et le poireau dans une casserole.","equipment":["L"],"startMinute":8,"durationMinutes":17,"active":false},
+    {"description":"Réchauffez les lentilles et faites dorer le tofu à la poêle.","equipment":["M1"],"startMinute":17,"durationMinutes":12,"active":true},
+    {"description":"Écrasez les légumes avec la crème de soja et servez avec les lentilles.","equipment":[],"startMinute":29,"durationMinutes":6,"active":true}
+  ]
+}

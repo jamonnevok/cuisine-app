@@ -1,0 +1,29 @@
+{
+  "id": "2a-aubergine-harissa-tofu",
+  "name": "Aubergine rôtie au tofu, citron et harissa",
+  "description": "Une aubergine tendre au four, accompagnée de tofu assaisonné et de sésame.",
+  "cuisine": "Libanaise",
+  "inspiration": "Ottolenghi",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Aubergine","quantity":200,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":200,"ciqualCode":"20053","substitutionId":"aubergine"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Pois chiches en conserve, égouttés","quantity":150,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":150,"ciqualCode":"20532"},
+    {"name":"Tomates","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20276"},
+    {"name":"Harissa","quantity":5,"unit":"g","shop":"Barn","zone":"epices","grams":5,"ciqualCode":"11112"},
+    {"name":"Graines de sésame grillées","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"15038"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Pain pita","quantity":30,"unit":"g","shop":"Barn","zone":"boulangerie","grams":30,"ciqualCode":"7180"}
+  ],
+  "macrosPerServing": {"kcal":346,"protein":21,"carbs":26,"fat":15},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/burnt-aubergine-feta-harissa-oil",
+  "timeline": [
+    {"description":"Coupez l’aubergine en deux et chauffez le four à 210 °C.","equipment":[],"startMinute":0,"durationMinutes":10,"active":true},
+    {"description":"Faites rôtir les aubergines sur les trois niveaux du four.","equipment":["four"],"startMinute":10,"durationMinutes":25,"active":false,"ovenLevels":3},
+    {"description":"Mélangez le tofu émietté avec la tomate et la harissa.","equipment":[],"startMinute":25,"durationMinutes":8,"active":true},
+    {"description":"Parsemez de sésame et servez avec la pita.","equipment":[],"startMinute":35,"durationMinutes":5,"active":true}
+  ]
+}

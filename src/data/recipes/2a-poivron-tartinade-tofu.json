@@ -1,0 +1,28 @@
+{
+  "id": "2a-poivron-tartinade-tofu",
+  "name": "Tartinade de poivron rôti, tofu et sésame",
+  "description": "Une tartinade chaude de poivron et tofu, accompagnée de pain pita.",
+  "cuisine": "Turque",
+  "inspiration": "Ottolenghi",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Poivron jaune","quantity":200,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":200,"ciqualCode":"20061","substitutionId":"poivron-jaune"},
+    {"name":"Tofu ferme","quantity":100,"unit":"g","shop":"Färm","zone":"frais","grams":100,"ciqualCode":"20904"},
+    {"name":"Pois chiches en conserve, égouttés","quantity":200,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":200,"ciqualCode":"20532"},
+    {"name":"Graines de sésame grillées","quantity":8,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":8,"ciqualCode":"15038"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Pain pita","quantity":50,"unit":"g","shop":"Barn","zone":"boulangerie","grams":50,"ciqualCode":"7180"},
+    {"name":"Jus de citron","quantity":10,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":10,"ciqualCode":"2028"}
+  ],
+  "macrosPerServing": {"kcal":334,"protein":17,"carbs":34,"fat":12},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/roast-red-pepper-dip-lemon-olive-salsa",
+  "timeline": [
+    {"description":"Coupez le poivron en larges morceaux et préchauffez le four à 210 °C.","equipment":[],"startMinute":0,"durationMinutes":10,"active":true},
+    {"description":"Faites rôtir les poivrons sur les trois niveaux du four.","equipment":["four"],"startMinute":10,"durationMinutes":25,"active":false,"ovenLevels":3},
+    {"description":"Écrasez le tofu, les pois chiches et le sésame avec le citron.","equipment":[],"startMinute":25,"durationMinutes":8,"active":true},
+    {"description":"Servez la tartinade chaude avec le pain pita.","equipment":[],"startMinute":35,"durationMinutes":5,"active":true}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "2a-tarte-legumes-rotis",
+  "name": "Tarte fine aux légumes rôtis et crème végétale",
+  "description": "Une pâte croustillante garnie de courgette et d’aubergine rôties.",
+  "cuisine": "méditerranéenne",
+  "inspiration": "Ottolenghi",
+  "mealType": "diner-leger",
+  "complexity": 3,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Farine de blé","quantity":100,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":100,"ciqualCode":"9435"},
+    {"name":"Courgette","quantity":200,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":200,"ciqualCode":"20054","substitutionId":"courgette"},
+    {"name":"Aubergine","quantity":150,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":150,"ciqualCode":"20053","substitutionId":"aubergine"},
+    {"name":"Tofu ferme","quantity":100,"unit":"g","shop":"Färm","zone":"frais","grams":100,"ciqualCode":"20904"},
+    {"name":"Crème de soja","quantity":40,"unit":"g","shop":"Färm","zone":"frais","grams":40,"ciqualCode":"11214"},
+    {"name":"Eau","quantity":25,"unit":"ml","shop":"Barn","zone":"epicerie-seche","grams":25,"ciqualCode":"18066"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"}
+  ],
+  "macrosPerServing": {"kcal":334,"protein":14,"carbs":41,"fat":11},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/roast-vegetable-tart",
+  "timeline": [
+    {"description":"Préparez une pâte avec la farine, l’eau et l’huile puis chauffez le four.","equipment":[],"startMinute":0,"durationMinutes":10,"active":true},
+    {"description":"Faites cuire la tarte sur des plaques réparties aux trois niveaux du four.","equipment":["four"],"startMinute":10,"durationMinutes":25,"active":false,"ovenLevels":3},
+    {"description":"Mélangez le tofu et la crème pour une garniture onctueuse.","equipment":[],"startMinute":25,"durationMinutes":8,"active":true},
+    {"description":"Garnissez la tarte et servez.","equipment":[],"startMinute":35,"durationMinutes":5,"active":true}
+  ]
+}

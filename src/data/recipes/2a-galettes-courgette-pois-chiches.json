@@ -1,0 +1,28 @@
+{
+  "id": "2a-galettes-courgette-pois-chiches",
+  "name": "Galettes de courgette aux pois chiches",
+  "description": "Des galettes dorées aux courgettes, pois chiches et tofu, servies avec une sauce tomate rapide.",
+  "cuisine": "Turque",
+  "inspiration": "Ottolenghi",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "totalTimeMinutes": 32,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Courgette","quantity":120,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":120,"ciqualCode":"20054","substitutionId":"courgette"},
+    {"name":"Pois chiches en conserve, égouttés","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20532"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Petits pois surgelés","quantity":100,"unit":"g","shop":"Barn","zone":"surgeles","grams":100,"ciqualCode":"20084"},
+    {"name":"Farine de blé","quantity":15,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":15,"ciqualCode":"9435"},
+    {"name":"Tomates","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20276"},
+    {"name":"Huile de colza","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17130"}
+  ],
+  "macrosPerServing": {"kcal":436,"protein":28,"carbs":38,"fat":15},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/courgette-chickpea-meatballs-spicy-tomato-sauce",
+  "timeline": [
+    {"description":"Râpez la courgette et égouttez les pois chiches.","equipment":[],"startMinute":0,"durationMinutes":7,"active":true},
+    {"description":"Hachez les pois chiches et le tofu au TM6.","equipment":["thermomix"],"startMinute":7,"durationMinutes":2,"active":true,"tm6VolumeLiters":0.8},
+    {"description":"Formez les galettes et faites-les dorer à la poêle.","equipment":["L"],"startMinute":9,"durationMinutes":12,"active":true},
+    {"description":"Réchauffez les tomates et les petits pois puis servez avec les galettes.","equipment":["M1"],"startMinute":21,"durationMinutes":11,"active":true}
+  ]
+}

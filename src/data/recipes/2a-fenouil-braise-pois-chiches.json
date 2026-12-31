@@ -1,0 +1,30 @@
+{
+  "id": "2a-fenouil-braise-pois-chiches",
+  "name": "Fenouil braisé aux pois chiches et citron",
+  "description": "Le fenouil mijote avec tomates, pois chiches et citron pour un dîner léger.",
+  "cuisine": "méditerranéenne",
+  "inspiration": "Ottolenghi",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "totalTimeMinutes": 32,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Fenouil","quantity":150,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":150,"ciqualCode":"20037","substitutionId":"fenouil"},
+    {"name":"Pois chiches en conserve, égouttés","quantity":200,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":200,"ciqualCode":"20532"},
+    {"name":"Tofu ferme","quantity":100,"unit":"g","shop":"Färm","zone":"frais","grams":100,"ciqualCode":"20904"},
+    {"name":"Tomates","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20276"},
+    {"name":"Jus de citron","quantity":15,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":15,"ciqualCode":"2028"},
+    {"name":"Semoule de blé","quantity":60,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":60,"ciqualCode":"9610"},
+    {"name":"Eau","quantity":160,"unit":"ml","shop":"Barn","zone":"epicerie-seche","grams":160,"ciqualCode":"18066"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Cumin moulu","quantity":1,"unit":"g","shop":"Barn","zone":"epices","grams":1,"ciqualCode":"11042"}
+  ],
+  "macrosPerServing": {"kcal":350,"protein":18,"carbs":42,"fat":10},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/braised-fennel-capers-olives",
+  "timeline": [
+    {"description":"Coupez le fenouil en quartiers et préparez les tomates.","equipment":[],"startMinute":0,"durationMinutes":7,"active":true},
+    {"description":"Faites revenir le fenouil avec le cumin au TM6.","equipment":["thermomix"],"startMinute":7,"durationMinutes":5,"active":true,"tm6VolumeLiters":0.8},
+    {"description":"Ajoutez les tomates et les pois chiches puis laissez braiser.","equipment":["thermomix"],"startMinute":12,"durationMinutes":13,"active":false,"tm6VolumeLiters":1.4},
+    {"description":"Préparez la semoule et terminez avec le citron.","equipment":[],"startMinute":25,"durationMinutes":7,"active":true}
+  ]
+}

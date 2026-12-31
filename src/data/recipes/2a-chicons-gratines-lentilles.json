@@ -1,0 +1,28 @@
+{
+  "id": "2a-chicons-gratines-lentilles",
+  "name": "Chicons gratinés aux lentilles",
+  "description": "Des endives fondantes sous une sauce végétale légère, avec des lentilles en accompagnement.",
+  "cuisine": "Belge",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "totalTimeMinutes": 35,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Endive","quantity":250,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":250,"ciqualCode":"20032","substitutionId":"endive"},
+    {"name":"Lentilles vertes cuites, égouttées","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20587"},
+    {"name":"Tofu ferme","quantity":100,"unit":"g","shop":"Färm","zone":"frais","grams":100,"ciqualCode":"20904"},
+    {"name":"Pomme de terre","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"4008","substitutionId":"pomme-de-terre"},
+    {"name":"Crème de soja","quantity":25,"unit":"g","shop":"Färm","zone":"frais","grams":25,"ciqualCode":"11214"},
+    {"name":"Farine de blé","quantity":15,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":15,"ciqualCode":"9435"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Noix de muscade","quantity":1,"unit":"g","shop":"Barn","zone":"epices","grams":1,"ciqualCode":"11048"}
+  ],
+  "macrosPerServing": {"kcal":392,"protein":26,"carbs":43,"fat":10},
+  "sourceUrl": "https://fr.wikipedia.org/wiki/Chicon_au_gratin",
+  "timeline": [
+    {"description":"Coupez les endives en deux et chauffez le four à 200 °C.","equipment":[],"startMinute":0,"durationMinutes":8,"active":true},
+    {"description":"Faites cuire les endives à la vapeur dans une casserole.","equipment":["L"],"startMinute":8,"durationMinutes":15,"active":false},
+    {"description":"Préparez une sauce en mélangeant la farine, la crème de soja et la muscade.","equipment":["M1"],"startMinute":15,"durationMinutes":8,"active":true},
+    {"description":"Nappez les endives et faites gratiner au four.","equipment":["four"],"startMinute":23,"durationMinutes":12,"active":false}
+  ]
+}

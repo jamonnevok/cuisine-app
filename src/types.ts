@@ -33,8 +33,16 @@ export interface Ingredient extends IngredientProduct {
   grams: number;
   /** Code de l’aliment dans src/data/ciqual.json. */
   ciqualCode: string;
+  /** Identifiant du fichier de substitution facultatif. */
+  substitutionId?: string;
   /** Version laitière facultative, non comptée dans les macros. */
   dairyVariant?: IngredientProduct;
+}
+
+export interface IngredientSubstitutions {
+  id: string;
+  ingredientName: string;
+  alternatives: string[];
 }
 
 export interface TimelineStep {
@@ -61,6 +69,7 @@ export interface Recipe {
   name: string;
   description: string;
   cuisine: string;
+  inspiration?: string;
   tags?: string[];
   mealType: MealType;
   complexity: 1 | 2 | 3;
@@ -75,6 +84,7 @@ export interface Recipe {
 export interface InspirationFilters {
   mealType: MealType | 'tous';
   cuisines: string[];
+  inspirations: string[];
   maxTime: number;
   maxComplexity: 1 | 2 | 3;
   includeIngredients: string[];

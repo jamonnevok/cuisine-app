@@ -1,0 +1,27 @@
+{
+  "id": "2a-tarte-poireaux-lentilles",
+  "name": "Tarte aux poireaux, tofu et lentilles",
+  "description": "Une tarte nourrissante avec une pâte simple, des poireaux fondants et une garniture protéinée.",
+  "cuisine": "Française",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Poireau","quantity":120,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":120,"ciqualCode":"20039","substitutionId":"poireau"},
+    {"name":"Farine de blé","quantity":100,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":100,"ciqualCode":"9435"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Lentilles vertes cuites, égouttées","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20587"},
+    {"name":"Crème de soja","quantity":20,"unit":"g","shop":"Färm","zone":"frais","grams":20,"ciqualCode":"11214"},
+    {"name":"Eau","quantity":35,"unit":"ml","shop":"Barn","zone":"epicerie-seche","grams":35,"ciqualCode":"18066"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"}
+  ],
+  "macrosPerServing": {"kcal":563,"protein":35,"carbs":66,"fat":14},
+  "sourceUrl": "https://fr.wikipedia.org/wiki/Tarte_aux_poireaux",
+  "timeline": [
+    {"description":"Mélangez la farine, l’eau et l’huile pour former une pâte.","equipment":[],"startMinute":0,"durationMinutes":8,"active":true},
+    {"description":"Émincez le poireau et faites-le fondre à la poêle.","equipment":["L"],"startMinute":8,"durationMinutes":10,"active":true},
+    {"description":"Garnissez la pâte avec le tofu, les lentilles, la crème et le poireau.","equipment":[],"startMinute":18,"durationMinutes":7,"active":true},
+    {"description":"Faites cuire la tarte au four.","equipment":["four"],"startMinute":25,"durationMinutes":15,"active":false}
+  ]
+}

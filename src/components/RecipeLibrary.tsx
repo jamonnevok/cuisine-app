@@ -33,7 +33,10 @@ export default function RecipeLibrary({ recipes, onOpen }: Props) {
     const text = normalize([recipe.name, ...recipe.ingredients.map((ingredient) => ingredient.name)].join(' '));
     return words.every((word) => text.includes(word));
   });
-  const cuisines = [...new Set(matches.map((recipe) => recipe.cuisine))].sort((a, b) => a.localeCompare(b, 'fr'));
+  const cuisineRecipes = matches.filter((recipe) => !recipe.inspiration);
+  const cuisines = [...new Set(cuisineRecipes.map((recipe) => recipe.cuisine))].sort((a, b) => a.localeCompare(b, 'fr'));
+  const inspirations = [...new Set(matches.flatMap((recipe) => recipe.inspiration ? [recipe.inspiration] : []))]
+    .sort((a, b) => a.localeCompare(b, 'fr'));
 
   return (
     <>
@@ -61,8 +64,32 @@ export default function RecipeLibrary({ recipes, onOpen }: Props) {
         <section key={cuisine} className="cuisine-section">
           <h2>{capitalize(cuisine)}</h2>
           <div className="recipe-row">
-            {matches
+            {cuisineRecipes
               .filter((recipe) => recipe.cuisine === cuisine)
+              .map((recipe) => (
+                <button key={recipe.id} type="button" className="recipe-card" onClick={() => onOpen(recipe.id)}>
+                  <CuisineImage cuisine={recipe.cuisine} />
+                  <span className="card-body">
+                    <span className="card-name">{recipe.name}</span>
+                    <span className="card-meta">
+                      <span>⏱ {formatTime(recipe.totalTimeMinutes)}</span>
+                      <Complexity level={recipe.complexity} />
+                    </span>
+                    <span>{recipe.macrosPerServing.protein} g de protéines</span>
+                    <span className="stars" role="img" aria-label="Pas encore de note">☆☆☆☆☆</span>
+                  </span>
+                </button>
+              ))}
+          </div>
+        </section>
+      ))}
+
+      {inspirations.map((inspiration) => (
+        <section key={inspiration} className="cuisine-section">
+          <h2>Inspiration : {inspiration}</h2>
+          <div className="recipe-row">
+            {matches
+              .filter((recipe) => recipe.inspiration === inspiration)
               .map((recipe) => (
                 <button key={recipe.id} type="button" className="recipe-card" onClick={() => onOpen(recipe.id)}>
                   <CuisineImage cuisine={recipe.cuisine} />

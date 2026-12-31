@@ -1,0 +1,28 @@
+{
+  "id": "2a-makloubeh-legumes",
+  "name": "Riz renversé aux légumes et aux pois chiches",
+  "description": "Un plat en couches de riz, légumes et tofu, servi retourné dans un grand plat.",
+  "cuisine": "Libanaise",
+  "inspiration": "Ottolenghi",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "totalTimeMinutes": 35,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Riz blanc","quantity":50,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":50,"ciqualCode":"9100"},
+    {"name":"Pois chiches en conserve, égouttés","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20532"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Chou-fleur","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20038","substitutionId":"chou-fleur"},
+    {"name":"Aubergine","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20053","substitutionId":"aubergine"},
+    {"name":"Tomates","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20276"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"}
+  ],
+  "macrosPerServing": {"kcal":473,"protein":27,"carbs":49,"fat":16},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/vegetable-makloubeh",
+  "timeline": [
+    {"description":"Rincez le riz et coupez les légumes en morceaux.","equipment":[],"startMinute":0,"durationMinutes":7,"active":true},
+    {"description":"Mélangez les légumes au TM6 pour les répartir uniformément.","equipment":["thermomix"],"startMinute":7,"durationMinutes":5,"active":true,"tm6VolumeLiters":0.6},
+    {"description":"Ajoutez le riz, les légumes et les pois chiches puis cuisez doucement.","equipment":["thermomix"],"startMinute":12,"durationMinutes":18,"active":false,"tm6VolumeLiters":1.8},
+    {"description":"Retournez le contenu du bol dans un plat et servez avec le tofu.","equipment":[],"startMinute":30,"durationMinutes":5,"active":true}
+  ]
+}

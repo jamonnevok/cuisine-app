@@ -1,0 +1,27 @@
+{
+  "id": "2a-quiche-poireaux-sans-pate",
+  "name": "Quiche sans pâte aux poireaux",
+  "description": "Une quiche légère aux poireaux avec œufs, crème de soja et une fine couche de farine.",
+  "cuisine": "Française",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "totalTimeMinutes": 38,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Poireau","quantity":120,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":120,"ciqualCode":"20039","substitutionId":"poireau"},
+    {"name":"Œufs","quantity":150,"unit":"g","shop":"Barn","zone":"frais","grams":150,"ciqualCode":"22000"},
+    {"name":"Tofu ferme","quantity":100,"unit":"g","shop":"Färm","zone":"frais","grams":100,"ciqualCode":"20904"},
+    {"name":"Crème de soja","quantity":40,"unit":"g","shop":"Färm","zone":"frais","grams":40,"ciqualCode":"11214"},
+    {"name":"Farine de blé","quantity":50,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":50,"ciqualCode":"9435"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Noix de muscade","quantity":1,"unit":"g","shop":"Barn","zone":"epices","grams":1,"ciqualCode":"11048"}
+  ],
+  "macrosPerServing": {"kcal":339,"protein":20,"carbs":23,"fat":18},
+  "sourceUrl": "https://fr.wikipedia.org/wiki/Quiche",
+  "timeline": [
+    {"description":"Faites revenir le poireau émincé à la poêle.","equipment":["L"],"startMinute":0,"durationMinutes":9,"active":true},
+    {"description":"Battez les œufs avec la crème, la farine et la muscade.","equipment":[],"startMinute":9,"durationMinutes":6,"active":true},
+    {"description":"Mélangez le poireau à l’appareil et versez dans un moule.","equipment":[],"startMinute":15,"durationMinutes":5,"active":true},
+    {"description":"Faites cuire la quiche au four jusqu’à ce qu’elle soit prise.","equipment":["four"],"startMinute":20,"durationMinutes":18,"active":false}
+  ]
+}

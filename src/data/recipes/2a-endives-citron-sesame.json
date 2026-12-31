@@ -1,0 +1,29 @@
+{
+  "id": "2a-endives-citron-sesame",
+  "name": "Barquettes d’endive aux pois chiches et citron",
+  "description": "Des feuilles croquantes garnies de pois chiches tièdes, de sésame et de citron.",
+  "cuisine": "Libanaise",
+  "inspiration": "Ottolenghi",
+  "mealType": "diner-leger",
+  "complexity": 3,
+  "totalTimeMinutes": 30,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Endive","quantity":200,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":200,"ciqualCode":"20032","substitutionId":"endive"},
+    {"name":"Pois chiches en conserve, égouttés","quantity":100,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":100,"ciqualCode":"20532"},
+    {"name":"Tofu ferme","quantity":100,"unit":"g","shop":"Färm","zone":"frais","grams":100,"ciqualCode":"20904"},
+    {"name":"Pomme de terre","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"4008","substitutionId":"pomme-de-terre"},
+    {"name":"Graines de sésame grillées","quantity":8,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":8,"ciqualCode":"15038"},
+    {"name":"Jus de citron","quantity":15,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":15,"ciqualCode":"2028"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Pain pita","quantity":30,"unit":"g","shop":"Barn","zone":"boulangerie","grams":30,"ciqualCode":"7180"}
+  ],
+  "macrosPerServing": {"kcal":277,"protein":14,"carbs":28,"fat":10},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/chicory-boats-feta-walnut-pomegranate",
+  "timeline": [
+    {"description":"Séparez les feuilles d’endive et coupez la pomme de terre.","equipment":[],"startMinute":0,"durationMinutes":6,"active":true},
+    {"description":"Cuisez la pomme de terre et réchauffez les pois chiches.","equipment":["M1"],"startMinute":6,"durationMinutes":8,"active":true},
+    {"description":"Assaisonnez les pois chiches avec le citron puis garnissez les feuilles.","equipment":[],"startMinute":14,"durationMinutes":10,"active":true},
+    {"description":"Parsemez de sésame et accompagnez de pita.","equipment":[],"startMinute":24,"durationMinutes":6,"active":true}
+  ]
+}

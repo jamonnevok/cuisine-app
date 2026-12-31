@@ -1,0 +1,27 @@
+{
+  "id": "2a-ratatouille-lentilles-tofu",
+  "name": "Ratatouille aux lentilles et tofu",
+  "description": "Une ratatouille mijotée avec des lentilles et du tofu pour en faire un plat complet.",
+  "cuisine": "Française",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "totalTimeMinutes": 38,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Aubergine","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20053","substitutionId":"aubergine"},
+    {"name":"Courgette","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20054","substitutionId":"courgette"},
+    {"name":"Poivron jaune","quantity":50,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":50,"ciqualCode":"20061","substitutionId":"poivron-jaune"},
+    {"name":"Tomates","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20276"},
+    {"name":"Lentilles vertes cuites, égouttées","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20587"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"}
+  ],
+  "macrosPerServing": {"kcal":393,"protein":30,"carbs":32,"fat":12},
+  "sourceUrl": "https://fr.wikipedia.org/wiki/Ratatouille",
+  "timeline": [
+    {"description":"Coupez l’aubergine, la courgette et le poivron en dés.","equipment":[],"startMinute":0,"durationMinutes":8,"active":true},
+    {"description":"Faites revenir les légumes dans une cocotte avec l’huile.","equipment":["L"],"startMinute":8,"durationMinutes":10,"active":true},
+    {"description":"Ajoutez les tomates, les lentilles et le tofu puis laissez mijoter.","equipment":["L"],"startMinute":18,"durationMinutes":15,"active":false},
+    {"description":"Mélangez et servez dès que les légumes sont tendres.","equipment":[],"startMinute":33,"durationMinutes":5,"active":true}
+  ]
+}
