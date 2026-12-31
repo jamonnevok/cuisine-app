@@ -40,6 +40,12 @@ npm run validate
 
 Le site n’est pas publié si une recette est invalide.
 
+## Activer le partage du foyer
+
+Dans la console Firebase du projet, créez une base **Cloud Firestore** et activez le fournisseur **Anonyme** dans **Authentication > Sign-in method**. Ensuite, dans **Firestore Database > Règles**, remplacez les règles affichées par le contenu du fichier `firestore.rules` à la racine du dépôt, puis cliquez sur **Publier**.
+
+Dans l’application, ouvrez les paramètres (⚙), puis « Partager avec ma femme » pour envoyer le lien à l’autre téléphone. Toute personne possédant ce lien peut accéder au foyer : ne le partagez qu’avec une personne de confiance. Lors de la première connexion, les anciennes données locales sont envoyées vers le foyer ; ensuite, les modifications sont synchronisées, y compris après un passage hors connexion. Une connexion est nécessaire pour la première authentification sur un appareil.
+
 ## Lancer le projet sur votre ordinateur
 
 Installez Node.js, puis ouvrez un terminal dans le dossier du projet et lancez :

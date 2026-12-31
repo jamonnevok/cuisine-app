@@ -3,7 +3,7 @@ import RecipeDetail from './components/RecipeDetail';
 import RecipeLibrary from './components/RecipeLibrary';
 import Inspiration from './components/Inspiration';
 import Courses from './components/Courses';
-import { getRecipes } from './data/store';
+import { getHouseholdLink, getRecipes, getSyncError, startStore, subscribeStore } from './data/store';
 
 const tabs = [
   { id: 'recettes', label: 'Recettes', icon: 'book' },
@@ -68,11 +68,21 @@ function recipeIdFromUrl() {
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('recettes');
-  const [recipes] = useState(getRecipes);
+  const [ready, setReady] = useState(false);
+  const [, setVersion] = useState(0);
+  const [settings, setSettings] = useState(false);
+  const [shareMessage, setShareMessage] = useState('');
+  const recipes = getRecipes();
   const [recipeId, setRecipeId] = useState(recipeIdFromUrl);
   const content = tabContent[activeTab];
   const recipe = recipes.find((item) => item.id === recipeId);
-  const showLibrary = activeTab === 'recettes' && !recipe;
+  const showLibrary = activeTab === 'recettes' && !recipe && !settings;
+
+  useEffect(() => {
+    const unsubscribe = subscribeStore(() => setVersion((version) => version + 1));
+    void startStore().then(() => setReady(true)).catch(() => setReady(false));
+    return unsubscribe;
+  }, []);
 
   // La liste reste montée (filtres et recherche conservés) ; on mémorise les défilements avant de la masquer.
   const libraryRef = useRef<HTMLDivElement>(null);
@@ -129,7 +139,24 @@ export default function App() {
   function selectTab(tab: TabId) {
     saveScroll();
     if (recipeId) closeRecipe();
+    setSettings(false);
     setActiveTab(tab);
+  }
+
+  async function shareHousehold() {
+    const url = getHouseholdLink();
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Notre foyer Cuisine', url });
+        setShareMessage('');
+      } else {
+        await navigator.clipboard.writeText(url);
+        setShareMessage('Lien copié !');
+      }
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      setShareMessage(`Impossible de partager automatiquement. Copiez ce lien : ${url}`);
+    }
   }
 
   return (
@@ -137,9 +164,24 @@ export default function App() {
       <header className="topbar">
         <span className="brand-mark" aria-hidden="true">C</span>
         <span>Cuisine</span>
+        <button className="settings-button" type="button" aria-label="Paramètres"
+          onClick={() => { saveScroll(); setSettings(true); }}>⚙</button>
       </header>
 
       <main className="main-content">
+        {getSyncError() && <p role="alert">{getSyncError()}</p>}
+        {!ready ? (
+          <p>Connexion à votre foyer…</p>
+        ) : settings ? (
+          <section>
+            <h1>Paramètres</h1>
+            <p className="intro">Partagez votre foyer pour retrouver vos repas et vos courses sur un autre téléphone.</p>
+            <button type="button" className="primary-button" onClick={() => void shareHousehold()}>Partager avec ma femme</button>
+            <p className="note" role="status">{shareMessage}</p>
+            <p className="note">Toute personne possédant ce lien peut accéder aux données de votre foyer. Partagez-le uniquement avec une personne de confiance.</p>
+            <button type="button" className="secondary-button" onClick={() => setSettings(false)}>Retour</button>
+          </section>
+        ) : <>
         {recipe ? (
           <RecipeDetail key={recipe.id} recipe={recipe} onBack={goBack} onCourses={() => selectTab('courses')} />
         ) : (
@@ -165,6 +207,7 @@ export default function App() {
             </div>
           </section>
         )}
+        </>}
       </main>
 
       <nav className="bottom-nav" aria-label="Navigation principale">

@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Recipe, Shop, ShopZone } from '../types';
 import { formatQuantity } from '../data/portions';
 import {
   addGrocery, clearCheckedGroceries, clearPlanning, defaultZoneOrder, getPlanning, getZoneOrder,
-  mergeGroceries, removePlannedMeal, saveZoneOrder, setGroceriesChecked
+  mergeGroceries, removePlannedMeal, saveZoneOrder, setGroceriesChecked, subscribeStore
 } from '../data/store';
 import { zoneLabels } from './shared';
 
@@ -22,6 +22,7 @@ export default function Courses({ recipes }: { recipes: Recipe[] }) {
   const [name, setName] = useState('');
   const [zone, setZone] = useState<ShopZone>('fruits-legumes');
   const refresh = () => setPlanning(getPlanning());
+  useEffect(() => subscribeStore(() => setPlanning(getPlanning())), []);
   const items = mergeGroceries(planning.groceries).filter((item) =>
     shop === 'Tout' || (shop === 'Épicerie asiatique' ? item.zone === 'asiatique' : item.zone !== 'asiatique')
   );
