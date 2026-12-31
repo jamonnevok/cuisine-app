@@ -437,22 +437,116 @@ h1 {
   cursor: pointer;
 }
 
+.shop-selector,
+.grocery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.grocery-progress {
+  margin: 20px 0;
+}
+
+.grocery-progress progress {
+  display: block;
+  width: 100%;
+  height: 14px;
+  margin-top: 8px;
+  accent-color: var(--green);
+}
+
+.planned-meals summary {
+  min-height: 48px;
+  padding: 14px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.planned-meals ul,
+.zone-order,
 .grocery-list {
-  padding-left: 0;
+  margin: 0;
+  padding: 0;
   list-style: none;
+}
+
+.planned-meals li,
+.zone-order li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee9dc;
+}
+
+.zone-order-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.zone-order-buttons button {
+  min-width: 44px;
+  padding: 8px;
+}
+
+.grocery-zone h2 {
+  margin-bottom: 4px;
 }
 
 .grocery-list label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-height: 44px;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee9dc;
+  cursor: pointer;
 }
 
 .grocery-list input {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 26px;
   flex-shrink: 0;
+  accent-color: var(--green);
+}
+
+.grocery-text small {
+  display: block;
+  margin-top: 3px;
+}
+
+.grocery-checked .grocery-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.grocery-add,
+.grocery-actions {
+  margin-top: 18px;
+}
+
+.grocery-form label,
+.grocery-form select {
+  display: block;
+  margin-top: 12px;
+}
+
+.grocery-form select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid #e8e4d8;
+  border-radius: 14px;
+  background: var(--paper);
+  color: inherit;
+  font: inherit;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .source-link {

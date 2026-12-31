@@ -1,9 +1,14 @@
-import type { CookingHistoryEntry, GroceryItem, InspirationFilters, PlannedMeal, Recipe, Review } from '../types';
+import type { CookingHistoryEntry, GroceryItem, InspirationFilters, PlannedMeal, Recipe, Review, Shop, ShopZone } from '../types';
 import { scaleProduct } from './portions';
 
 const RECIPES_KEY = 'cuisine-recipes';
 const FILTERS_KEY = 'cuisine-inspiration-filters';
 const PLANNING_KEY = 'cuisine-planning';
+const ZONE_ORDER_KEY = 'cuisine-zone-order';
+
+export const defaultZoneOrder: ShopZone[] = [
+  'fruits-legumes', 'boulangerie', 'frais', 'epicerie-seche', 'epices', 'asiatique', 'surgeles'
+];
 
 interface Planning {
   meals: PlannedMeal[];
@@ -29,10 +34,82 @@ export function planRecipe(recipe: Recipe, servings: number, replace: boolean): 
 }
 
 export function setGroceryChecked(id: string, checked: boolean): void {
+  setGroceriesChecked([id], checked);
+}
+
+export function setGroceriesChecked(ids: string[], checked: boolean): void {
   const planning = getPlanning();
   localStorage.setItem(PLANNING_KEY, JSON.stringify({
-    ...planning, groceries: planning.groceries.map((item) => item.id === id ? { ...item, checked } : item)
+    ...planning, groceries: planning.groceries.map((item) => ids.includes(item.id) ? { ...item, checked } : item)
   }));
+}
+
+export interface MergedGrocery extends GroceryItem {
+  sourceIds: string[];
+}
+
+export function mergeGroceries(items: GroceryItem[]): MergedGrocery[] {
+  const groups = new Map<string, MergedGrocery>();
+  for (const item of items) {
+    const unit = item.unit.trim().toLocaleLowerCase('fr');
+    const baseUnit = unit === 'kg' ? 'g' : unit === 'l' ? 'ml' : unit;
+    const quantity = item.quantity * (unit === 'kg' || unit === 'l' ? 1000 : 1);
+    const name = item.name.trim().replace(/\s+/g, ' ').toLocaleLowerCase('fr');
+    // Les articles libres restent indépendants des ingrédients des recettes.
+    const key = item.recipeIds.length ? JSON.stringify([name, baseUnit]) : item.id;
+    const group = groups.get(key);
+    if (group) {
+      group.quantity += quantity;
+      group.sourceIds.push(item.id);
+      group.recipeIds = [...new Set([...group.recipeIds, ...item.recipeIds])];
+      group.checked = group.checked && item.checked;
+    } else {
+      groups.set(key, { ...item, quantity, unit: baseUnit, recipeIds: [...item.recipeIds], sourceIds: [item.id] });
+    }
+  }
+  return [...groups.values()];
+}
+
+export function removePlannedMeal(id: string): void {
+  const planning = getPlanning();
+  localStorage.setItem(PLANNING_KEY, JSON.stringify({
+    meals: planning.meals.filter((meal) => meal.id !== id),
+    groceries: planning.groceries.filter((item) => item.plannedMealId !== id)
+  }));
+}
+
+export function addGrocery(name: string, zone: ShopZone): void {
+  const planning = getPlanning();
+  const item: GroceryItem = {
+    id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    name: name.trim(), quantity: 1, unit: '', zone,
+    shop: zone === 'asiatique' ? 'Épicerie asiatique' : 'Barn',
+    recipeIds: [], checked: false
+  };
+  localStorage.setItem(PLANNING_KEY, JSON.stringify({ ...planning, groceries: [...planning.groceries, item] }));
+}
+
+export function clearCheckedGroceries(): void {
+  const planning = getPlanning();
+  const ids = new Set(mergeGroceries(planning.groceries).filter((item) => item.checked).flatMap((item) => item.sourceIds));
+  localStorage.setItem(PLANNING_KEY, JSON.stringify({
+    ...planning, groceries: planning.groceries.filter((item) => !ids.has(item.id))
+  }));
+}
+
+export function clearPlanning(): void {
+  localStorage.setItem(PLANNING_KEY, JSON.stringify({ meals: [], groceries: [] }));
+}
+
+export function getZoneOrder(shop: Shop): ShopZone[] {
+  const saved = readStored<Partial<Record<Shop, ShopZone[]>>>(ZONE_ORDER_KEY, {})[shop];
+  if (!Array.isArray(saved)) return [...defaultZoneOrder];
+  return [...new Set(saved.filter((zone) => defaultZoneOrder.includes(zone))), ...defaultZoneOrder.filter((zone) => !saved.includes(zone))];
+}
+
+export function saveZoneOrder(shop: Shop, order: ShopZone[]): void {
+  const saved = readStored<Partial<Record<Shop, ShopZone[]>>>(ZONE_ORDER_KEY, {});
+  localStorage.setItem(ZONE_ORDER_KEY, JSON.stringify({ ...saved, [shop]: order }));
 }
 
 export const defaultInspirationFilters: InspirationFilters = {

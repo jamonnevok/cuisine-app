@@ -2,9 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import RecipeDetail from './components/RecipeDetail';
 import RecipeLibrary from './components/RecipeLibrary';
 import Inspiration from './components/Inspiration';
-import { zoneLabels } from './components/shared';
-import { getPlanning, getRecipes, setGroceryChecked } from './data/store';
-import { formatQuantity } from './data/portions';
+import Courses from './components/Courses';
+import { getRecipes } from './data/store';
 
 const tabs = [
   { id: 'recettes', label: 'Recettes', icon: 'book' },
@@ -71,7 +70,6 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('recettes');
   const [recipes] = useState(getRecipes);
   const [recipeId, setRecipeId] = useState(recipeIdFromUrl);
-  const [planning, setPlanning] = useState(getPlanning);
   const content = tabContent[activeTab];
   const recipe = recipes.find((item) => item.id === recipeId);
   const showLibrary = activeTab === 'recettes' && !recipe;
@@ -131,7 +129,6 @@ export default function App() {
   function selectTab(tab: TabId) {
     saveScroll();
     if (recipeId) closeRecipe();
-    if (tab === 'courses') setPlanning(getPlanning());
     setActiveTab(tab);
   }
 
@@ -158,29 +155,7 @@ export default function App() {
         <div hidden={activeTab !== 'inspiration' || Boolean(recipe)}>
           <Inspiration recipes={recipes} onOpen={openRecipe} />
         </div>
-        {activeTab === 'courses' && !recipe && (
-          <>
-            <section className="detail-card">
-              <h2>Repas prévus</h2>
-              {planning.meals.length === 0 ? <p>Aucun repas prévu.</p> : <ul>
-                {planning.meals.map((meal) => <li key={meal.id}>
-                  {recipes.find((item) => item.id === meal.recipeId)?.name ?? meal.recipeId} — {meal.servings} portion{meal.servings > 1 ? 's' : ''}
-                </li>)}
-              </ul>}
-            </section>
-            <section className="detail-card">
-              <h2>Courses</h2>
-              {planning.groceries.length === 0 ? <p>La liste est vide.</p> : <ul className="grocery-list">
-                {planning.groceries.map((item) => <li key={item.id}>
-                  <label><input type="checkbox" checked={item.checked} onChange={(event) => {
-                    setGroceryChecked(item.id, event.target.checked);
-                    setPlanning(getPlanning());
-                  }} /> {item.name} — {formatQuantity(item)} ({item.shop}, {zoneLabels[item.zone]})</label>
-                </li>)}
-              </ul>}
-            </section>
-          </>
-        )}
+        {activeTab === 'courses' && !recipe && <Courses recipes={recipes} />}
         {activeTab === 'cuisiner' && !recipe && (
           <section className="welcome-card" aria-live="polite">
             <span className="welcome-icon" aria-hidden="true">🌿</span>
