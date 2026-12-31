@@ -1,0 +1,158 @@
+{
+  "id": "2c-kibbeh-courge-lentilles",
+  "name": "Kibbeh de courge aux lentilles et tofu",
+  "description": "Un kibbeh végétal en couches : courge et semoule remplacent le potiron et le boulgour, avec une farce aux lentilles.",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "ingredients": [
+    {
+      "name": "Courge butternut épluchée",
+      "quantity": 400,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 400,
+      "ciqualCode": "20128"
+    },
+    {
+      "name": "Semoule de blé",
+      "quantity": 100,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 100,
+      "ciqualCode": "9610"
+    },
+    {
+      "name": "Lentilles vertes cuites, égouttées",
+      "quantity": 300,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 300,
+      "ciqualCode": "20587"
+    },
+    {
+      "name": "Tofu ferme",
+      "quantity": 200,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 200,
+      "ciqualCode": "20904"
+    },
+    {
+      "name": "Oignon",
+      "quantity": 100,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 100,
+      "ciqualCode": "20034"
+    },
+    {
+      "name": "Huile d’olive",
+      "quantity": 12,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 12,
+      "ciqualCode": "17270"
+    },
+    {
+      "name": "Cumin moulu",
+      "quantity": 2,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 2,
+      "ciqualCode": "11042"
+    },
+    {
+      "name": "Cannelle",
+      "quantity": 1,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 1,
+      "ciqualCode": "11025"
+    },
+    {
+      "name": "Eau",
+      "quantity": 100,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 100,
+      "ciqualCode": "18066"
+    }
+  ],
+  "timeline": [
+    {
+      "description": "Préchauffez le four à 200 °C, coupez la courge en petits dés et émincez l’oignon.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 7,
+      "active": true
+    },
+    {
+      "description": "Faites cuire la courge à couvert avec l’eau jusqu’à ce qu’elle soit tendre.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 7,
+      "durationMinutes": 15,
+      "active": false
+    },
+    {
+      "description": "Faites revenir l’oignon dans l’huile, puis ajoutez lentilles, tofu émietté et épices.",
+      "equipment": [
+        "M2"
+      ],
+      "startMinute": 7,
+      "durationMinutes": 10,
+      "active": true
+    },
+    {
+      "description": "Écrasez la courge cuite avec la semoule ; laissez-la absorber l’humidité.",
+      "equipment": [],
+      "startMinute": 22,
+      "durationMinutes": 5,
+      "active": true
+    },
+    {
+      "description": "Étalez la moitié de la courge dans un plat, ajoutez la farce et couvrez du reste ; quadrillez.",
+      "equipment": [],
+      "startMinute": 27,
+      "durationMinutes": 7,
+      "active": true
+    },
+    {
+      "description": "Enfournez jusqu’à ce que le dessus soit doré.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 34,
+      "durationMinutes": 25,
+      "active": false
+    },
+    {
+      "description": "Laissez reposer puis découpez en parts.",
+      "equipment": [],
+      "startMinute": 59,
+      "durationMinutes": 4,
+      "active": true
+    }
+  ],
+  "cuisine": "Libanaise",
+  "inspiration": "Cuisine libanaise",
+  "baseServings": 2,
+  "sourceUrl": "https://maureenabood.com/lebanese-pumpkin-kibbeh/",
+  "totalTimeMinutes": 63,
+  "macrosPerServing": {
+    "kcal": 635,
+    "protein": 36,
+    "carbs": 75,
+    "fat": 17
+  }
+}

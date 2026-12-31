@@ -1,0 +1,35 @@
+{
+  "id": "2c-biryani-hyderabadi-tofu",
+  "name": "Biryani hyderabadi au tofu et aux pois chiches",
+  "description": "Un biryani parfumé aux épices, avec du riz basmati, des pois chiches et du tofu doré.",
+  "cuisine": "Indienne",
+  "inspiration": "Hyderabad",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    { "name": "Riz basmati", "quantity": 160, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 160, "ciqualCode": "9119" },
+    { "name": "Tofu ferme", "quantity": 300, "unit": "g", "shop": "Färm", "zone": "frais", "grams": 300, "ciqualCode": "20904" },
+    { "name": "Pois chiches en conserve, égouttés", "quantity": 150, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 150, "ciqualCode": "20532" },
+    { "name": "Oignon", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 100, "ciqualCode": "20034" },
+    { "name": "Tomates", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 100, "ciqualCode": "20276" },
+    { "name": "Petits pois surgelés", "quantity": 80, "unit": "g", "shop": "Barn", "zone": "surgeles", "grams": 80, "ciqualCode": "20084" },
+    { "name": "Gingembre frais", "quantity": 10, "unit": "g", "shop": "Épicerie asiatique", "zone": "asiatique", "grams": 10, "ciqualCode": "11074" },
+    { "name": "Ail", "quantity": 2, "unit": "gousse", "shop": "Färm", "zone": "fruits-legumes", "grams": 8, "ciqualCode": "11000" },
+    { "name": "Garam masala", "quantity": 1, "unit": "c. à café", "shop": "Épicerie asiatique", "zone": "asiatique", "grams": 3, "ciqualCode": "11005" },
+    { "name": "Curcuma", "quantity": 0.5, "unit": "c. à café", "shop": "Barn", "zone": "epices", "grams": 2, "ciqualCode": "11089" },
+    { "name": "Huile de colza", "quantity": 1, "unit": "c. à soupe", "shop": "Barn", "zone": "epicerie-seche", "grams": 10, "ciqualCode": "17130" },
+    { "name": "Eau", "quantity": 250, "unit": "ml", "shop": "Barn", "zone": "epicerie-seche", "grams": 250, "ciqualCode": "18066" }
+  ],
+  "macrosPerServing": { "kcal": 711, "protein": 35, "carbs": 88, "fat": 21 },
+  "sourceUrl": "https://www.vegrecipesofindia.com/veg-biryani/",
+  "timeline": [
+    { "description": "Rincez le riz et égouttez les pois chiches. Émincez l’oignon, l’ail et le gingembre; coupez le tofu en dés.", "equipment": [], "startMinute": 0, "durationMinutes": 8, "active": true },
+    { "description": "Faites dorer le tofu dans une sauteuse avec la moitié de l’huile.", "equipment": ["L"], "startMinute": 8, "durationMinutes": 7, "active": true },
+    { "description": "Au Thermomix, hachez l’oignon, l’ail et le gingembre, ajoutez le reste d’huile et faites rissoler 4 minutes à 120 °C.", "equipment": ["thermomix"], "startMinute": 15, "durationMinutes": 6, "active": true, "tm6VolumeLiters": 0.5 },
+    { "description": "Ajoutez les tomates, les épices, les pois chiches, les petits pois et le tofu au bol, puis cuisez 10 minutes à 100 °C.", "equipment": ["thermomix"], "startMinute": 21, "durationMinutes": 10, "active": false, "tm6VolumeLiters": 1.3 },
+    { "description": "Pendant ce temps, faites cuire le riz à couvert dans une casserole avec 320 ml d’eau.", "equipment": ["M1"], "startMinute": 21, "durationMinutes": 17, "active": false },
+    { "description": "Déposez le curry sur le riz, mélangez doucement et servez.", "equipment": [], "startMinute": 38, "durationMinutes": 2, "active": true }
+  ]
+}

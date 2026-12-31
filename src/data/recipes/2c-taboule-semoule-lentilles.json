@@ -1,0 +1,142 @@
+{
+  "id": "2c-taboule-semoule-lentilles",
+  "name": "Taboulé de semoule aux lentilles et tofu",
+  "description": "Une adaptation du taboulé : semoule et coriandre remplacent boulgour et persil, enrichies de lentilles et tofu.",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "ingredients": [
+    {
+      "name": "Semoule de blé",
+      "quantity": 90,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 90,
+      "ciqualCode": "9610"
+    },
+    {
+      "name": "Lentilles vertes cuites, égouttées",
+      "quantity": 300,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 300,
+      "ciqualCode": "20587"
+    },
+    {
+      "name": "Tofu ferme",
+      "quantity": 220,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 220,
+      "ciqualCode": "20904"
+    },
+    {
+      "name": "Tomates",
+      "quantity": 250,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 250,
+      "ciqualCode": "20276"
+    },
+    {
+      "name": "Coriandre fraîche",
+      "quantity": 25,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 25,
+      "ciqualCode": "11094"
+    },
+    {
+      "name": "Oignon",
+      "quantity": 60,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 60,
+      "ciqualCode": "20034"
+    },
+    {
+      "name": "Jus de citron",
+      "quantity": 35,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 35,
+      "ciqualCode": "2028"
+    },
+    {
+      "name": "Huile d’olive",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 10,
+      "ciqualCode": "17270"
+    },
+    {
+      "name": "Eau",
+      "quantity": 110,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 110,
+      "ciqualCode": "18066"
+    }
+  ],
+  "timeline": [
+    {
+      "description": "Faites bouillir l’eau, versez-la sur la semoule dans un saladier et couvrez.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 0,
+      "durationMinutes": 5,
+      "active": true
+    },
+    {
+      "description": "Laissez gonfler la semoule.",
+      "equipment": [],
+      "startMinute": 5,
+      "durationMinutes": 5,
+      "active": false
+    },
+    {
+      "description": "Émiettez le tofu et faites-le dorer dans la moitié de l’huile.",
+      "equipment": [
+        "M2"
+      ],
+      "startMinute": 5,
+      "durationMinutes": 8,
+      "active": true
+    },
+    {
+      "description": "Coupez les tomates et l’oignon, ciselez la coriandre et rincez les lentilles.",
+      "equipment": [],
+      "startMinute": 13,
+      "durationMinutes": 7,
+      "active": true
+    },
+    {
+      "description": "Égrainez la semoule ; mélangez tout avec le citron et le reste d’huile.",
+      "equipment": [],
+      "startMinute": 20,
+      "durationMinutes": 4,
+      "active": true
+    }
+  ],
+  "cuisine": "Libanaise",
+  "inspiration": "Cuisine libanaise",
+  "baseServings": 2,
+  "sourceUrl": "https://feelgoodfoodie.net/lebanese-recipes/",
+  "totalTimeMinutes": 24,
+  "macrosPerServing": {
+    "kcal": 593,
+    "protein": 37,
+    "carbs": 66,
+    "fat": 16
+  }
+}

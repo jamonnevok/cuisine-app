@@ -1,0 +1,128 @@
+{
+  "id": "2c-moujadara-tofu-oignons",
+  "name": "Moujadara aux oignons dorés et tofu",
+  "description": "Riz et lentilles aux oignons fondants, accompagnés de tofu doré pour un déjeuner complet.",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "sourceUrl": "https://feelgoodfoodie.net/recipe/mujadara/",
+  "ingredients": [
+    {
+      "name": "Riz blanc",
+      "quantity": 90,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 90,
+      "ciqualCode": "9100"
+    },
+    {
+      "name": "Lentilles vertes cuites, égouttées",
+      "quantity": 300,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 300,
+      "ciqualCode": "20587"
+    },
+    {
+      "name": "Tofu ferme",
+      "quantity": 200,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 200,
+      "ciqualCode": "20904"
+    },
+    {
+      "name": "Oignon",
+      "quantity": 200,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 200,
+      "ciqualCode": "20034"
+    },
+    {
+      "name": "Huile d’olive",
+      "quantity": 15,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 15,
+      "ciqualCode": "17270"
+    },
+    {
+      "name": "Cumin moulu",
+      "quantity": 2,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epices",
+      "grams": 2,
+      "ciqualCode": "11042"
+    },
+    {
+      "name": "Eau",
+      "quantity": 200,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 200,
+      "ciqualCode": "18066"
+    }
+  ],
+  "timeline": [
+    {
+      "description": "Émincez les oignons et rincez le riz.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 5,
+      "active": true
+    },
+    {
+      "description": "Lancez le riz avec l’eau dans une casserole couverte.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 5,
+      "durationMinutes": 18,
+      "active": false
+    },
+    {
+      "description": "Faites dorer les oignons avec l’huile dans une poêle, en remuant.",
+      "equipment": [
+        "M2"
+      ],
+      "startMinute": 5,
+      "durationMinutes": 12,
+      "active": true
+    },
+    {
+      "description": "Ajoutez le tofu émietté et le cumin aux oignons ; faites dorer en remuant.",
+      "equipment": [
+        "M2"
+      ],
+      "startMinute": 17,
+      "durationMinutes": 6,
+      "active": true
+    },
+    {
+      "description": "Réchauffez les lentilles avec le riz cuit, puis répartissez les oignons et le tofu.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 23,
+      "durationMinutes": 4,
+      "active": true
+    }
+  ],
+  "cuisine": "Libanaise",
+  "inspiration": "Cuisine libanaise",
+  "baseServings": 2,
+  "totalTimeMinutes": 27,
+  "macrosPerServing": {
+    "kcal": 603,
+    "protein": 33,
+    "carbs": 69,
+    "fat": 18
+  }
+}

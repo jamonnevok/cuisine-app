@@ -189,6 +189,48 @@ for (const { recipe } of recipes) {
   duplicateNames.add(name);
 }
 
+// 4. Lot 2C : recettes libanaises, indiennes et turques.
+const lot2c = recipes.filter(({ recipe }) => recipe.id.startsWith('2c-'));
+const lot2cReport = (message) => errors.push(`Lot 2C : ${message}`);
+if (lot2c.length !== 25) lot2cReport(`25 recettes attendues, ${lot2c.length} trouvées`);
+
+for (const [cuisine, expected] of [['Libanaise', 14], ['Indienne', 10], ['Turque', 1]]) {
+  const count = lot2c.filter(({ recipe }) => recipe.cuisine === cuisine).length;
+  if (count !== expected) {
+    lot2cReport(`${expected} recettes « ${cuisine} » attendues, ${count} trouvées`);
+  }
+}
+
+const lot2cLunches = lot2c.filter(({ recipe }) => recipe.mealType === 'dejeuner-recup');
+const lot2cDinners = lot2c.filter(({ recipe }) => recipe.mealType === 'diner-leger');
+if (Math.abs(lot2cLunches.length - lot2cDinners.length) > 1) {
+  lot2cReport(`répartition presque égale des repas attendue, ${lot2cLunches.length} déjeuners et ${lot2cDinners.length} dîners trouvés`);
+}
+for (const { file, recipe } of lot2c) {
+  const report = (message) => errors.push(`${file} : ${message}`);
+  if (recipe.mealType === 'dejeuner-recup' && recipe.macrosPerServing.protein < 25) {
+    report('un déjeuner récup doit apporter au moins 25 g de protéines par portion');
+  }
+  if (recipe.mealType === 'diner-leger' && recipe.macrosPerServing.kcal > 550) {
+    report('un dîner léger ne doit pas dépasser 550 kcal par portion');
+  }
+}
+
+const lot2cTm6Recipes = lot2c.filter(({ recipe }) => recipe.timeline.some(
+  (step) => step.equipment.includes('thermomix')
+));
+if (lot2cTm6Recipes.length < 6 || lot2cTm6Recipes.length > 10) {
+  lot2cReport(`6 à 10 recettes TM6 attendues pour environ un tiers, ${lot2cTm6Recipes.length} trouvées`);
+}
+const lot2cFancyRecipes = lot2c.filter(({ recipe }) => recipe.complexity === 3);
+if (lot2cFancyRecipes.length < 6 || lot2cFancyRecipes.length > 10) {
+  lot2cReport(`6 à 10 recettes un peu élaborées attendues, ${lot2cFancyRecipes.length} trouvées`);
+}
+const lot2cSoups = lot2c.filter(({ recipe }) => recipe.tags?.includes('soupe'));
+if (lot2cSoups.length > Math.floor(lot2c.length * 0.1)) {
+  lot2cReport('les soupes ne doivent pas dépasser 10 % du lot');
+}
+
 const lot2aOvenRecipes = lot2a.filter(({ recipe }) => recipe.timeline.some(
   (step) => step.equipment.includes('four') && step.ovenLevels === OVEN_LEVELS
 ));
@@ -232,6 +274,24 @@ const existingIngredientNames = new Set(recipes
 for (const { file, recipe } of lot2a) {
   for (const ingredient of recipe.ingredients) {
     if (existingIngredientNames.has(ingredient.name)) continue;
+    if (!ingredient.substitutionId) {
+      errors.push(`${file} : ajouter un fichier de substitution pour « ${ingredient.name} »`);
+      continue;
+    }
+    const substitution = substitutions.get(ingredient.substitutionId);
+    if (!substitution) errors.push(`${file} : substitution « ${ingredient.substitutionId} » absente`);
+    else if (substitution.ingredientName !== ingredient.name) {
+      errors.push(`${file} : la substitution « ${ingredient.substitutionId} » ne correspond pas à « ${ingredient.name} »`);
+    }
+  }
+}
+
+const existing2cIngredientNames = new Set(recipes
+  .filter(({ recipe }) => !recipe.id.startsWith('2c-'))
+  .flatMap(({ recipe }) => recipe.ingredients.map((ingredient) => ingredient.name)));
+for (const { file, recipe } of lot2c) {
+  for (const ingredient of recipe.ingredients) {
+    if (existing2cIngredientNames.has(ingredient.name)) continue;
     if (!ingredient.substitutionId) {
       errors.push(`${file} : ajouter un fichier de substitution pour « ${ingredient.name} »`);
       continue;

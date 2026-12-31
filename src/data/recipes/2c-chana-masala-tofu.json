@@ -1,0 +1,33 @@
+{
+  "id": "2c-chana-masala-tofu",
+  "name": "Chana masala au tofu et riz basmati",
+  "description": "Un curry du Pendjab de pois chiches et de tofu, mijoté dans une sauce tomate épicée et servi avec du riz.",
+  "cuisine": "Indienne",
+  "inspiration": "Pendjab",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "totalTimeMinutes": 33,
+  "baseServings": 2,
+  "ingredients": [
+    { "name": "Pois chiches en conserve, égouttés", "quantity": 240, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 240, "ciqualCode": "20532" },
+    { "name": "Tofu ferme", "quantity": 280, "unit": "g", "shop": "Färm", "zone": "frais", "grams": 280, "ciqualCode": "20904" },
+    { "name": "Riz basmati", "quantity": 100, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 100, "ciqualCode": "9119" },
+    { "name": "Tomates concassées", "quantity": 180, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 180, "ciqualCode": "20169" },
+    { "name": "Oignon", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 100, "ciqualCode": "20034" },
+    { "name": "Ail", "quantity": 2, "unit": "gousse", "shop": "Färm", "zone": "fruits-legumes", "grams": 8, "ciqualCode": "11000" },
+    { "name": "Gingembre frais", "quantity": 8, "unit": "g", "shop": "Épicerie asiatique", "zone": "asiatique", "grams": 8, "ciqualCode": "11074" },
+    { "name": "Garam masala", "quantity": 1, "unit": "c. à café", "shop": "Épicerie asiatique", "zone": "asiatique", "grams": 3, "ciqualCode": "11005" },
+    { "name": "Graines de cumin", "quantity": 1, "unit": "c. à café", "shop": "Barn", "zone": "epices", "grams": 2, "ciqualCode": "11042" },
+    { "name": "Huile de colza", "quantity": 1, "unit": "c. à café", "shop": "Barn", "zone": "epicerie-seche", "grams": 5, "ciqualCode": "17130" },
+    { "name": "Coriandre fraîche", "quantity": 5, "unit": "g", "shop": "Färm", "zone": "fruits-legumes", "grams": 5, "ciqualCode": "11094" }
+  ],
+  "macrosPerServing": { "kcal": 605, "protein": 33, "carbs": 69, "fat": 19 },
+  "sourceUrl": "https://www.vegrecipesofindia.com/chana-masala/",
+  "timeline": [
+    { "description": "Rincez le riz et égouttez les pois chiches. Émincez l’oignon, l’ail et le gingembre, puis coupez le tofu en dés.", "equipment": [], "startMinute": 0, "durationMinutes": 7, "active": true },
+    { "description": "Faites revenir l’oignon, l’ail, le gingembre et le cumin dans l’huile, puis incorporez le garam masala.", "equipment": ["M1"], "startMinute": 7, "durationMinutes": 6, "active": true },
+    { "description": "Ajoutez les tomates, les pois chiches et le tofu, puis laissez mijoter doucement.", "equipment": ["M1"], "startMinute": 13, "durationMinutes": 18, "active": false },
+    { "description": "Pendant que le curry mijote, faites cuire le riz à couvert dans une casserole avec 200 ml d’eau.", "equipment": ["M2"], "startMinute": 13, "durationMinutes": 17, "active": false },
+    { "description": "Goûtez, parsemez de coriandre et servez le curry avec le riz.", "equipment": [], "startMinute": 31, "durationMinutes": 2, "active": true }
+  ]
+}

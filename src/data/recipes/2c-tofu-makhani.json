@@ -1,0 +1,34 @@
+{
+  "id": "2c-tofu-makhani",
+  "name": "Tofu façon paneer makhani et lentilles",
+  "description": "Une version végétale du curry makhani du Pendjab, avec tofu doré, lentilles et sauce tomate crémeuse.",
+  "cuisine": "Indienne",
+  "inspiration": "Pendjab",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "totalTimeMinutes": 38,
+  "baseServings": 2,
+  "ingredients": [
+    { "name": "Tofu ferme", "quantity": 400, "unit": "g", "shop": "Färm", "zone": "frais", "grams": 400, "ciqualCode": "20904" },
+    { "name": "Lentilles vertes cuites, égouttées", "quantity": 200, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 200, "ciqualCode": "20587" },
+    { "name": "Riz basmati", "quantity": 100, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 100, "ciqualCode": "9119" },
+    { "name": "Tomates concassées", "quantity": 200, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 200, "ciqualCode": "20169" },
+    { "name": "Oignon", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 80, "ciqualCode": "20034" },
+    { "name": "Ail", "quantity": 2, "unit": "gousse", "shop": "Färm", "zone": "fruits-legumes", "grams": 8, "ciqualCode": "11000" },
+    { "name": "Gingembre frais", "quantity": 8, "unit": "g", "shop": "Épicerie asiatique", "zone": "asiatique", "grams": 8, "ciqualCode": "11074" },
+    { "name": "Crème de soja", "quantity": 2, "unit": "c. à soupe", "shop": "Färm", "zone": "frais", "grams": 30, "ciqualCode": "11214", "dairyVariant": { "name": "Crème fraîche", "quantity": 2, "unit": "c. à soupe", "shop": "Färm", "zone": "frais" } },
+    { "name": "Garam masala", "quantity": 1, "unit": "c. à café", "shop": "Épicerie asiatique", "zone": "asiatique", "grams": 3, "ciqualCode": "11005" },
+    { "name": "Huile de colza", "quantity": 1, "unit": "c. à café", "shop": "Barn", "zone": "epicerie-seche", "grams": 5, "ciqualCode": "17130" },
+    { "name": "Eau", "quantity": 150, "unit": "ml", "shop": "Barn", "zone": "epicerie-seche", "grams": 150, "ciqualCode": "18066" }
+  ],
+  "macrosPerServing": { "kcal": 688, "protein": 43, "carbs": 68, "fat": 23 },
+  "sourceUrl": "https://www.vegrecipesofindia.com/paneer-butter-masala/",
+  "timeline": [
+    { "description": "Coupez le tofu en cubes et émincez l’oignon, l’ail et le gingembre.", "equipment": [], "startMinute": 0, "durationMinutes": 5, "active": true },
+    { "description": "Hachez l’oignon, l’ail et le gingembre au Thermomix 5 secondes à vitesse 5. Ajoutez l’huile et faites rissoler 4 minutes à 120 °C.", "equipment": ["thermomix"], "startMinute": 5, "durationMinutes": 6, "active": true, "tm6VolumeLiters": 0.5 },
+    { "description": "Ajoutez les tomates, le garam masala et l’eau, puis cuisez 12 minutes à 100 °C.", "equipment": ["thermomix"], "startMinute": 11, "durationMinutes": 12, "active": false, "tm6VolumeLiters": 0.8 },
+    { "description": "Mixez la sauce 20 secondes, ajoutez les lentilles, le tofu et la crème de soja, puis réchauffez 5 minutes à 90 °C.", "equipment": ["thermomix"], "startMinute": 23, "durationMinutes": 7, "active": true, "tm6VolumeLiters": 1.3 },
+    { "description": "Pendant la cuisson de la sauce, faites cuire le riz à couvert dans une casserole avec 200 ml d’eau.", "equipment": ["M1"], "startMinute": 23, "durationMinutes": 14, "active": false },
+    { "description": "Servez le curry makhani avec le riz.", "equipment": [], "startMinute": 37, "durationMinutes": 1, "active": true }
+  ]
+}

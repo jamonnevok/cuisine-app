@@ -1,0 +1,154 @@
+{
+  "id": "2c-assiette-mezze-houmous-lentilles",
+  "name": "Assiette de mezze au houmous et salade de lentilles",
+  "description": "Houmous au sésame sans tahini, salade de lentilles et tofu poêlé composent une assiette à partager.",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "ingredients": [
+    {
+      "name": "Pois chiches en conserve, égouttés",
+      "quantity": 260,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 260,
+      "ciqualCode": "20532"
+    },
+    {
+      "name": "Lentilles vertes cuites, égouttées",
+      "quantity": 220,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 220,
+      "ciqualCode": "20587"
+    },
+    {
+      "name": "Tofu ferme",
+      "quantity": 200,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "frais",
+      "grams": 200,
+      "ciqualCode": "20904"
+    },
+    {
+      "name": "Graines de sésame grillées",
+      "quantity": 15,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 15,
+      "ciqualCode": "15038"
+    },
+    {
+      "name": "Jus de citron",
+      "quantity": 30,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 30,
+      "ciqualCode": "2028"
+    },
+    {
+      "name": "Ail",
+      "quantity": 5,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 5,
+      "ciqualCode": "11000"
+    },
+    {
+      "name": "Tomates",
+      "quantity": 200,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 200,
+      "ciqualCode": "20276"
+    },
+    {
+      "name": "Coriandre fraîche",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 10,
+      "ciqualCode": "11094"
+    },
+    {
+      "name": "Huile d’olive",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 10,
+      "ciqualCode": "17270"
+    },
+    {
+      "name": "Pain pita",
+      "quantity": 60,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "boulangerie",
+      "grams": 60,
+      "ciqualCode": "7180"
+    },
+    {
+      "name": "Eau",
+      "quantity": 30,
+      "unit": "ml",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 30,
+      "ciqualCode": "18066"
+    }
+  ],
+  "timeline": [
+    {
+      "description": "Rincez les légumineuses, coupez les tomates et le tofu.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 6,
+      "active": true
+    },
+    {
+      "description": "Faites dorer le tofu dans une poêle avec la moitié de l’huile, en retournant les morceaux.",
+      "equipment": [
+        "M1"
+      ],
+      "startMinute": 6,
+      "durationMinutes": 8,
+      "active": true
+    },
+    {
+      "description": "Mixez pois chiches, sésame, ail, eau, citron et reste d’huile pour obtenir un houmous.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 14,
+      "durationMinutes": 4,
+      "active": true,
+      "tm6VolumeLiters": 0.6
+    },
+    {
+      "description": "Mélangez lentilles, tomates et coriandre ; servez avec houmous, tofu et pita.",
+      "equipment": [],
+      "startMinute": 18,
+      "durationMinutes": 5,
+      "active": true
+    }
+  ],
+  "cuisine": "Libanaise",
+  "inspiration": "Cuisine libanaise",
+  "baseServings": 2,
+  "sourceUrl": "https://feelgoodfoodie.net/lebanese-recipes/",
+  "totalTimeMinutes": 23,
+  "macrosPerServing": {
+    "kcal": 632,
+    "protein": 38,
+    "carbs": 60,
+    "fat": 22
+  }
+}

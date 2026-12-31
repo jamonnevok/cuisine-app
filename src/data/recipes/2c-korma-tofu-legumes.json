@@ -1,0 +1,32 @@
+{
+  "id": "2c-korma-tofu-legumes",
+  "name": "Korma léger de tofu et légumes",
+  "description": "Un curry doux inspiré du sud de l’Inde, avec tofu, légumes, tomate et une touche de crème de soja.",
+  "cuisine": "Indienne",
+  "inspiration": "Tamil Nadu",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "totalTimeMinutes": 36,
+  "baseServings": 2,
+  "ingredients": [
+    { "name": "Tofu ferme", "quantity": 180, "unit": "g", "shop": "Färm", "zone": "frais", "grams": 180, "ciqualCode": "20904" },
+    { "name": "Chou-fleur", "quantity": 150, "unit": "g", "shop": "Färm", "zone": "fruits-legumes", "grams": 150, "ciqualCode": "20038" },
+    { "name": "Carotte", "quantity": 1, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 100, "ciqualCode": "20009" },
+    { "name": "Petits pois surgelés", "quantity": 80, "unit": "g", "shop": "Barn", "zone": "surgeles", "grams": 80, "ciqualCode": "20084" },
+    { "name": "Tomates concassées", "quantity": 120, "unit": "g", "shop": "Barn", "zone": "epicerie-seche", "grams": 120, "ciqualCode": "20169" },
+    { "name": "Oignon", "quantity": 0.5, "unit": "pièce", "shop": "Färm", "zone": "fruits-legumes", "grams": 50, "ciqualCode": "20034" },
+    { "name": "Crème de soja", "quantity": 1, "unit": "c. à soupe", "shop": "Färm", "zone": "frais", "grams": 15, "ciqualCode": "11214", "dairyVariant": { "name": "Crème fraîche", "quantity": 1, "unit": "c. à soupe", "shop": "Färm", "zone": "frais" } },
+    { "name": "Garam masala", "quantity": 0.5, "unit": "c. à café", "shop": "Épicerie asiatique", "zone": "asiatique", "grams": 1.5, "ciqualCode": "11005" },
+    { "name": "Huile de colza", "quantity": 1, "unit": "c. à café", "shop": "Barn", "zone": "epicerie-seche", "grams": 5, "ciqualCode": "17130" },
+    { "name": "Eau", "quantity": 120, "unit": "ml", "shop": "Barn", "zone": "epicerie-seche", "grams": 120, "ciqualCode": "18066" }
+  ],
+  "macrosPerServing": { "kcal": 257, "protein": 17, "carbs": 14, "fat": 12 },
+  "sourceUrl": "https://www.vegrecipesofindia.com/veg-kurma-recipe/",
+  "timeline": [
+    { "description": "Coupez le tofu et les légumes en morceaux réguliers. Émincez l’oignon.", "equipment": [], "startMinute": 0, "durationMinutes": 7, "active": true },
+    { "description": "Faites revenir l’oignon dans l’huile, puis ajoutez le garam masala.", "equipment": ["M1"], "startMinute": 7, "durationMinutes": 4, "active": true },
+    { "description": "Ajoutez le chou-fleur, la carotte, les tomates et l’eau. Couvrez et laissez cuire à feu doux.", "equipment": ["M1"], "startMinute": 11, "durationMinutes": 14, "active": false },
+    { "description": "Ajoutez les petits pois et le tofu, puis poursuivez la cuisson jusqu’à ce que les légumes soient tendres.", "equipment": ["M1"], "startMinute": 25, "durationMinutes": 7, "active": false },
+    { "description": "Incorporez la crème de soja, mélangez et servez le korma.", "equipment": ["M1"], "startMinute": 32, "durationMinutes": 4, "active": true }
+  ]
+}

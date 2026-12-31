@@ -1,0 +1,135 @@
+{
+  "id": "2c-chou-fleur-sesame-citron",
+  "name": "Chou-fleur au sésame et citron façon arnabeet",
+  "description": "Chou-fleur rôti avec sauce au sésame et tofu soyeux, une version végétale inspirée de l’arnabeet au tahini.",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "ingredients": [
+    {
+      "name": "Chou-fleur",
+      "quantity": 500,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 500,
+      "ciqualCode": "20038",
+      "substitutionId": "chou-fleur"
+    },
+    {
+      "name": "Pois chiches en conserve, égouttés",
+      "quantity": 200,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 200,
+      "ciqualCode": "20532"
+    },
+    {
+      "name": "Tofu soyeux",
+      "quantity": 150,
+      "unit": "g",
+      "shop": "Épicerie asiatique",
+      "zone": "asiatique",
+      "grams": 150,
+      "ciqualCode": "20906"
+    },
+    {
+      "name": "Graines de sésame grillées",
+      "quantity": 20,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 20,
+      "ciqualCode": "15038"
+    },
+    {
+      "name": "Jus de citron",
+      "quantity": 30,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 30,
+      "ciqualCode": "2028"
+    },
+    {
+      "name": "Ail",
+      "quantity": 5,
+      "unit": "g",
+      "shop": "Färm",
+      "zone": "fruits-legumes",
+      "grams": 5,
+      "ciqualCode": "11000"
+    },
+    {
+      "name": "Huile d’olive",
+      "quantity": 10,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "epicerie-seche",
+      "grams": 10,
+      "ciqualCode": "17270"
+    },
+    {
+      "name": "Pain pita",
+      "quantity": 50,
+      "unit": "g",
+      "shop": "Barn",
+      "zone": "boulangerie",
+      "grams": 50,
+      "ciqualCode": "7180"
+    }
+  ],
+  "timeline": [
+    {
+      "description": "Préchauffez le four à 220 °C. Détaillez le chou-fleur et rincez les pois chiches.",
+      "equipment": [],
+      "startMinute": 0,
+      "durationMinutes": 7,
+      "active": true
+    },
+    {
+      "description": "Enrobez le chou-fleur et les pois chiches d’huile et étalez-les sur une plaque.",
+      "equipment": [],
+      "startMinute": 7,
+      "durationMinutes": 3,
+      "active": true
+    },
+    {
+      "description": "Rôtissez jusqu’à ce que le chou-fleur soit tendre et doré.",
+      "equipment": [
+        "four"
+      ],
+      "startMinute": 10,
+      "durationMinutes": 25,
+      "active": false
+    },
+    {
+      "description": "Mixez tofu soyeux, sésame, ail et citron en sauce.",
+      "equipment": [
+        "thermomix"
+      ],
+      "startMinute": 10,
+      "durationMinutes": 4,
+      "active": true,
+      "tm6VolumeLiters": 0.4
+    },
+    {
+      "description": "Servez les légumes rôtis avec la sauce et la pita.",
+      "equipment": [],
+      "startMinute": 35,
+      "durationMinutes": 3,
+      "active": true
+    }
+  ],
+  "cuisine": "Libanaise",
+  "inspiration": "Cuisine libanaise",
+  "baseServings": 2,
+  "sourceUrl": "https://feelgoodfoodie.net/lebanese-recipes/",
+  "totalTimeMinutes": 38,
+  "macrosPerServing": {
+    "kcal": 398,
+    "protein": 18,
+    "carbs": 36,
+    "fat": 17
+  }
+}

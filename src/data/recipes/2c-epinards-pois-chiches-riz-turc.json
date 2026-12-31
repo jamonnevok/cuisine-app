@@ -1,0 +1,34 @@
+{
+  "id": "2c-epinards-pois-chiches-riz-turc",
+  "name": "Épinards aux pois chiches et riz à la turque",
+  "description": "Inspiré du nohutlu ıspanak, ce plat réunit épinards, pois chiches et tomates, avec du riz pour un dîner complet.",
+  "cuisine": "Turque",
+  "mealType": "diner-leger",
+  "complexity": 1,
+  "totalTimeMinutes": 26,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Riz blanc","quantity":100,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":100,"ciqualCode":"9100"},
+    {"name":"Eau","quantity":200,"unit":"ml","shop":"Barn","zone":"epicerie-seche","grams":200,"ciqualCode":"18066"},
+    {"name":"Pois chiches en conserve, égouttés","quantity":240,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":240,"ciqualCode":"20532"},
+    {"name":"Épinards","quantity":200,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":200,"ciqualCode":"20059"},
+    {"name":"Tomates concassées","quantity":250,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":250,"ciqualCode":"20169"},
+    {"name":"Oignon","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20034"},
+    {"name":"Huile d’olive","quantity":10,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":10,"ciqualCode":"17270"},
+    {"name":"Cumin moulu","quantity":2,"unit":"g","shop":"Barn","zone":"epices","grams":2,"ciqualCode":"11042"},
+    {"name":"Sel","quantity":1,"unit":"g","shop":"Barn","zone":"epices","grams":1,"ciqualCode":"11058"}
+  ],
+  "macrosPerServing": {"kcal":452,"protein":17,"carbs":68,"fat":10},
+  "sourceUrl": "https://girlfromcal.wordpress.com/2025/01/21/spinach-with-chickpeas-nohutlu-ispanak/",
+  "timeline": [
+    {"description":"Rincez le riz, mettez-le dans une casserole avec l’eau et lancez la cuisson à couvert.","equipment":["M1"],"startMinute":0,"durationMinutes":2,"active":true},
+    {"description":"Laissez le riz cuire à couvert à feu doux jusqu’à absorption de l’eau.","equipment":["M1"],"startMinute":2,"durationMinutes":20,"active":false},
+    {"description":"Émincez l’oignon et égouttez les pois chiches.","equipment":[],"startMinute":2,"durationMinutes":4,"active":true},
+    {"description":"Faites revenir l’oignon dans l’huile d’olive dans une sauteuse.","equipment":["M2"],"startMinute":6,"durationMinutes":4,"active":true},
+    {"description":"Ajoutez les tomates, les pois chiches, le cumin et le sel ; mélangez.","equipment":["M2"],"startMinute":10,"durationMinutes":1,"active":true},
+    {"description":"Laissez mijoter doucement la préparation aux pois chiches.","equipment":["M2"],"startMinute":11,"durationMinutes":10,"active":false},
+    {"description":"Lavez et émincez grossièrement les épinards.","equipment":[],"startMinute":11,"durationMinutes":4,"active":true},
+    {"description":"Ajoutez les épinards à la sauteuse et mélangez jusqu’à ce qu’ils soient tendres.","equipment":["M2"],"startMinute":21,"durationMinutes":3,"active":true},
+    {"description":"Égrenez le riz et servez-le avec les épinards et les pois chiches.","equipment":[],"startMinute":24,"durationMinutes":2,"active":true}
+  ]
+}
