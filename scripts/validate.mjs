@@ -156,10 +156,13 @@ for (const { file, recipe } of recipes) {
   checkTimeline(recipe, report);
 }
 
-// 3. Lot 2A : inspirations, cuisine, contraintes nutritionnelles et substitutions.
+// 3. Lots 2A et 2D : inspirations, cuisine, nutrition et substitutions.
 const lot2a = recipes.filter(({ recipe }) => recipe.id.startsWith('2a-'));
 const lot2aReport = (message) => errors.push(`Lot 2A : ${message}`);
 if (lot2a.length !== 25) lot2aReport(`25 recettes attendues, ${lot2a.length} trouvées`);
+const lot2d = recipes.filter(({ recipe }) => recipe.id.startsWith('2d-'));
+const lot2dReport = (message) => errors.push(`Lot 2D : ${message}`);
+if (lot2d.length !== 25) lot2dReport(`25 recettes attendues, ${lot2d.length} trouvées`);
 const ottolenghi = lot2a.filter(({ recipe }) => recipe.inspiration === 'Ottolenghi');
 if (ottolenghi.length !== 15) lot2aReport(`15 recettes Ottolenghi attendues, ${ottolenghi.length} trouvées`);
 const frenchBelgian = lot2a.filter(({ recipe }) => ['Française', 'Belge'].includes(recipe.cuisine));
@@ -209,6 +212,43 @@ for (const cuisine of ['Française', 'Belge', 'Libanaise', 'Turque']) {
   }
 }
 
+const lot2dCuisineCounts = [
+  ['FrenchBelgian', lot2d.filter(({ recipe }) => ['Française', 'Belge'].includes(recipe.cuisine)).length],
+  ['chinoise', lot2d.filter(({ recipe }) => recipe.cuisine === 'chinoise').length],
+  ['thaïlandaise', lot2d.filter(({ recipe }) => recipe.cuisine === 'thaïlandaise').length],
+  ['japonaise', lot2d.filter(({ recipe }) => recipe.cuisine === 'japonaise').length],
+  ['Turque', lot2d.filter(({ recipe }) => recipe.cuisine === 'Turque').length]
+];
+for (const [cuisine, expected] of [
+  ['FrenchBelgian', 8], ['chinoise', 7], ['thaïlandaise', 5], ['japonaise', 4], ['Turque', 1]
+]) {
+  const found = lot2dCuisineCounts.find(([name]) => name === cuisine)[1];
+  if (found !== expected) {
+    lot2dReport(`${expected} recettes ${cuisine === 'FrenchBelgian' ? 'françaises ou belges' : `de cuisine ${cuisine}`} attendues, ${found} trouvées`);
+  }
+}
+const lot2dLunches = lot2d.filter(({ recipe }) => recipe.mealType === 'dejeuner-recup');
+const lot2dDinners = lot2d.filter(({ recipe }) => recipe.mealType === 'diner-leger');
+if (lot2dLunches.length !== 13 || lot2dDinners.length !== 12) {
+  lot2dReport(`13 déjeuners et 12 dîners attendus, ${lot2dLunches.length} et ${lot2dDinners.length} trouvés`);
+}
+for (const { file, recipe } of lot2dLunches) {
+  if (recipe.macrosPerServing.protein < 25) errors.push(`${file} : un déjeuner récup doit apporter au moins 25 g de protéines par portion`);
+}
+for (const { file, recipe } of lot2dDinners) {
+  if (recipe.macrosPerServing.kcal > 550) errors.push(`${file} : un dîner léger ne doit pas dépasser 550 kcal par portion`);
+}
+const lot2dTm6Recipes = lot2d.filter(({ recipe }) => recipe.timeline.some((step) => step.equipment.includes('thermomix')));
+if (lot2dTm6Recipes.length < 6 || lot2dTm6Recipes.length > 10) {
+  lot2dReport(`6 à 10 recettes TM6 attendues, ${lot2dTm6Recipes.length} trouvées`);
+}
+const lot2dFancyRecipes = lot2d.filter(({ recipe }) => recipe.complexity === 3);
+if (lot2dFancyRecipes.length < 6 || lot2dFancyRecipes.length > 10) {
+  lot2dReport(`6 à 10 recettes de complexité 3 attendues, ${lot2dFancyRecipes.length} trouvées`);
+}
+const lot2dSoups = lot2d.filter(({ recipe }) => recipe.tags?.includes('soupe'));
+if (lot2dSoups.length > 2) lot2dReport(`2 soupes maximum, ${lot2dSoups.length} trouvées`);
+
 const substitutionFiles = readdirSync(substitutionsDir).filter((file) => file.endsWith('.json'));
 const substitutions = new Map();
 for (const file of substitutionFiles) {
@@ -227,9 +267,23 @@ for (const file of substitutionFiles) {
 }
 
 const existingIngredientNames = new Set(recipes
-  .filter(({ recipe }) => !recipe.id.startsWith('2a-'))
+  .filter(({ recipe }) => !recipe.id.startsWith('2a-') && !recipe.id.startsWith('2d-'))
   .flatMap(({ recipe }) => recipe.ingredients.map((ingredient) => ingredient.name)));
 for (const { file, recipe } of lot2a) {
+  for (const ingredient of recipe.ingredients) {
+    if (existingIngredientNames.has(ingredient.name)) continue;
+    if (!ingredient.substitutionId) {
+      errors.push(`${file} : ajouter un fichier de substitution pour « ${ingredient.name} »`);
+      continue;
+    }
+    const substitution = substitutions.get(ingredient.substitutionId);
+    if (!substitution) errors.push(`${file} : substitution « ${ingredient.substitutionId} » absente`);
+    else if (substitution.ingredientName !== ingredient.name) {
+      errors.push(`${file} : la substitution « ${ingredient.substitutionId} » ne correspond pas à « ${ingredient.name} »`);
+    }
+  }
+}
+for (const { file, recipe } of lot2d) {
   for (const ingredient of recipe.ingredients) {
     if (existingIngredientNames.has(ingredient.name)) continue;
     if (!ingredient.substitutionId) {
