@@ -10,6 +10,7 @@ type FilterKey = keyof InspirationFilters;
 const filterLabels: Record<FilterKey, string> = {
   mealType: 'le moment',
   cuisines: 'les cuisines',
+  inspirations: 'les inspirations',
   maxTime: 'le temps maximum',
   maxComplexity: 'la complexité',
   includeIngredients: 'les ingrédients souhaités',
@@ -79,6 +80,8 @@ export default function Inspiration({ recipes, onOpen }: { recipes: Recipe[]; on
   }, []);
 
   const cuisines = [...new Set(recipes.map((recipe) => recipe.cuisine))].sort((a, b) => a.localeCompare(b, 'fr'));
+  const inspirations = [...new Set(recipes.flatMap((recipe) => recipe.inspiration ? [recipe.inspiration] : []))]
+    .sort((a, b) => a.localeCompare(b, 'fr'));
   const ingredients = [...new Set(recipes.flatMap((recipe) => recipe.ingredients.map((item) => item.name)))]
     .sort((a, b) => a.localeCompare(b, 'fr'));
   const activeKeys = (Object.keys(filterLabels) as FilterKey[]).filter((key) => {
@@ -93,6 +96,7 @@ export default function Inspiration({ recipes, onOpen }: { recipes: Recipe[]; on
     const cooked = history.some((entry) => entry.recipeId === recipe.id);
     return (current.mealType === 'tous' || recipe.mealType === current.mealType)
       && (current.cuisines.length === 0 || current.cuisines.includes(recipe.cuisine))
+      && (current.inspirations.length === 0 || (recipe.inspiration !== undefined && current.inspirations.includes(recipe.inspiration)))
       && recipe.totalTimeMinutes <= current.maxTime
       && recipe.complexity <= current.maxComplexity
       && current.includeIngredients.every((ingredient) => names.includes(normalize(ingredient)))
@@ -200,6 +204,13 @@ export default function Inspiration({ recipes, onOpen }: { recipes: Recipe[]; on
                 onClick={() => update('cuisines', toggle(filters.cuisines, cuisine))}>{capitalize(cuisine)}</button>
             ))}</div>
           </fieldset>
+          {inspirations.length > 0 && <fieldset>
+            <legend>Inspiration</legend>
+            <div className="filter-options">{inspirations.map((inspiration) => (
+              <button key={inspiration} type="button" className="filter-chip" aria-pressed={filters.inspirations.includes(inspiration)}
+                onClick={() => update('inspirations', toggle(filters.inspirations, inspiration))}>{inspiration}</button>
+            ))}</div>
+          </fieldset>}
           <fieldset>
             <legend>Temps max : {filters.maxTime} min</legend>
             <input type="range" min="15" max="120" step="5" aria-label="Temps maximum en minutes"

@@ -1,4 +1,4 @@
-import type { CookingHistoryEntry, GroceryItem, InspirationFilters, PlannedMeal, Recipe, Review, Shop, ShopZone } from '../types';
+import type { CookingHistoryEntry, GroceryItem, IngredientSubstitutions, InspirationFilters, PlannedMeal, Recipe, Review, Shop, ShopZone } from '../types';
 import { scaleProduct } from './portions';
 
 const RECIPES_KEY = 'cuisine-recipes';
@@ -115,6 +115,7 @@ export function saveZoneOrder(shop: Shop, order: ShopZone[]): void {
 export const defaultInspirationFilters: InspirationFilters = {
   mealType: 'tous',
   cuisines: [],
+  inspirations: [],
   maxTime: 120,
   maxComplexity: 3,
   includeIngredients: [],
@@ -153,6 +154,25 @@ export function getReviews(): Review[] {
 const bundledRecipes = Object.values(
   import.meta.glob<Recipe>('./recipes/*.json', { eager: true, import: 'default' })
 );
+
+const bundledSubstitutions = Object.values(
+  import.meta.glob<IngredientSubstitutions>('./substitutions/*.json', { eager: true, import: 'default' })
+);
+
+function ingredientSubstitutionId(name: string): string {
+  return name.toLocaleLowerCase('fr')
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .replaceAll('œ', 'oe')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+export function getIngredientSubstitutions(id: string): IngredientSubstitutions | undefined {
+  return bundledSubstitutions.find((item) => item.id === id);
+}
+
+export { ingredientSubstitutionId };
 
 /** Recettes fournies avec l’application, remplacées par la version enregistrée de même id. */
 export function getRecipes(): Recipe[] {

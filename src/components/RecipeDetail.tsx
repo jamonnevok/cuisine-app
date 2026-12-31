@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Recipe, ShopZone } from '../types';
 import { formatQuantity, scaleProduct, scaleTimeline } from '../data/portions';
-import { getPlanning, planRecipe } from '../data/store';
+import { getIngredientSubstitutions, getPlanning, ingredientSubstitutionId, planRecipe } from '../data/store';
 import { Complexity, CuisineImage, capitalize, formatTime, zoneLabels } from './shared';
 
 export default function RecipeDetail({ recipe, onBack, onCourses }: { recipe: Recipe; onBack: () => void; onCourses: () => void }) {
@@ -21,6 +21,11 @@ export default function RecipeDetail({ recipe, onBack, onCourses }: { recipe: Re
   const dairy = recipe.ingredients.flatMap((ingredient) =>
     ingredient.dairyVariant ? [{ original: ingredient.name, variant: ingredient.dairyVariant }] : []
   );
+  const substitutions = recipe.ingredients.flatMap((ingredient) => {
+    const id = ingredient.substitutionId ?? ingredientSubstitutionId(ingredient.name);
+    const data = getIngredientSubstitutions(id);
+    return data ? [{ name: ingredient.name, alternatives: data.alternatives }] : [];
+  });
 
   function addRecipe(replace: boolean) {
     planRecipe(recipe, servings, replace);
@@ -41,6 +46,7 @@ export default function RecipeDetail({ recipe, onBack, onCourses }: { recipe: Re
         <span>⏱ {formatTime(totalTime)}</span>
         <Complexity level={recipe.complexity} />
       </p>
+      {recipe.inspiration && <p className="eyebrow">Inspiration : {recipe.inspiration}</p>}
 
       <section className="detail-card">
         <h2>Par portion</h2>
@@ -123,6 +129,20 @@ export default function RecipeDetail({ recipe, onBack, onCourses }: { recipe: Re
         </section>
       )}
 
+      {substitutions.length > 0 && (
+        <section className="detail-card">
+          <h2>Remplacements possibles</h2>
+          <ul className="ingredients">
+            {substitutions.map(({ name, alternatives }) => (
+              <li key={name}>
+                <span>{name}</span>
+                <span>{alternatives.join(', ')}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       <button type="button" className="primary-button validate-recipe" onClick={() => {
         setAdded(false);
         if (getPlanning().meals.some((meal) => meal.recipeId === recipe.id)) setConfirmDuplicate(true);
@@ -140,7 +160,7 @@ export default function RecipeDetail({ recipe, onBack, onCourses }: { recipe: Re
         <button type="button" onClick={onCourses}>Voir les courses</button>
       </p>}
       <a className="source-link" href={recipe.sourceUrl} target="_blank" rel="noreferrer">
-        Source d’inspiration
+        Voir la recette originale
       </a>
     </article>
   );
