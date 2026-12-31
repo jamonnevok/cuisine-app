@@ -10,6 +10,7 @@ const PLANNING_KEY = 'cuisine-planning';
 const ZONE_ORDER_KEY = 'cuisine-zone-order';
 const HOUSEHOLD_KEY = 'cuisine-household';
 const MIGRATED_KEY = 'cuisine-migrated';
+const MIGRATION_ID_KEY = 'cuisine-migration-id';
 
 type SharedCollection = 'meals' | 'groceries' | 'history' | 'reviews' | 'recipes' | 'zones';
 type SharedData = {
@@ -52,6 +53,10 @@ function itemRef(name: SharedCollection, id: string) {
   return doc(householdCollection(name), id);
 }
 
+function randomCode(): string {
+  return Array.from(crypto.getRandomValues(new Uint8Array(24)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 function migrateLocalData() {
   if (localStorage.getItem(MIGRATED_KEY)) return;
   const planning = readStored<Planning>(PLANNING_KEY, { meals: [], groceries: [] });
@@ -59,10 +64,12 @@ function migrateLocalData() {
   const reviews = readStored<Review[]>('cuisine-reviews', []);
   const recipes = readStored<Recipe[]>(RECIPES_KEY, []);
   const zones = readStored<Partial<Record<Shop, ShopZone[]>>>(ZONE_ORDER_KEY, {});
+  const migrationId = localStorage.getItem(MIGRATION_ID_KEY) || randomCode();
+  localStorage.setItem(MIGRATION_ID_KEY, migrationId);
   const writes: { name: SharedCollection; id: string; value: object }[] = [
     ...(planning.meals ?? []).map((value) => ({ name: 'meals' as const, id: value.id, value })),
     ...(planning.groceries ?? []).map((value) => ({ name: 'groceries' as const, id: value.id, value })),
-    ...history.map((value, index) => ({ name: 'history' as const, id: `legacy-${index}`, value })),
+    ...history.map((value, index) => ({ name: 'history' as const, id: `${migrationId}-${index}`, value })),
     ...reviews.map((value) => ({ name: 'reviews' as const, id: value.id, value })),
     ...recipes.map((value) => ({ name: 'recipes' as const, id: value.id, value })),
     ...Object.entries(zones).map(([shop, order]) => ({ name: 'zones' as const, id: shop, value: { shop, order } }))
@@ -97,7 +104,7 @@ export function startStore(): Promise<void> {
     }
     const saved = localStorage.getItem(HOUSEHOLD_KEY);
     householdId = saved && /^[a-f0-9]{48}$/.test(saved)
-      ? saved : Array.from(crypto.getRandomValues(new Uint8Array(24)), (byte) => byte.toString(16).padStart(2, '0')).join('');
+      ? saved : randomCode();
     localStorage.setItem(HOUSEHOLD_KEY, householdId);
     await auth.authStateReady();
     if (!auth.currentUser) await signInAnonymously(auth);
