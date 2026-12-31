@@ -1,0 +1,29 @@
+{
+  "id": "2a-lentilles-aubergine-citron",
+  "name": "Lentilles et aubergine au citron fumé",
+  "description": "Un ragoût généreux de lentilles et de tofu, relevé de citron et d’épices douces.",
+  "cuisine": "Libanaise",
+  "inspiration": "Ottolenghi",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "totalTimeMinutes": 30,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Lentilles vertes cuites, égouttées","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20587"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Aubergine","quantity":150,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":150,"ciqualCode":"20053","substitutionId":"aubergine"},
+    {"name":"Tomates","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20276"},
+    {"name":"Oignon","quantity":60,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":60,"ciqualCode":"20034"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Cumin moulu","quantity":1,"unit":"g","shop":"Barn","zone":"epices","grams":1,"ciqualCode":"11042"},
+    {"name":"Jus de citron","quantity":15,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":15,"ciqualCode":"2028"}
+  ],
+  "macrosPerServing": {"kcal":399,"protein":30,"carbs":33,"fat":12},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/puy-lentil-aubergine-stew",
+  "timeline": [
+    {"description":"Préparez les légumes et hachez l’oignon au Thermomix.","equipment":["thermomix"],"startMinute":0,"durationMinutes":5,"active":true,"tm6VolumeLiters":0.4},
+    {"description":"Ajoutez l’aubergine et faites-la revenir.","equipment":["thermomix"],"startMinute":5,"durationMinutes":5,"active":true,"tm6VolumeLiters":0.8},
+    {"description":"Ajoutez les lentilles, le tofu et les tomates puis laissez mijoter.","equipment":["thermomix"],"startMinute":10,"durationMinutes":16,"active":false,"tm6VolumeLiters":1.6},
+    {"description":"Ajoutez le citron et servez chaud.","equipment":[],"startMinute":26,"durationMinutes":4,"active":true}
+  ]
+}

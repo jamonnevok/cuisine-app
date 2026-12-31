@@ -1,0 +1,30 @@
+{
+  "id": "2a-waterzooi-legumes",
+  "name": "Waterzooi végétarien aux poireaux",
+  "description": "Un ragoût léger de légumes et petits pois lié à la crème de soja.",
+  "cuisine": "Belge",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "totalTimeMinutes": 35,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Poireau","quantity":150,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":150,"ciqualCode":"20039","substitutionId":"poireau"},
+    {"name":"Pomme de terre","quantity":150,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":150,"ciqualCode":"4008","substitutionId":"pomme-de-terre"},
+    {"name":"Carotte","quantity":150,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":150,"ciqualCode":"20009"},
+    {"name":"Petits pois surgelés","quantity":100,"unit":"g","shop":"Barn","zone":"surgeles","grams":100,"ciqualCode":"20084"},
+    {"name":"Lentilles vertes cuites, égouttées","quantity":100,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":100,"ciqualCode":"20587"},
+    {"name":"Tofu ferme","quantity":100,"unit":"g","shop":"Färm","zone":"frais","grams":100,"ciqualCode":"20904"},
+    {"name":"Crème de soja","quantity":40,"unit":"g","shop":"Färm","zone":"frais","grams":40,"ciqualCode":"11214"},
+    {"name":"Farine de blé","quantity":10,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":10,"ciqualCode":"9435"},
+    {"name":"Eau","quantity":300,"unit":"ml","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"18066"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"}
+  ],
+  "macrosPerServing": {"kcal":351,"protein":19,"carbs":38,"fat":11},
+  "sourceUrl": "https://fr.wikipedia.org/wiki/Waterzoo%C3%AF",
+  "timeline": [
+    {"description":"Coupez le poireau, les pommes de terre et la carotte.","equipment":[],"startMinute":0,"durationMinutes":8,"active":true},
+    {"description":"Faites cuire les légumes dans une casserole d’eau bouillante.","equipment":["L"],"startMinute":8,"durationMinutes":18,"active":false},
+    {"description":"Ajoutez les petits pois et la crème de soja puis laissez épaissir.","equipment":["L"],"startMinute":26,"durationMinutes":6,"active":true},
+    {"description":"Servez le ragoût dès que les légumes sont tendres.","equipment":[],"startMinute":32,"durationMinutes":3,"active":true}
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "2a-poireaux-rotis-creme-soja",
+  "name": "Poireaux rôtis à la crème de soja citronnée",
+  "description": "Des poireaux fondants rôtis au four et nappés d’une crème végétale légère.",
+  "cuisine": "méditerranéenne",
+  "inspiration": "Ottolenghi",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Poireau","quantity":180,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":180,"ciqualCode":"20039","substitutionId":"poireau"},
+    {"name":"Pois chiches en conserve, égouttés","quantity":100,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":100,"ciqualCode":"20532"},
+    {"name":"Crème de soja","quantity":40,"unit":"g","shop":"Färm","zone":"frais","grams":40,"ciqualCode":"11214"},
+    {"name":"Tofu ferme","quantity":100,"unit":"g","shop":"Färm","zone":"frais","grams":100,"ciqualCode":"20904"},
+    {"name":"Lentilles vertes cuites, égouttées","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20587"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Graines de sésame grillées","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"15038"},
+    {"name":"Jus de citron","quantity":10,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":10,"ciqualCode":"2028"}
+  ],
+  "macrosPerServing": {"kcal":418,"protein":28,"carbs":38,"fat":13},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/roasted-leeks-creme-fraiche-hazelnuts-sumac",
+  "timeline": [
+    {"description":"Fendez les poireaux, rincez-les et préchauffez le four à 200 °C.","equipment":[],"startMinute":0,"durationMinutes":10,"active":true},
+    {"description":"Disposez les poireaux sur une plaque et faites-les rôtir sur trois niveaux.","equipment":["four"],"startMinute":10,"durationMinutes":25,"active":false,"ovenLevels":3},
+    {"description":"Mélangez la crème de soja, le citron et les pois chiches.","equipment":[],"startMinute":25,"durationMinutes":8,"active":true},
+    {"description":"Servez les poireaux avec le tofu, la crème et le sésame.","equipment":[],"startMinute":35,"durationMinutes":5,"active":true}
+  ]
+}

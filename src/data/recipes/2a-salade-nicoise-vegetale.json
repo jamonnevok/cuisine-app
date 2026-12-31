@@ -1,0 +1,29 @@
+{
+  "id": "2a-salade-nicoise-vegetale",
+  "name": "Salade niçoise végétale aux lentilles",
+  "description": "Une salade composée de lentilles, petits pois, pommes de terre et tofu, avec une vinaigrette au citron.",
+  "cuisine": "méditerranéenne",
+  "inspiration": "Ottolenghi",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "totalTimeMinutes": 30,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Pomme de terre","quantity":150,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":150,"ciqualCode":"4008","substitutionId":"pomme-de-terre"},
+    {"name":"Lentilles vertes cuites, égouttées","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20587"},
+    {"name":"Petits pois surgelés","quantity":100,"unit":"g","shop":"Barn","zone":"surgeles","grams":100,"ciqualCode":"20084"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Salade verte","quantity":80,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":80,"ciqualCode":"20031"},
+    {"name":"Tomates","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20276"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Jus de citron","quantity":15,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":15,"ciqualCode":"2028"}
+  ],
+  "macrosPerServing": {"kcal":473,"protein":34,"carbs":47,"fat":12},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/veggie-nicoise",
+  "timeline": [
+    {"description":"Coupez les pommes de terre et préparez la salade.","equipment":[],"startMinute":0,"durationMinutes":6,"active":true},
+    {"description":"Cuisez les pommes de terre et les petits pois à la vapeur dans le TM6.","equipment":["thermomix"],"startMinute":6,"durationMinutes":15,"active":false,"tm6VolumeLiters":1.4},
+    {"description":"Mélangez les lentilles, le tofu et les légumes cuits.","equipment":[],"startMinute":21,"durationMinutes":6,"active":true},
+    {"description":"Assaisonnez au citron et servez sur la laitue.","equipment":[],"startMinute":27,"durationMinutes":3,"active":true}
+  ]
+}

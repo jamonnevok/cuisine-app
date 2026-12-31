@@ -160,7 +160,7 @@ export default function RecipeDetail({ recipe, onBack, onCourses }: { recipe: Re
         <button type="button" onClick={onCourses}>Voir les courses</button>
       </p>}
       <a className="source-link" href={recipe.sourceUrl} target="_blank" rel="noreferrer">
-        Voir la recette originale
+        {recipe.inspiration ? 'Voir la recette originale' : 'Source d’inspiration'}
       </a>
     </article>
   );

@@ -1,0 +1,28 @@
+{
+  "id": "2a-chou-fleur-aubergine-rotis",
+  "name": "Chou-fleur et aubergine rôtis, lentilles au sésame",
+  "description": "Des légumes rôtis servis sur des lentilles et du tofu avec une touche citronnée.",
+  "cuisine": "Turque",
+  "inspiration": "Ottolenghi",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Lentilles vertes cuites, égouttées","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20587"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Chou-fleur","quantity":200,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":200,"ciqualCode":"20038","substitutionId":"chou-fleur"},
+    {"name":"Aubergine","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20053","substitutionId":"aubergine"},
+    {"name":"Tomates","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20276"},
+    {"name":"Graines de sésame grillées","quantity":8,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":8,"ciqualCode":"15038"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"}
+  ],
+  "macrosPerServing": {"kcal":425,"protein":32,"carbs":33,"fat":15},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/roasted-cauliflower-burnt-aubergine-tomato-salsa",
+  "timeline": [
+    {"description":"Préparez les légumes et chauffez le four à 210 °C.","equipment":[],"startMinute":0,"durationMinutes":10,"active":true},
+    {"description":"Faites rôtir les légumes en répartissant les plaques sur les trois niveaux.","equipment":["four"],"startMinute":10,"durationMinutes":25,"active":false,"ovenLevels":3},
+    {"description":"Réchauffez les lentilles et le tofu dans une casserole.","equipment":["M1"],"startMinute":20,"durationMinutes":10,"active":true},
+    {"description":"Parsemez de sésame et servez les légumes sur les lentilles.","equipment":[],"startMinute":35,"durationMinutes":5,"active":true}
+  ]
+}

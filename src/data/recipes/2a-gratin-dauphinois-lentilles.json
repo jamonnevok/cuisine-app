@@ -1,0 +1,27 @@
+{
+  "id": "2a-gratin-dauphinois-lentilles",
+  "name": "Gratin dauphinois aux lentilles",
+  "description": "Une version végétale du gratin dauphinois, enrichie de lentilles et de tofu.",
+  "cuisine": "Française",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "totalTimeMinutes": 43,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Pomme de terre","quantity":200,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":200,"ciqualCode":"4008","substitutionId":"pomme-de-terre"},
+    {"name":"Lentilles vertes cuites, égouttées","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20587"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Crème de soja","quantity":50,"unit":"g","shop":"Färm","zone":"frais","grams":50,"ciqualCode":"11214"},
+    {"name":"Ail","quantity":5,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":5,"ciqualCode":"11000"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Noix de muscade","quantity":1,"unit":"g","shop":"Barn","zone":"epices","grams":1,"ciqualCode":"11048"}
+  ],
+  "macrosPerServing": {"kcal":480,"protein":32,"carbs":44,"fat":16},
+  "sourceUrl": "https://fr.wikipedia.org/wiki/Gratin_dauphinois",
+  "timeline": [
+    {"description":"Tranchez finement les pommes de terre et chauffez le four à 190 °C.","equipment":[],"startMinute":0,"durationMinutes":10,"active":true},
+    {"description":"Disposez les pommes de terre, les lentilles et le tofu dans un plat puis versez la crème assaisonnée.","equipment":[],"startMinute":10,"durationMinutes":7,"active":true},
+    {"description":"Faites cuire le gratin au four jusqu’à ce que les pommes de terre soient tendres.","equipment":["four"],"startMinute":17,"durationMinutes":25,"active":false},
+    {"description":"Laissez reposer quelques minutes avant de servir.","equipment":[],"startMinute":42,"durationMinutes":1,"active":false}
+  ]
+}

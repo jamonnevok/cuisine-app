@@ -1,0 +1,28 @@
+{
+  "id": "2a-poivrons-farcis-tofu",
+  "name": "Poivrons farcis au tofu, pois chiches et riz",
+  "description": "Des poivrons rôtis garnis d’une farce moelleuse de tofu, riz et légumineuses.",
+  "cuisine": "Turque",
+  "inspiration": "Ottolenghi",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Poivron jaune","quantity":200,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":200,"ciqualCode":"20061","substitutionId":"poivron-jaune"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Pois chiches en conserve, égouttés","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20532"},
+    {"name":"Petits pois surgelés","quantity":100,"unit":"g","shop":"Barn","zone":"surgeles","grams":100,"ciqualCode":"20084"},
+    {"name":"Riz blanc","quantity":30,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":30,"ciqualCode":"9100"},
+    {"name":"Tomates","quantity":50,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":50,"ciqualCode":"20276"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"}
+  ],
+  "macrosPerServing": {"kcal":477,"protein":29,"carbs":47,"fat":16},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/stuffed-romano-peppers-ricotta-mascarpone",
+  "timeline": [
+    {"description":"Cuisez le riz pendant que le four chauffe et préparez les poivrons.","equipment":["M1"],"startMinute":0,"durationMinutes":10,"active":true},
+    {"description":"Farcissez les poivrons et répartissez-les sur les trois niveaux du four.","equipment":["four"],"startMinute":10,"durationMinutes":25,"active":false,"ovenLevels":3},
+    {"description":"Réchauffez les pois chiches et les petits pois à la casserole.","equipment":["M1"],"startMinute":20,"durationMinutes":10,"active":true},
+    {"description":"Servez les poivrons rôtis avec les légumineuses.","equipment":[],"startMinute":35,"durationMinutes":5,"active":true}
+  ]
+}

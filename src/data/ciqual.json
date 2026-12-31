@@ -505,6 +505,62 @@
       "protein": 0.12,
       "carbs": 98.1,
       "fat": 0.0
+    },
+    "4008": {
+      "name": "Pomme de terre, sans peau, crue",
+      "kcal": 80.0,
+      "protein": 2.02,
+      "carbs": 16.2,
+      "fat": 0.09
+    },
+    "20032": {
+      "name": "Endive, crue",
+      "kcal": 17.0,
+      "protein": 1.19,
+      "carbs": 2.83,
+      "fat": 0.2
+    },
+    "20039": {
+      "name": "Poireau, cru",
+      "kcal": 30.4,
+      "protein": 1.5,
+      "carbs": 4.55,
+      "fat": 0.3
+    },
+    "20053": {
+      "name": "Aubergine, crue",
+      "kcal": 22.9,
+      "protein": 0.98,
+      "carbs": 2.7,
+      "fat": 0.18
+    },
+    "20054": {
+      "name": "Courgette, pulpe et peau, crue",
+      "kcal": 17.0,
+      "protein": 1.21,
+      "carbs": 1.8,
+      "fat": 0.32
+    },
+    "20061": {
+      "name": "Poivron jaune, cru",
+      "kcal": 29.0,
+      "protein": 0.94,
+      "carbs": 4.73,
+      "fat": 0.3
+    },
+    "20038": {
+      "name": "Chou-fleur, cru",
+      "kcal": 25.0,
+      "protein": 1.8,
+      "carbs": 2.1,
+      "fat": 0.7
+    },
+    "20037": {
+      "name": "Fenouil, cru",
+      "kcal": 18.0,
+      "protein": 1.0,
+      "carbs": 2.6,
+      "fat": 0.2
     }
   }
 }

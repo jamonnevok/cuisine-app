@@ -1,0 +1,27 @@
+{
+  "id": "2a-carbonnade-haricots-rouges",
+  "name": "Carbonnade végétarienne de haricots rouges",
+  "description": "Une cocotte de haricots rouges et champignons longuement mijotés au vin rouge.",
+  "cuisine": "Belge",
+  "mealType": "dejeuner-recup",
+  "complexity": 2,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Haricots rouges en conserve, égouttés","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20524"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Champignons de Paris","quantity":150,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":150,"ciqualCode":"20056"},
+    {"name":"Oignon","quantity":80,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":80,"ciqualCode":"20034"},
+    {"name":"Vin rouge","quantity":50,"unit":"ml","shop":"Barn","zone":"epicerie-seche","grams":50,"ciqualCode":"5214"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Thym séché","quantity":1,"unit":"g","shop":"Barn","zone":"epices","grams":1,"ciqualCode":"11038"}
+  ],
+  "macrosPerServing": {"kcal":383,"protein":28,"carbs":26,"fat":13},
+  "sourceUrl": "https://fr.wikipedia.org/wiki/Carbonade_flamande",
+  "timeline": [
+    {"description":"Émincez l’oignon et les champignons.","equipment":[],"startMinute":0,"durationMinutes":7,"active":true},
+    {"description":"Faites revenir les légumes dans une cocotte avec l’huile.","equipment":["L"],"startMinute":7,"durationMinutes":8,"active":true},
+    {"description":"Versez le vin, ajoutez les haricots, le tofu et le thym puis laissez mijoter.","equipment":["L"],"startMinute":15,"durationMinutes":20,"active":false},
+    {"description":"Mélangez et servez la cocotte bien chaude.","equipment":[],"startMinute":35,"durationMinutes":5,"active":true}
+  ]
+}

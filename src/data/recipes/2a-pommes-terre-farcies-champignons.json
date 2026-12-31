@@ -1,0 +1,27 @@
+{
+  "id": "2a-pommes-terre-farcies-champignons",
+  "name": "Pommes de terre farcies aux champignons et lentilles",
+  "description": "Des pommes de terre au four garnies de champignons, lentilles et crème végétale.",
+  "cuisine": "Belge",
+  "mealType": "diner-leger",
+  "complexity": 2,
+  "totalTimeMinutes": 30,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Pomme de terre","quantity":300,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":300,"ciqualCode":"4008","substitutionId":"pomme-de-terre"},
+    {"name":"Champignons de Paris","quantity":150,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":150,"ciqualCode":"20056"},
+    {"name":"Crème de soja","quantity":30,"unit":"g","shop":"Färm","zone":"frais","grams":30,"ciqualCode":"11214"},
+    {"name":"Lentilles vertes cuites, égouttées","quantity":200,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":200,"ciqualCode":"20587"},
+    {"name":"Tofu ferme","quantity":100,"unit":"g","shop":"Färm","zone":"frais","grams":100,"ciqualCode":"20904"},
+    {"name":"Oignon","quantity":50,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":50,"ciqualCode":"20034"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"}
+  ],
+  "macrosPerServing": {"kcal":389,"protein":22,"carbs":45,"fat":10},
+  "sourceUrl": "https://fr.wikipedia.org/wiki/Pomme_de_terre",
+  "timeline": [
+    {"description":"Faites cuire les pommes de terre entières à la vapeur.","equipment":["L"],"startMinute":0,"durationMinutes":18,"active":false},
+    {"description":"Émincez l’oignon et les champignons puis faites-les revenir.","equipment":["M1"],"startMinute":8,"durationMinutes":10,"active":true},
+    {"description":"Ajoutez les lentilles et la crème de soja aux champignons.","equipment":["M1"],"startMinute":18,"durationMinutes":5,"active":true},
+    {"description":"Ouvrez les pommes de terre et garnissez-les de la préparation.","equipment":[],"startMinute":23,"durationMinutes":7,"active":true}
+  ]
+}

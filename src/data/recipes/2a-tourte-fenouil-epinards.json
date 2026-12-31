@@ -1,0 +1,29 @@
+{
+  "id": "2a-tourte-fenouil-epinards",
+  "name": "Tourte au fenouil, épinards et lentilles",
+  "description": "Une tourte dorée aux légumes, lentilles et tofu, avec une pâte fine maison.",
+  "cuisine": "méditerranéenne",
+  "inspiration": "Ottolenghi",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "totalTimeMinutes": 40,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Fenouil","quantity":120,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":120,"ciqualCode":"20037","substitutionId":"fenouil"},
+    {"name":"Épinards","quantity":100,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":100,"ciqualCode":"20059"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Lentilles vertes cuites, égouttées","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20587"},
+    {"name":"Farine de blé","quantity":30,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":30,"ciqualCode":"9435"},
+    {"name":"Graines de sésame grillées","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"15038"},
+    {"name":"Eau","quantity":35,"unit":"ml","shop":"Barn","zone":"epicerie-seche","grams":35,"ciqualCode":"18066"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"}
+  ],
+  "macrosPerServing": {"kcal":451,"protein":32,"carbs":41,"fat":14},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/fennel-tarragon-spinach-pie",
+  "timeline": [
+    {"description":"Émincez le fenouil et préparez les épinards.","equipment":[],"startMinute":0,"durationMinutes":8,"active":true},
+    {"description":"Faites cuire le fenouil et les lentilles au TM6.","equipment":["thermomix"],"startMinute":8,"durationMinutes":20,"active":false,"tm6VolumeLiters":1.8},
+    {"description":"Préparez une pâte souple avec la farine, un peu d’eau et l’huile.","equipment":[],"startMinute":14,"durationMinutes":10,"active":true},
+    {"description":"Garnissez la pâte de légumes et tofu puis faites dorer au four.","equipment":["four"],"startMinute":28,"durationMinutes":12,"active":false}
+  ]
+}

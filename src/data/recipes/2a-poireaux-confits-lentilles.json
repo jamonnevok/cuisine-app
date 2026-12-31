@@ -1,0 +1,28 @@
+{
+  "id": "2a-poireaux-confits-lentilles",
+  "name": "Lentilles et poireaux confits au TM6",
+  "description": "Un plat doux et nourrissant de lentilles, poireaux et tofu, fini au jus de citron.",
+  "cuisine": "méditerranéenne",
+  "inspiration": "Ottolenghi",
+  "mealType": "dejeuner-recup",
+  "complexity": 3,
+  "totalTimeMinutes": 30,
+  "baseServings": 2,
+  "ingredients": [
+    {"name":"Poireau","quantity":150,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":150,"ciqualCode":"20039","substitutionId":"poireau"},
+    {"name":"Lentilles vertes cuites, égouttées","quantity":300,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":300,"ciqualCode":"20587"},
+    {"name":"Tofu ferme","quantity":200,"unit":"g","shop":"Färm","zone":"frais","grams":200,"ciqualCode":"20904"},
+    {"name":"Crème de soja","quantity":20,"unit":"g","shop":"Färm","zone":"frais","grams":20,"ciqualCode":"11214"},
+    {"name":"Huile d’olive","quantity":5,"unit":"g","shop":"Barn","zone":"epicerie-seche","grams":5,"ciqualCode":"17270"},
+    {"name":"Thym séché","quantity":1,"unit":"g","shop":"Barn","zone":"epices","grams":1,"ciqualCode":"11038"},
+    {"name":"Jus de citron","quantity":10,"unit":"g","shop":"Färm","zone":"fruits-legumes","grams":10,"ciqualCode":"2028"}
+  ],
+  "macrosPerServing": {"kcal":398,"protein":30,"carbs":31,"fat":14},
+  "sourceUrl": "https://ottolenghi.co.uk/pages/recipes/confit-leeks-puy-lentils-leek-cream",
+  "timeline": [
+    {"description":"Coupez les poireaux et préparez les lentilles.","equipment":[],"startMinute":0,"durationMinutes":6,"active":true},
+    {"description":"Faites suer les poireaux au TM6 avec un peu d’huile.","equipment":["thermomix"],"startMinute":6,"durationMinutes":5,"active":true,"tm6VolumeLiters":0.8},
+    {"description":"Ajoutez les lentilles et le tofu puis laissez réchauffer.","equipment":["thermomix"],"startMinute":11,"durationMinutes":15,"active":false,"tm6VolumeLiters":1.6},
+    {"description":"Incorporez la crème et le citron puis servez.","equipment":[],"startMinute":26,"durationMinutes":4,"active":true}
+  ]
+}
