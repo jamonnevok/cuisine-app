@@ -103,4 +103,11 @@ export interface GroceryItem extends IngredientProduct {
   id: string;
   recipeIds: string[];
   checked: boolean;
+  plannedMealId?: string;
+}
+
+export interface PlannedMeal {
+  id: string;
+  recipeId: string;
+  servings: number;
 }
